@@ -1,0 +1,1913 @@
+{
+  "namespace": "Microsoft.Azure.Storage.Blob",
+  "module": "Microsoft Azure Storage Blob",
+  "outer": "Microsoft Azure Storage",
+  "omitted": [
+    "x-ms-version"
+  ],
+  "records": [
+    "Error"
+  ],
+  "operations": {
+    "DELETE /{container}/{blob}": "delete",
+    "DELETE /{container}/{blob}?comp=immutabilityPolicies": "deleteImmutabilityPolicy",
+    "DELETE /{container}?restype=container": "delete",
+    "GET /?comp=blobs": "findBlobsByTags",
+    "GET /?comp=list": "listContainers",
+    "GET /?restype=account&comp=properties": "getAccountInfo",
+    "GET /?restype=service&comp=properties": "getProperties",
+    "GET /?restype=service&comp=stats": "getStatistics",
+    "GET /{container}/{blob}": "download",
+    "GET /{container}/{blob}?comp=blocklist": "getBlockList",
+    "GET /{container}/{blob}?comp=layout": "getLayout",
+    "GET /{container}/{blob}?comp=pagelist#getPageRanges": "getPageRanges",
+    "GET /{container}/{blob}?comp=pagelist#getPageRangesDiff": "getPageRangesDiff",
+    "GET /{container}/{blob}?comp=tags": "getTags",
+    "GET /{container}/{blob}?restype=account&comp=properties": "getAccountInfo",
+    "GET /{container}?restype=account&comp=properties": "getAccountInfo",
+    "GET /{container}?restype=container": "getProperties",
+    "GET /{container}?restype=container&comp=acl": "getAccessPolicy",
+    "GET /{container}?restype=container&comp=blobs": "findBlobsByTags",
+    "GET /{container}?restype=container&comp=list#listBlobs": "listBlobs",
+    "GET /{container}?restype=container&comp=list#listBlobsArrow": "listBlobsArrow",
+    "GET /{container}?restype=container&comp=list#listBlobsByHierarchy": "listBlobsByHierarchy",
+    "GET /{container}?restype=container&comp=list#listBlobsByHierarchyArrow": "listBlobsByHierarchyArrow",
+    "HEAD /{container}/{blob}": "getProperties",
+    "POST /?comp=batch": "submitBatch",
+    "POST /?restype=service&comp=userdelegationkey": "getUserDelegationKey",
+    "POST /{container}/{blob}?comp=query": "query",
+    "POST /{container}?restype=container&comp=batch": "submitBatch",
+    "POST /{container}?restype=container&comp=session": "createSession",
+    "PUT /?restype=service&comp=properties": "setProperties",
+    "PUT /{container}/{blob}": "startCopyFromUrl",
+    "PUT /{container}/{blob}#uploadBlockBlob": "uploadBlockBlob",
+    "PUT /{container}/{blob}#uploadBlockBlobFromUrl": "uploadBlockBlobFromUrl",
+    "PUT /{container}/{blob}#x-ms-blob-type=AppendBlob": "createAppendBlob",
+    "PUT /{container}/{blob}#x-ms-blob-type=PageBlob": "createPageBlob",
+    "PUT /{container}/{blob}#x-ms-requires-sync=true": "copyFromUrl",
+    "PUT /{container}/{blob}?comp=appendblock#appendBlock": "appendBlock",
+    "PUT /{container}/{blob}?comp=appendblock#appendBlockFromUrl": "appendBlockFromUrl",
+    "PUT /{container}/{blob}?comp=block#stageBlock": "stageBlock",
+    "PUT /{container}/{blob}?comp=block#stageBlockFromUrl": "stageBlockFromUrl",
+    "PUT /{container}/{blob}?comp=blocklist": "commitBlockList",
+    "PUT /{container}/{blob}?comp=copy#x-ms-copy-action=abort": "abortCopyFromUrl",
+    "PUT /{container}/{blob}?comp=expiry": "setExpiry",
+    "PUT /{container}/{blob}?comp=immutabilityPolicies": "setImmutabilityPolicy",
+    "PUT /{container}/{blob}?comp=incrementalcopy": "copyIncremental",
+    "PUT /{container}/{blob}?comp=lease#x-ms-lease-action=acquire": "acquireLease",
+    "PUT /{container}/{blob}?comp=lease#x-ms-lease-action=break": "breakLease",
+    "PUT /{container}/{blob}?comp=lease#x-ms-lease-action=change": "changeLease",
+    "PUT /{container}/{blob}?comp=lease#x-ms-lease-action=release": "releaseLease",
+    "PUT /{container}/{blob}?comp=lease#x-ms-lease-action=renew": "renewLease",
+    "PUT /{container}/{blob}?comp=legalhold": "setLegalHold",
+    "PUT /{container}/{blob}?comp=metadata": "setMetadata",
+    "PUT /{container}/{blob}?comp=page#uploadPages": "uploadPages",
+    "PUT /{container}/{blob}?comp=page#uploadPagesFromUrl": "uploadPagesFromUrl",
+    "PUT /{container}/{blob}?comp=page#x-ms-page-write=clear": "clearPages",
+    "PUT /{container}/{blob}?comp=properties#resize": "resize",
+    "PUT /{container}/{blob}?comp=properties#setProperties": "setProperties",
+    "PUT /{container}/{blob}?comp=properties#setSequenceNumber": "setSequenceNumber",
+    "PUT /{container}/{blob}?comp=seal": "seal",
+    "PUT /{container}/{blob}?comp=snapshot": "createSnapshot",
+    "PUT /{container}/{blob}?comp=tags": "setTags",
+    "PUT /{container}/{blob}?comp=tier": "setTier",
+    "PUT /{container}/{blob}?comp=undelete": "undelete",
+    "PUT /{container}?comp=lease&restype=container#x-ms-lease-action=acquire": "acquireLease",
+    "PUT /{container}?comp=lease&restype=container#x-ms-lease-action=break": "breakLease",
+    "PUT /{container}?comp=lease&restype=container#x-ms-lease-action=change": "changeLease",
+    "PUT /{container}?comp=lease&restype=container#x-ms-lease-action=release": "releaseLease",
+    "PUT /{container}?comp=lease&restype=container#x-ms-lease-action=renew": "renewLease",
+    "PUT /{container}?restype=container": "create",
+    "PUT /{container}?restype=container&comp=acl": "setAccessPolicy",
+    "PUT /{container}?restype=container&comp=metadata": "setMetadata",
+    "PUT /{container}?restype=container&comp=rename": "rename",
+    "PUT /{container}?restype=container&comp=undelete": "restore"
+  },
+  "steps": {
+    "/{container}": "container",
+    "/{container}/{blob}": "blob"
+  },
+  "properties": {
+    "x-ms-access-tier": "accessTier",
+    "x-ms-access-tier-change-time": "accessTierChangeTime",
+    "x-ms-access-tier-if-modified-since": "accessTierIfModifiedSince",
+    "x-ms-access-tier-if-unmodified-since": "accessTierIfUnmodifiedSince",
+    "x-ms-access-tier-inferred": "accessTierInferred",
+    "x-ms-account-kind": "accountKind",
+    "x-ms-archive-status": "archiveStatus",
+    "x-ms-blob-append-offset": "blobAppendOffset",
+    "x-ms-blob-cache-control": "blobCacheControl",
+    "x-ms-blob-committed-block-count": "blobCommittedBlockCount",
+    "x-ms-blob-condition-appendpos": "blobConditionAppendpos",
+    "x-ms-blob-condition-maxsize": "blobConditionMaxsize",
+    "x-ms-blob-content-disposition": "blobContentDisposition",
+    "x-ms-blob-content-encoding": "blobContentEncoding",
+    "x-ms-blob-content-language": "blobContentLanguage",
+    "x-ms-blob-content-length": "blobContentLength",
+    "x-ms-blob-content-md5": "blobContentMd5",
+    "x-ms-blob-content-type": "blobContentType",
+    "x-ms-blob-creation-time": "blobCreationTime",
+    "x-ms-blob-if-match": "blobIfMatch",
+    "x-ms-blob-if-modified-since": "blobIfModifiedSince",
+    "x-ms-blob-if-none-match": "blobIfNoneMatch",
+    "x-ms-blob-if-unmodified-since": "blobIfUnmodifiedSince",
+    "x-ms-blob-public-access": "blobPublicAccess",
+    "x-ms-blob-sealed": "blobSealed",
+    "x-ms-blob-sequence-number": "blobSequenceNumber",
+    "x-ms-blob-type": "blobType",
+    "x-ms-client-request-id": "clientRequestId",
+    "x-ms-content-crc64": "contentCrc64",
+    "x-ms-copy-completion-time": "copyCompletionTime",
+    "x-ms-copy-destination-snapshot": "copyDestinationSnapshot",
+    "x-ms-copy-id": "copyId",
+    "x-ms-copy-progress": "copyProgress",
+    "x-ms-copy-source": "copySource",
+    "x-ms-copy-source-authorization": "copySourceAuthorization",
+    "x-ms-copy-source-blob-properties": "copySourceBlobProperties",
+    "x-ms-copy-source-tag-option": "copySourceTagOption",
+    "x-ms-copy-status": "copyStatus",
+    "x-ms-copy-status-description": "copyStatusDescription",
+    "x-ms-creation-time": "creationTime",
+    "x-ms-default-encryption-scope": "defaultEncryptionScope",
+    "x-ms-delete-snapshots": "deleteSnapshots",
+    "x-ms-deleted-container-name": "deletedContainerName",
+    "x-ms-deleted-container-version": "deletedContainerVersion",
+    "x-ms-deny-encryption-scope-override": "denyEncryptionScopeOverride",
+    "x-ms-download-hint": "downloadHint",
+    "x-ms-encryption-algorithm": "encryptionAlgorithm",
+    "x-ms-encryption-key": "encryptionKey",
+    "x-ms-encryption-key-sha256": "encryptionKeySha256",
+    "x-ms-encryption-scope": "encryptionScope",
+    "x-ms-expiry-option": "expiryOption",
+    "x-ms-expiry-time": "expiryTime",
+    "x-ms-file-request-intent": "fileRequestIntent",
+    "x-ms-has-immutability-policy": "hasImmutabilityPolicy",
+    "x-ms-has-legal-hold": "hasLegalHold",
+    "x-ms-if-sequence-number-eq": "ifSequenceNumberEq",
+    "x-ms-if-sequence-number-le": "ifSequenceNumberLe",
+    "x-ms-if-sequence-number-lt": "ifSequenceNumberLt",
+    "x-ms-if-tags": "ifTags",
+    "x-ms-immutability-policy-mode": "immutabilityPolicyMode",
+    "x-ms-immutability-policy-until-date": "immutabilityPolicyUntilDate",
+    "x-ms-immutable-storage-with-versioning-enabled": "immutableStorageWithVersioningEnabled",
+    "x-ms-incremental-copy": "incrementalCopy",
+    "x-ms-is-current-version": "isCurrentVersion",
+    "x-ms-is-hns-enabled": "isHnsEnabled",
+    "x-ms-last-access-time": "lastAccessTime",
+    "x-ms-lease-break-period": "leaseBreakPeriod",
+    "x-ms-lease-duration": "leaseDuration",
+    "x-ms-lease-id": "leaseId",
+    "x-ms-lease-state": "leaseState",
+    "x-ms-lease-status": "leaseStatus",
+    "x-ms-lease-time": "leaseTime",
+    "x-ms-legal-hold": "legalHold",
+    "x-ms-or-policy-id": "orPolicyId",
+    "x-ms-page-write": "pageWrite",
+    "x-ms-previous-snapshot-url": "previousSnapshotUrl",
+    "x-ms-proposed-lease-id": "proposedLeaseId",
+    "x-ms-range-get-content-crc64": "rangeGetContentCrc64",
+    "x-ms-range-get-content-md5": "rangeGetContentMd5",
+    "x-ms-rehydrate-priority": "rehydratePriority",
+    "x-ms-request-id": "requestId",
+    "x-ms-request-server-encrypted": "requestServerEncrypted",
+    "x-ms-seal-blob": "sealBlob",
+    "x-ms-sequence-number-action": "sequenceNumberAction",
+    "x-ms-server-encrypted": "serverEncrypted",
+    "x-ms-sku-name": "skuName",
+    "x-ms-smart-access-tier": "smartAccessTier",
+    "x-ms-snapshot": "snapshot",
+    "x-ms-source-container-name": "sourceContainerName",
+    "x-ms-source-content-crc64": "sourceContentCrc64",
+    "x-ms-source-content-md5": "sourceContentMd5",
+    "x-ms-source-encryption-algorithm": "sourceEncryptionAlgorithm",
+    "x-ms-source-encryption-key": "sourceEncryptionKey",
+    "x-ms-source-encryption-key-sha256": "sourceEncryptionKeySha256",
+    "x-ms-source-if-match": "sourceIfMatch",
+    "x-ms-source-if-modified-since": "sourceIfModifiedSince",
+    "x-ms-source-if-none-match": "sourceIfNoneMatch",
+    "x-ms-source-if-tags": "sourceIfTags",
+    "x-ms-source-if-unmodified-since": "sourceIfUnmodifiedSince",
+    "x-ms-source-lease-id": "sourceLeaseId",
+    "x-ms-source-range": "sourceRange",
+    "x-ms-structured-body": "structuredBody",
+    "x-ms-structured-content-length": "structuredContentLength",
+    "x-ms-tag-count": "tagCount",
+    "x-ms-tags": "tags",
+    "x-ms-version-id": "versionId",
+    "x-ms-meta-*": "metadata",
+    "x-ms-or-*": "objectReplication",
+    "blockid": "blockId",
+    "blocklisttype": "blockListType",
+    "copyid": "copyId",
+    "maxresults": "maxResults",
+    "versionid": "versionId",
+    "prevsnapshot": "previousSnapshot",
+    "deletetype": "deleteType"
+  },
+  "types": {
+    "Error": "StorageError"
+  },
+  "parameters": {
+    "Content-Length": null,
+    "x-ms-meta": {
+      "name": "x-ms-meta-*",
+      "type": "object"
+    }
+  },
+  "headers": {
+    "x-ms-meta": {
+      "name": "x-ms-meta-*",
+      "type": "object"
+    },
+    "x-ms-or": {
+      "name": "x-ms-or-*",
+      "type": "object"
+    }
+  },
+  "paths": {
+    "/": "/{container}/{blob}",
+    "?comp=appendblock": "/{container}/{blob}?comp=appendblock#appendBlock",
+    "?comp=appendblock&_overload=appendBlockFromUrl": "/{container}/{blob}?comp=appendblock#appendBlockFromUrl",
+    "?comp=batch": "/?comp=batch",
+    "?comp=blobs": "/?comp=blobs",
+    "?comp=block": "/{container}/{blob}?comp=block#stageBlock",
+    "?comp=block&_overload=stageBlockFromUrl": "/{container}/{blob}?comp=block#stageBlockFromUrl",
+    "?comp=blocklist": "/{container}/{blob}?comp=blocklist",
+    "?comp=blocklist&_overload=getBlockList": "/{container}/{blob}?comp=blocklist",
+    "?comp=copy": "/{container}/{blob}?comp=copy#x-ms-copy-action=abort",
+    "?comp=expiry": "/{container}/{blob}?comp=expiry",
+    "?comp=immutabilityPolicies": "/{container}/{blob}?comp=immutabilityPolicies",
+    "?comp=immutabilityPolicies&_overload=deleteImmutabilityPolicy": "/{container}/{blob}?comp=immutabilityPolicies",
+    "?comp=incrementalcopy": "/{container}/{blob}?comp=incrementalcopy",
+    "?comp=layout": "/{container}/{blob}?comp=layout",
+    "?comp=lease": "/{container}/{blob}?comp=lease#x-ms-lease-action=acquire",
+    "?comp=lease&_overload=breakLease": "/{container}/{blob}?comp=lease#x-ms-lease-action=break",
+    "?comp=lease&_overload=changeLease": "/{container}/{blob}?comp=lease#x-ms-lease-action=change",
+    "?comp=lease&_overload=releaseLease": "/{container}/{blob}?comp=lease#x-ms-lease-action=release",
+    "?comp=lease&_overload=renewLease": "/{container}/{blob}?comp=lease#x-ms-lease-action=renew",
+    "?comp=lease&restype=container": "/{container}?comp=lease&restype=container#x-ms-lease-action=acquire",
+    "?comp=lease&restype=container&_overload=breakLease": "/{container}?comp=lease&restype=container#x-ms-lease-action=break",
+    "?comp=lease&restype=container&_overload=changeLease": "/{container}?comp=lease&restype=container#x-ms-lease-action=change",
+    "?comp=lease&restype=container&_overload=releaseLease": "/{container}?comp=lease&restype=container#x-ms-lease-action=release",
+    "?comp=lease&restype=container&_overload=renewLease": "/{container}?comp=lease&restype=container#x-ms-lease-action=renew",
+    "?comp=legalhold": "/{container}/{blob}?comp=legalhold",
+    "?comp=list": "/?comp=list",
+    "?comp=metadata": "/{container}/{blob}?comp=metadata",
+    "?comp=page": "/{container}/{blob}?comp=page#uploadPages",
+    "?comp=page&_overload=clearPages": "/{container}/{blob}?comp=page#x-ms-page-write=clear",
+    "?comp=page&_overload=uploadPagesFromUrl": "/{container}/{blob}?comp=page#uploadPagesFromUrl",
+    "?comp=pagelist": "/{container}/{blob}?comp=pagelist#getPageRanges",
+    "?comp=pagelist&_overload=getPageRangesDiff": "/{container}/{blob}?comp=pagelist#getPageRangesDiff",
+    "?comp=properties": "/{container}/{blob}?comp=properties#setProperties",
+    "?comp=properties&_overload=resize": "/{container}/{blob}?comp=properties#resize",
+    "?comp=properties&_overload=setSequenceNumber": "/{container}/{blob}?comp=properties#setSequenceNumber",
+    "?comp=query": "/{container}/{blob}?comp=query",
+    "?comp=seal": "/{container}/{blob}?comp=seal",
+    "?comp=snapshot": "/{container}/{blob}?comp=snapshot",
+    "?comp=tags": "/{container}/{blob}?comp=tags",
+    "?comp=tags&_overload=setTags": "/{container}/{blob}?comp=tags",
+    "?comp=tier": "/{container}/{blob}?comp=tier",
+    "?comp=undelete": "/{container}/{blob}?comp=undelete",
+    "?restype=account&comp=properties": "/?restype=account&comp=properties",
+    "?restype=account&comp=properties&_overload=getAccountInfo": "/{container}/{blob}?restype=account&comp=properties",
+    "?restype=container": "/{container}?restype=container",
+    "?restype=container&_overload=delete": "/{container}?restype=container",
+    "?restype=container&_overload=getProperties": "/{container}?restype=container",
+    "?restype=container&comp=acl": "/{container}?restype=container&comp=acl",
+    "?restype=container&comp=acl&_overload=setAccessPolicy": "/{container}?restype=container&comp=acl",
+    "?restype=container&comp=batch": "/{container}?restype=container&comp=batch",
+    "?restype=container&comp=blobs": "/{container}?restype=container&comp=blobs",
+    "?restype=container&comp=list": "/{container}?restype=container&comp=list#listBlobs",
+    "?restype=container&comp=list&_overload=listBlobFlatSegmentApacheArrow": "/{container}?restype=container&comp=list#listBlobsArrow",
+    "?restype=container&comp=list&_overload=listBlobHierarchySegment": "/{container}?restype=container&comp=list#listBlobsByHierarchy",
+    "?restype=container&comp=list&_overload=listBlobHierarchySegmentApacheArrow": "/{container}?restype=container&comp=list#listBlobsByHierarchyArrow",
+    "?restype=container&comp=metadata": "/{container}?restype=container&comp=metadata",
+    "?restype=container&comp=rename": "/{container}?restype=container&comp=rename",
+    "?restype=container&comp=session": "/{container}?restype=container&comp=session",
+    "?restype=container&comp=undelete": "/{container}?restype=container&comp=undelete",
+    "?restype=service&comp=properties": "/?restype=service&comp=properties",
+    "?restype=service&comp=properties&_overload=getProperties": "/?restype=service&comp=properties",
+    "?restype=service&comp=stats": "/?restype=service&comp=stats",
+    "?restype=service&comp=userdelegationkey": "/?restype=service&comp=userdelegationkey",
+    "/?_overload=copyFromUrl": "/{container}/{blob}#x-ms-requires-sync=true",
+    "/?_overload=create": "/{container}/{blob}#x-ms-blob-type=AppendBlob",
+    "/?_overload=upload": "/{container}/{blob}#uploadBlockBlob",
+    "/?_overload=uploadBlobFromUrl": "/{container}/{blob}#uploadBlockBlobFromUrl"
+  },
+  "corrections": {
+    "definitions": {
+      "BlobItem": {
+        "required": [
+          "Name",
+          "Properties"
+        ]
+      },
+      "Azure.Core.eTag": {
+        "xml": null
+      },
+      "Azure.Core.uuid": {
+        "xml": null
+      }
+    },
+    "paths": {
+      "/?comp=batch": {
+        "post": {
+          "parameters": [
+            {
+              "name": "x-ms-version",
+              "in": "header",
+              "description": "Specifies the version of the operation to use for this request.",
+              "required": true,
+              "type": "string",
+              "x-ms-client-name": "version"
+            },
+            {
+              "name": "timeout",
+              "in": "query",
+              "description": "The timeout parameter is expressed in seconds. For more information, see <a href=\\\"https://docs.microsoft.com/en-us/rest/api/storageservices/fileservices/setting-timeouts-for-blob-service-operations\\\">Setting Timeouts for Blob Service Operations.</a>",
+              "required": false,
+              "type": "integer",
+              "format": "int32",
+              "minimum": 0
+            },
+            {
+              "name": "x-ms-client-request-id",
+              "in": "header",
+              "description": "An opaque, globally-unique, client-generated string identifier for the request.",
+              "required": false,
+              "type": "string",
+              "format": "uuid",
+              "x-ms-client-name": "clientRequestId"
+            },
+            {
+              "name": "body",
+              "in": "body",
+              "required": true,
+              "description": "The requests of the batch, one part each.",
+              "schema": {
+                "type": "string",
+                "format": "binary"
+              }
+            }
+          ],
+          "produces": [
+            "multipart/*"
+          ],
+          "responses": {
+            "202": {
+              "schema": {
+                "format": "binary"
+              },
+              "headers": {
+                "Content-Type": {
+                  "type": "string",
+                  "description": "The media type of the reply, which names its boundary."
+                }
+              }
+            }
+          }
+        }
+      },
+      "/{container}/{blob}": {
+        "parameters": [
+          {
+            "name": "container",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "description": "The name of the container."
+          },
+          {
+            "name": "blob",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "description": "The name of the blob, which may hold slashes.",
+            "x-multi-segment": true
+          }
+        ]
+      },
+      "/{container}/{blob}#uploadBlockBlob": {
+        "parameters": [
+          {
+            "name": "container",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "description": "The name of the container."
+          },
+          {
+            "name": "blob",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "description": "The name of the blob, which may hold slashes.",
+            "x-multi-segment": true
+          }
+        ]
+      },
+      "/{container}/{blob}#uploadBlockBlobFromUrl": {
+        "parameters": [
+          {
+            "name": "container",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "description": "The name of the container."
+          },
+          {
+            "name": "blob",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "description": "The name of the blob, which may hold slashes.",
+            "x-multi-segment": true
+          }
+        ]
+      },
+      "/{container}/{blob}#x-ms-blob-type=AppendBlob": {
+        "parameters": [
+          {
+            "name": "container",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "description": "The name of the container."
+          },
+          {
+            "name": "blob",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "description": "The name of the blob, which may hold slashes.",
+            "x-multi-segment": true
+          }
+        ]
+      },
+      "/{container}/{blob}#x-ms-blob-type=PageBlob": {
+        "put": {
+          "operationId": "PageBlob_Create",
+          "description": "Creates a new page blob.",
+          "parameters": [
+            {
+              "name": "x-ms-version",
+              "in": "header",
+              "description": "Specifies the version of the operation to use for this request.",
+              "required": true,
+              "type": "string",
+              "x-ms-client-name": "version"
+            },
+            {
+              "name": "x-ms-client-request-id",
+              "in": "header",
+              "description": "An opaque, globally-unique, client-generated string identifier for the request.",
+              "required": false,
+              "type": "string",
+              "format": "uuid",
+              "x-ms-client-name": "clientRequestId"
+            },
+            {
+              "name": "x-ms-meta-*",
+              "in": "header",
+              "description": "The metadata headers.",
+              "required": false,
+              "type": "object",
+              "x-ms-client-name": "metadata"
+            },
+            {
+              "name": "timeout",
+              "in": "query",
+              "description": "The timeout parameter is expressed in seconds. For more information, see <a href=\\\"https://docs.microsoft.com/en-us/rest/api/storageservices/fileservices/setting-timeouts-for-blob-service-operations\\\">Setting Timeouts for Blob Service Operations.</a>",
+              "required": false,
+              "type": "integer",
+              "format": "int32",
+              "minimum": 0
+            },
+            {
+              "name": "x-ms-blob-content-type",
+              "in": "header",
+              "description": "Specifies the blob's Content-Type. If specified, this property is stored with the blob and returned with a read request.",
+              "required": false,
+              "type": "string",
+              "x-ms-client-name": "blobContentType"
+            },
+            {
+              "name": "x-ms-blob-content-encoding",
+              "in": "header",
+              "description": "Specifies the blob's Content-Encoding. If specified, this property is stored with the blob and returned with a read request.",
+              "required": false,
+              "type": "string",
+              "x-ms-client-name": "blobContentEncoding"
+            },
+            {
+              "name": "x-ms-blob-content-language",
+              "in": "header",
+              "description": "Specifies the blob's Content-Language. If specified, this property is stored with the blob and returned with a read request.",
+              "required": false,
+              "type": "string",
+              "x-ms-client-name": "blobContentLanguage"
+            },
+            {
+              "name": "x-ms-blob-content-md5",
+              "in": "header",
+              "description": "The MD5 hash of the blob content that is stored as a property on the blob. Note: This hash is not validated.",
+              "required": false,
+              "type": "string",
+              "format": "byte",
+              "x-ms-client-name": "blobContentMd5"
+            },
+            {
+              "name": "x-ms-blob-cache-control",
+              "in": "header",
+              "description": "Specifies the blob's Cache-Control. If specified, this property is stored with the blob and returned with a read request.",
+              "required": false,
+              "type": "string",
+              "x-ms-client-name": "blobCacheControl"
+            },
+            {
+              "name": "x-ms-lease-id",
+              "in": "header",
+              "description": "If specified, the operation only succeeds if the resource's lease is active and matches this ID.",
+              "required": false,
+              "type": "string",
+              "x-ms-client-name": "leaseId"
+            },
+            {
+              "name": "x-ms-blob-content-disposition",
+              "in": "header",
+              "description": "Specifies the blob's Content-Disposition. If specified, this property is stored with the blob and returned with a read request.",
+              "required": false,
+              "type": "string",
+              "x-ms-client-name": "blobContentDisposition"
+            },
+            {
+              "name": "x-ms-encryption-key",
+              "in": "header",
+              "description": "Specifies the encryption key to use to encrypt the data provided in the request.",
+              "required": false,
+              "type": "string",
+              "x-ms-client-name": "encryptionKey"
+            },
+            {
+              "name": "x-ms-encryption-key-sha256",
+              "in": "header",
+              "description": "The SHA-256 hash of the provided encryption key. Must be provided if the encryption key is provided.",
+              "required": false,
+              "type": "string",
+              "x-ms-client-name": "encryptionKeySha256"
+            },
+            {
+              "name": "x-ms-encryption-algorithm",
+              "in": "header",
+              "description": "The algorithm used to produce the encryption key hash. Must be provided if the encryption key is provided.",
+              "required": false,
+              "type": "string",
+              "enum": [
+                "AES256"
+              ],
+              "x-ms-enum": {
+                "name": "EncryptionAlgorithmType",
+                "modelAsString": false,
+                "values": [
+                  {
+                    "name": "AES256",
+                    "value": "AES256",
+                    "description": "The AES256 encryption algorithm."
+                  }
+                ]
+              },
+              "x-ms-client-name": "encryptionAlgorithm"
+            },
+            {
+              "name": "x-ms-encryption-scope",
+              "in": "header",
+              "description": "Specifies the encryption scope used to encrypt the data.",
+              "required": false,
+              "type": "string",
+              "x-ms-client-name": "encryptionScope"
+            },
+            {
+              "name": "If-Modified-Since",
+              "in": "header",
+              "description": "Specify this value to operate only on a blob if it has been modified since the specified date-time.",
+              "required": false,
+              "type": "string",
+              "format": "date-time-rfc7231",
+              "x-ms-client-name": "ifModifiedSince"
+            },
+            {
+              "name": "If-Unmodified-Since",
+              "in": "header",
+              "description": "Specify this value to operate only on a blob if it has not been modified since the specified date-time.",
+              "required": false,
+              "type": "string",
+              "format": "date-time-rfc7231",
+              "x-ms-client-name": "ifUnmodifiedSince"
+            },
+            {
+              "name": "If-None-Match",
+              "in": "header",
+              "description": "Specify this value to operate only on a blob with a non-matching Etag value.",
+              "required": false,
+              "type": "string",
+              "x-ms-client-name": "ifNoneMatch"
+            },
+            {
+              "name": "If-Match",
+              "in": "header",
+              "description": "Specify this value to operate only on a blob with a matching Etag value.",
+              "required": false,
+              "type": "string",
+              "x-ms-client-name": "ifMatch"
+            },
+            {
+              "name": "x-ms-if-tags",
+              "in": "header",
+              "description": "Specifies a SQL-like where clause on blob tags to operate only on a blob with matching tags.",
+              "required": false,
+              "type": "string",
+              "x-ms-client-name": "ifTags"
+            },
+            {
+              "name": "x-ms-tags",
+              "in": "header",
+              "description": "The blob tags.",
+              "required": false,
+              "type": "string",
+              "x-ms-client-name": "BlobTagsString"
+            },
+            {
+              "name": "x-ms-immutability-policy-until-date",
+              "in": "header",
+              "description": "The date-time that indicates the time at which the blob immutability policy will expire.",
+              "required": false,
+              "type": "string",
+              "format": "date-time-rfc7231",
+              "x-ms-client-name": "immutabilityPolicyExpiry"
+            },
+            {
+              "name": "x-ms-immutability-policy-mode",
+              "in": "header",
+              "description": "Indicates the immutability policy mode of the blob.",
+              "required": false,
+              "type": "string",
+              "enum": [
+                "mutable",
+                "locked",
+                "unlocked"
+              ],
+              "x-ms-enum": {
+                "name": "ImmutabilityPolicyMode",
+                "modelAsString": false,
+                "values": [
+                  {
+                    "name": "Mutable",
+                    "value": "mutable",
+                    "description": "Response only. The immutability policy is mutable."
+                  },
+                  {
+                    "name": "Locked",
+                    "value": "locked",
+                    "description": "The immutability policy is locked."
+                  },
+                  {
+                    "name": "Unlocked",
+                    "value": "unlocked",
+                    "description": "The immutability policy is unlocked."
+                  }
+                ]
+              },
+              "x-ms-client-name": "immutabilityPolicyMode"
+            },
+            {
+              "name": "x-ms-legal-hold",
+              "in": "header",
+              "description": "Indicates whether the blob has a legal hold.",
+              "required": false,
+              "type": "boolean",
+              "x-ms-client-name": "legalHold"
+            },
+            {
+              "name": "x-ms-blob-type",
+              "in": "header",
+              "description": "The type of the blob.",
+              "required": true,
+              "type": "string",
+              "enum": [
+                "PageBlob"
+              ],
+              "x-ms-client-name": "blobType"
+            },
+            {
+              "name": "x-ms-access-tier",
+              "x-ms-client-name": "tier",
+              "in": "header",
+              "required": false,
+              "type": "string",
+              "enum": [
+                "P4",
+                "P6",
+                "P10",
+                "P15",
+                "P20",
+                "P30",
+                "P40",
+                "P50",
+                "P60",
+                "P70",
+                "P80"
+              ],
+              "x-ms-enum": {
+                "name": "PremiumPageBlobAccessTier",
+                "modelAsString": true
+              },
+              "x-ms-parameter-location": "method",
+              "description": "Optional. Indicates the tier to be set on the page blob."
+            },
+            {
+              "name": "x-ms-blob-content-length",
+              "x-ms-client-name": "blobContentLength",
+              "in": "header",
+              "required": true,
+              "type": "integer",
+              "format": "int64",
+              "x-ms-parameter-location": "method",
+              "description": "This header specifies the maximum size for the page blob, up to 1 TB. The page blob size must be aligned to a 512-byte boundary."
+            },
+            {
+              "name": "x-ms-blob-sequence-number",
+              "x-ms-client-name": "blobSequenceNumber",
+              "in": "header",
+              "required": false,
+              "type": "integer",
+              "format": "int64",
+              "default": 0,
+              "x-ms-parameter-location": "method",
+              "description": "Set for page blobs only. The sequence number is a user-controlled value that you can use to track requests. The value of the sequence number must be between 0 and 2^63 - 1."
+            }
+          ],
+          "responses": {
+            "201": {
+              "description": "The request has succeeded and a new resource has been created as a result.",
+              "headers": {
+                "Content-MD5": {
+                  "type": "string",
+                  "format": "byte",
+                  "description": "The blob content MD5 hash. Only returned if the full blob is read."
+                },
+                "Date": {
+                  "type": "string",
+                  "format": "date-time-rfc7231",
+                  "description": "Date-time value generated by the service that indicates the time at which the response was initiated."
+                },
+                "ETag": {
+                  "type": "string",
+                  "description": "An opaque identifier for the current state of the resource."
+                },
+                "Last-Modified": {
+                  "type": "string",
+                  "format": "date-time-rfc7231",
+                  "description": "The date-time that the resource was last modified."
+                },
+                "x-ms-client-request-id": {
+                  "type": "string",
+                  "format": "uuid",
+                  "description": "An opaque, globally-unique, client-generated string identifier for the request."
+                },
+                "x-ms-encryption-key-sha256": {
+                  "type": "string",
+                  "description": "The SHA-256 hash of the provided encryption key."
+                },
+                "x-ms-encryption-scope": {
+                  "type": "string",
+                  "description": "Specifies the encryption scope used to encrypt the data."
+                },
+                "x-ms-request-id": {
+                  "type": "string",
+                  "format": "uuid",
+                  "description": "An opaque, globally-unique, server-generated string identifier for the request."
+                },
+                "x-ms-request-server-encrypted": {
+                  "type": "boolean",
+                  "description": "Indicates whether the contents of the request are successfully encrypted."
+                },
+                "x-ms-version": {
+                  "type": "string",
+                  "description": "Specifies the version of the operation to use for this request."
+                },
+                "x-ms-version-id": {
+                  "type": "string",
+                  "description": "The version ID of the blob."
+                }
+              }
+            },
+            "default": {
+              "description": "An unexpected error response.",
+              "schema": {
+                "$ref": "#/definitions/Error"
+              },
+              "headers": {
+                "x-ms-copy-source-error-code": {
+                  "type": "string",
+                  "description": "The error code for the copy source."
+                },
+                "x-ms-copy-source-status-code": {
+                  "type": "integer",
+                  "format": "int32",
+                  "description": "The status code for the copy source."
+                },
+                "x-ms-error-code": {
+                  "type": "string",
+                  "description": "The error code."
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "container",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "description": "The name of the container."
+          },
+          {
+            "name": "blob",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "description": "The name of the blob, which may hold slashes.",
+            "x-multi-segment": true
+          }
+        ]
+      },
+      "/{container}/{blob}#x-ms-requires-sync=true": {
+        "parameters": [
+          {
+            "name": "container",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "description": "The name of the container."
+          },
+          {
+            "name": "blob",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "description": "The name of the blob, which may hold slashes.",
+            "x-multi-segment": true
+          }
+        ]
+      },
+      "/{container}/{blob}?comp=appendblock#appendBlock": {
+        "parameters": [
+          {
+            "name": "container",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "description": "The name of the container."
+          },
+          {
+            "name": "blob",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "description": "The name of the blob, which may hold slashes.",
+            "x-multi-segment": true
+          }
+        ]
+      },
+      "/{container}/{blob}?comp=appendblock#appendBlockFromUrl": {
+        "parameters": [
+          {
+            "name": "container",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "description": "The name of the container."
+          },
+          {
+            "name": "blob",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "description": "The name of the blob, which may hold slashes.",
+            "x-multi-segment": true
+          }
+        ]
+      },
+      "/{container}/{blob}?comp=block#stageBlock": {
+        "parameters": [
+          {
+            "name": "container",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "description": "The name of the container."
+          },
+          {
+            "name": "blob",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "description": "The name of the blob, which may hold slashes.",
+            "x-multi-segment": true
+          }
+        ]
+      },
+      "/{container}/{blob}?comp=block#stageBlockFromUrl": {
+        "parameters": [
+          {
+            "name": "container",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "description": "The name of the container."
+          },
+          {
+            "name": "blob",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "description": "The name of the blob, which may hold slashes.",
+            "x-multi-segment": true
+          }
+        ]
+      },
+      "/{container}/{blob}?comp=blocklist": {
+        "parameters": [
+          {
+            "name": "container",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "description": "The name of the container."
+          },
+          {
+            "name": "blob",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "description": "The name of the blob, which may hold slashes.",
+            "x-multi-segment": true
+          }
+        ]
+      },
+      "/{container}/{blob}?comp=copy#x-ms-copy-action=abort": {
+        "parameters": [
+          {
+            "name": "container",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "description": "The name of the container."
+          },
+          {
+            "name": "blob",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "description": "The name of the blob, which may hold slashes.",
+            "x-multi-segment": true
+          }
+        ]
+      },
+      "/{container}/{blob}?comp=expiry": {
+        "parameters": [
+          {
+            "name": "container",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "description": "The name of the container."
+          },
+          {
+            "name": "blob",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "description": "The name of the blob, which may hold slashes.",
+            "x-multi-segment": true
+          }
+        ]
+      },
+      "/{container}/{blob}?comp=immutabilityPolicies": {
+        "parameters": [
+          {
+            "name": "container",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "description": "The name of the container."
+          },
+          {
+            "name": "blob",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "description": "The name of the blob, which may hold slashes.",
+            "x-multi-segment": true
+          }
+        ]
+      },
+      "/{container}/{blob}?comp=incrementalcopy": {
+        "parameters": [
+          {
+            "name": "container",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "description": "The name of the container."
+          },
+          {
+            "name": "blob",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "description": "The name of the blob, which may hold slashes.",
+            "x-multi-segment": true
+          }
+        ]
+      },
+      "/{container}/{blob}?comp=layout": {
+        "parameters": [
+          {
+            "name": "container",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "description": "The name of the container."
+          },
+          {
+            "name": "blob",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "description": "The name of the blob, which may hold slashes.",
+            "x-multi-segment": true
+          }
+        ]
+      },
+      "/{container}/{blob}?comp=lease#x-ms-lease-action=acquire": {
+        "parameters": [
+          {
+            "name": "container",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "description": "The name of the container."
+          },
+          {
+            "name": "blob",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "description": "The name of the blob, which may hold slashes.",
+            "x-multi-segment": true
+          }
+        ]
+      },
+      "/{container}/{blob}?comp=lease#x-ms-lease-action=break": {
+        "parameters": [
+          {
+            "name": "container",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "description": "The name of the container."
+          },
+          {
+            "name": "blob",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "description": "The name of the blob, which may hold slashes.",
+            "x-multi-segment": true
+          }
+        ]
+      },
+      "/{container}/{blob}?comp=lease#x-ms-lease-action=change": {
+        "parameters": [
+          {
+            "name": "container",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "description": "The name of the container."
+          },
+          {
+            "name": "blob",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "description": "The name of the blob, which may hold slashes.",
+            "x-multi-segment": true
+          }
+        ]
+      },
+      "/{container}/{blob}?comp=lease#x-ms-lease-action=release": {
+        "parameters": [
+          {
+            "name": "container",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "description": "The name of the container."
+          },
+          {
+            "name": "blob",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "description": "The name of the blob, which may hold slashes.",
+            "x-multi-segment": true
+          }
+        ]
+      },
+      "/{container}/{blob}?comp=lease#x-ms-lease-action=renew": {
+        "parameters": [
+          {
+            "name": "container",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "description": "The name of the container."
+          },
+          {
+            "name": "blob",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "description": "The name of the blob, which may hold slashes.",
+            "x-multi-segment": true
+          }
+        ]
+      },
+      "/{container}/{blob}?comp=legalhold": {
+        "parameters": [
+          {
+            "name": "container",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "description": "The name of the container."
+          },
+          {
+            "name": "blob",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "description": "The name of the blob, which may hold slashes.",
+            "x-multi-segment": true
+          }
+        ]
+      },
+      "/{container}/{blob}?comp=metadata": {
+        "parameters": [
+          {
+            "name": "container",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "description": "The name of the container."
+          },
+          {
+            "name": "blob",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "description": "The name of the blob, which may hold slashes.",
+            "x-multi-segment": true
+          }
+        ]
+      },
+      "/{container}/{blob}?comp=page#uploadPages": {
+        "parameters": [
+          {
+            "name": "container",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "description": "The name of the container."
+          },
+          {
+            "name": "blob",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "description": "The name of the blob, which may hold slashes.",
+            "x-multi-segment": true
+          }
+        ]
+      },
+      "/{container}/{blob}?comp=page#uploadPagesFromUrl": {
+        "parameters": [
+          {
+            "name": "container",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "description": "The name of the container."
+          },
+          {
+            "name": "blob",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "description": "The name of the blob, which may hold slashes.",
+            "x-multi-segment": true
+          }
+        ]
+      },
+      "/{container}/{blob}?comp=page#x-ms-page-write=clear": {
+        "parameters": [
+          {
+            "name": "container",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "description": "The name of the container."
+          },
+          {
+            "name": "blob",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "description": "The name of the blob, which may hold slashes.",
+            "x-multi-segment": true
+          }
+        ]
+      },
+      "/{container}/{blob}?comp=pagelist#getPageRanges": {
+        "parameters": [
+          {
+            "name": "container",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "description": "The name of the container."
+          },
+          {
+            "name": "blob",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "description": "The name of the blob, which may hold slashes.",
+            "x-multi-segment": true
+          }
+        ]
+      },
+      "/{container}/{blob}?comp=pagelist#getPageRangesDiff": {
+        "parameters": [
+          {
+            "name": "container",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "description": "The name of the container."
+          },
+          {
+            "name": "blob",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "description": "The name of the blob, which may hold slashes.",
+            "x-multi-segment": true
+          }
+        ]
+      },
+      "/{container}/{blob}?comp=properties#resize": {
+        "parameters": [
+          {
+            "name": "container",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "description": "The name of the container."
+          },
+          {
+            "name": "blob",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "description": "The name of the blob, which may hold slashes.",
+            "x-multi-segment": true
+          }
+        ]
+      },
+      "/{container}/{blob}?comp=properties#setProperties": {
+        "parameters": [
+          {
+            "name": "container",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "description": "The name of the container."
+          },
+          {
+            "name": "blob",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "description": "The name of the blob, which may hold slashes.",
+            "x-multi-segment": true
+          }
+        ]
+      },
+      "/{container}/{blob}?comp=properties#setSequenceNumber": {
+        "parameters": [
+          {
+            "name": "container",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "description": "The name of the container."
+          },
+          {
+            "name": "blob",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "description": "The name of the blob, which may hold slashes.",
+            "x-multi-segment": true
+          }
+        ]
+      },
+      "/{container}/{blob}?comp=query": {
+        "parameters": [
+          {
+            "name": "container",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "description": "The name of the container."
+          },
+          {
+            "name": "blob",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "description": "The name of the blob, which may hold slashes.",
+            "x-multi-segment": true
+          }
+        ]
+      },
+      "/{container}/{blob}?comp=seal": {
+        "parameters": [
+          {
+            "name": "container",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "description": "The name of the container."
+          },
+          {
+            "name": "blob",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "description": "The name of the blob, which may hold slashes.",
+            "x-multi-segment": true
+          }
+        ]
+      },
+      "/{container}/{blob}?comp=snapshot": {
+        "parameters": [
+          {
+            "name": "container",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "description": "The name of the container."
+          },
+          {
+            "name": "blob",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "description": "The name of the blob, which may hold slashes.",
+            "x-multi-segment": true
+          }
+        ]
+      },
+      "/{container}/{blob}?comp=tags": {
+        "parameters": [
+          {
+            "name": "container",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "description": "The name of the container."
+          },
+          {
+            "name": "blob",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "description": "The name of the blob, which may hold slashes.",
+            "x-multi-segment": true
+          }
+        ]
+      },
+      "/{container}/{blob}?comp=tier": {
+        "parameters": [
+          {
+            "name": "container",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "description": "The name of the container."
+          },
+          {
+            "name": "blob",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "description": "The name of the blob, which may hold slashes.",
+            "x-multi-segment": true
+          }
+        ]
+      },
+      "/{container}/{blob}?comp=undelete": {
+        "parameters": [
+          {
+            "name": "container",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "description": "The name of the container."
+          },
+          {
+            "name": "blob",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "description": "The name of the blob, which may hold slashes.",
+            "x-multi-segment": true
+          }
+        ]
+      },
+      "/{container}/{blob}?restype=account&comp=properties": {
+        "parameters": [
+          {
+            "name": "container",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "description": "The name of the container."
+          },
+          {
+            "name": "blob",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "description": "The name of the blob, which may hold slashes.",
+            "x-multi-segment": true
+          }
+        ]
+      },
+      "/{container}?comp=lease&restype=container#x-ms-lease-action=acquire": {
+        "parameters": [
+          {
+            "name": "container",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "description": "The name of the container."
+          }
+        ]
+      },
+      "/{container}?comp=lease&restype=container#x-ms-lease-action=break": {
+        "parameters": [
+          {
+            "name": "container",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "description": "The name of the container."
+          }
+        ]
+      },
+      "/{container}?comp=lease&restype=container#x-ms-lease-action=change": {
+        "parameters": [
+          {
+            "name": "container",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "description": "The name of the container."
+          }
+        ]
+      },
+      "/{container}?comp=lease&restype=container#x-ms-lease-action=release": {
+        "parameters": [
+          {
+            "name": "container",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "description": "The name of the container."
+          }
+        ]
+      },
+      "/{container}?comp=lease&restype=container#x-ms-lease-action=renew": {
+        "parameters": [
+          {
+            "name": "container",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "description": "The name of the container."
+          }
+        ]
+      },
+      "/{container}?restype=account&comp=properties": {
+        "get": {
+          "operationId": "Container_GetAccountInfo",
+          "description": "Returns information about the storage account.",
+          "parameters": [
+            {
+              "name": "x-ms-version",
+              "in": "header",
+              "description": "Specifies the version of the operation to use for this request.",
+              "required": true,
+              "type": "string",
+              "x-ms-client-name": "version"
+            },
+            {
+              "name": "x-ms-client-request-id",
+              "in": "header",
+              "description": "An opaque, globally-unique, client-generated string identifier for the request.",
+              "required": false,
+              "type": "string",
+              "format": "uuid",
+              "x-ms-client-name": "clientRequestId"
+            },
+            {
+              "name": "timeout",
+              "in": "query",
+              "description": "The timeout parameter is expressed in seconds. For more information, see <a href=\\\"https://docs.microsoft.com/en-us/rest/api/storageservices/fileservices/setting-timeouts-for-blob-service-operations\\\">Setting Timeouts for Blob Service Operations.</a>",
+              "required": false,
+              "type": "integer",
+              "format": "int32",
+              "minimum": 0
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "The request has succeeded.",
+              "headers": {
+                "Date": {
+                  "type": "string",
+                  "format": "date-time-rfc7231",
+                  "description": "Date-time value generated by the service that indicates the time at which the response was initiated."
+                },
+                "x-ms-account-kind": {
+                  "type": "string",
+                  "description": "The account kind.",
+                  "enum": [
+                    "Storage",
+                    "BlobStorage",
+                    "StorageV2",
+                    "FileStorage",
+                    "BlockBlobStorage"
+                  ],
+                  "x-ms-enum": {
+                    "name": "AccountKind",
+                    "modelAsString": false,
+                    "values": [
+                      {
+                        "name": "Storage",
+                        "value": "Storage",
+                        "description": "A general-purpose account."
+                      },
+                      {
+                        "name": "BlobStorage",
+                        "value": "BlobStorage",
+                        "description": "A blob storage account."
+                      },
+                      {
+                        "name": "StorageV2",
+                        "value": "StorageV2",
+                        "description": "A storage V2 account."
+                      },
+                      {
+                        "name": "FileStorage",
+                        "value": "FileStorage",
+                        "description": "A file storage account."
+                      },
+                      {
+                        "name": "BlockBlobStorage",
+                        "value": "BlockBlobStorage",
+                        "description": "A block blob storage account."
+                      }
+                    ]
+                  }
+                },
+                "x-ms-client-request-id": {
+                  "type": "string",
+                  "format": "uuid",
+                  "description": "An opaque, globally-unique, client-generated string identifier for the request."
+                },
+                "x-ms-is-hns-enabled": {
+                  "type": "boolean",
+                  "description": "Indicates if the account has hierarchical namespace enabled."
+                },
+                "x-ms-request-id": {
+                  "type": "string",
+                  "format": "uuid",
+                  "description": "An opaque, globally-unique, server-generated string identifier for the request."
+                },
+                "x-ms-sku-name": {
+                  "type": "string",
+                  "description": "The SKU name of the account.",
+                  "enum": [
+                    "Standard_LRS",
+                    "Standard_GRS",
+                    "Standard_RAGRS",
+                    "Standard_ZRS",
+                    "Premium_LRS",
+                    "Standard_GZRS",
+                    "Premium_ZRS",
+                    "Standard_RAGZRS"
+                  ],
+                  "x-ms-enum": {
+                    "name": "SkuName",
+                    "modelAsString": false,
+                    "values": [
+                      {
+                        "name": "StandardLRS",
+                        "value": "Standard_LRS",
+                        "description": "The standard LRS SKU."
+                      },
+                      {
+                        "name": "StandardGRS",
+                        "value": "Standard_GRS",
+                        "description": "The standard GRS SKU."
+                      },
+                      {
+                        "name": "StandardRAGRS",
+                        "value": "Standard_RAGRS",
+                        "description": "The standard RAGRS SKU."
+                      },
+                      {
+                        "name": "StandardZRS",
+                        "value": "Standard_ZRS",
+                        "description": "The standard ZRS SKU."
+                      },
+                      {
+                        "name": "PremiumLRS",
+                        "value": "Premium_LRS",
+                        "description": "The premium LRS SKU."
+                      },
+                      {
+                        "name": "StandardGZRS",
+                        "value": "Standard_GZRS",
+                        "description": "The standard GZRS SKU."
+                      },
+                      {
+                        "name": "PremiumZRS",
+                        "value": "Premium_ZRS",
+                        "description": "The premium ZRS SKU."
+                      },
+                      {
+                        "name": "StandardRAGZRS",
+                        "value": "Standard_RAGZRS",
+                        "description": "The standard RAGZRS SKU."
+                      }
+                    ]
+                  }
+                },
+                "x-ms-version": {
+                  "type": "string",
+                  "description": "Specifies the version of the operation to use for this request."
+                }
+              }
+            },
+            "default": {
+              "description": "An unexpected error response.",
+              "schema": {
+                "$ref": "#/definitions/Error"
+              },
+              "headers": {
+                "x-ms-copy-source-error-code": {
+                  "type": "string",
+                  "description": "The error code for the copy source."
+                },
+                "x-ms-copy-source-status-code": {
+                  "type": "integer",
+                  "format": "int32",
+                  "description": "The status code for the copy source."
+                },
+                "x-ms-error-code": {
+                  "type": "string",
+                  "description": "The error code."
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "container",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "description": "The name of the container."
+          }
+        ]
+      },
+      "/{container}?restype=container": {
+        "parameters": [
+          {
+            "name": "container",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "description": "The name of the container."
+          }
+        ]
+      },
+      "/{container}?restype=container&comp=acl": {
+        "parameters": [
+          {
+            "name": "container",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "description": "The name of the container."
+          }
+        ]
+      },
+      "/{container}?restype=container&comp=batch": {
+        "parameters": [
+          {
+            "name": "container",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "description": "The name of the container."
+          }
+        ],
+        "post": {
+          "parameters": [
+            {
+              "name": "x-ms-version",
+              "in": "header",
+              "description": "Specifies the version of the operation to use for this request.",
+              "required": true,
+              "type": "string",
+              "x-ms-client-name": "version"
+            },
+            {
+              "name": "timeout",
+              "in": "query",
+              "description": "The timeout parameter is expressed in seconds. For more information, see <a href=\\\"https://docs.microsoft.com/en-us/rest/api/storageservices/fileservices/setting-timeouts-for-blob-service-operations\\\">Setting Timeouts for Blob Service Operations.</a>",
+              "required": false,
+              "type": "integer",
+              "format": "int32",
+              "minimum": 0
+            },
+            {
+              "name": "x-ms-client-request-id",
+              "in": "header",
+              "description": "An opaque, globally-unique, client-generated string identifier for the request.",
+              "required": false,
+              "type": "string",
+              "format": "uuid",
+              "x-ms-client-name": "clientRequestId"
+            },
+            {
+              "name": "body",
+              "in": "body",
+              "required": true,
+              "description": "The requests of the batch, one part each.",
+              "schema": {
+                "type": "string",
+                "format": "binary"
+              }
+            }
+          ],
+          "produces": [
+            "multipart/*"
+          ],
+          "responses": {
+            "202": {
+              "schema": {
+                "format": "binary"
+              },
+              "headers": {
+                "Content-Type": {
+                  "type": "string",
+                  "description": "The media type of the reply, which names its boundary."
+                }
+              }
+            }
+          }
+        }
+      },
+      "/{container}?restype=container&comp=blobs": {
+        "parameters": [
+          {
+            "name": "container",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "description": "The name of the container."
+          }
+        ]
+      },
+      "/{container}?restype=container&comp=list#listBlobs": {
+        "parameters": [
+          {
+            "name": "container",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "description": "The name of the container."
+          }
+        ]
+      },
+      "/{container}?restype=container&comp=list#listBlobsArrow": {
+        "parameters": [
+          {
+            "name": "container",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "description": "The name of the container."
+          }
+        ]
+      },
+      "/{container}?restype=container&comp=list#listBlobsByHierarchy": {
+        "parameters": [
+          {
+            "name": "container",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "description": "The name of the container."
+          }
+        ]
+      },
+      "/{container}?restype=container&comp=list#listBlobsByHierarchyArrow": {
+        "parameters": [
+          {
+            "name": "container",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "description": "The name of the container."
+          }
+        ]
+      },
+      "/{container}?restype=container&comp=metadata": {
+        "parameters": [
+          {
+            "name": "container",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "description": "The name of the container."
+          }
+        ]
+      },
+      "/{container}?restype=container&comp=rename": {
+        "parameters": [
+          {
+            "name": "container",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "description": "The name of the container."
+          }
+        ]
+      },
+      "/{container}?restype=container&comp=session": {
+        "parameters": [
+          {
+            "name": "container",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "description": "The name of the container."
+          }
+        ]
+      },
+      "/{container}?restype=container&comp=undelete": {
+        "parameters": [
+          {
+            "name": "container",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "description": "The name of the container."
+          }
+        ]
+      }
+    }
+  }
+}
