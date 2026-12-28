@@ -25,3 +25,5 @@ The file was not changed by us. What we read differently is in `profile.json`:
   (https://github.com/MicrosoftDocs/azure-docs, `articles/storage/common/storage-rest-api-auth.md`).
 - A batch is bytes with the media type that names its boundary, in the request and in the reply. The description states
   a form for the one and a string for the other.
+- Encryption keys, the authorization of a copy's source, a user delegation key and a session's credentials are marked as
+  sensitive, so that no printed value shows them.

@@ -69,3 +69,22 @@ extension Microsoft.Azure.Storage.Blob.UserDelegationKey {
         )
     }
 }
+
+extension Microsoft.Azure.Storage.Blob.UserDelegationKey: Swift.CustomReflectable {
+    public var customMirror: Swift.Mirror {
+        Swift.Mirror(
+            self,
+            children: [
+                "signedOid": signedOid as Any,
+                "signedTid": signedTid as Any,
+                "signedStart": signedStart as Any,
+                "signedExpiry": signedExpiry as Any,
+                "signedService": signedService as Any,
+                "signedVersion": signedVersion as Any,
+                "value": "hidden",
+                "signedDelegatedUserTid": signedDelegatedUserTid as Any,
+            ],
+            displayStyle: .struct
+        )
+    }
+}

@@ -28,3 +28,16 @@ extension Microsoft.Azure.Storage.Blob.SessionCredentials {
         )
     }
 }
+
+extension Microsoft.Azure.Storage.Blob.SessionCredentials: Swift.CustomReflectable {
+    public var customMirror: Swift.Mirror {
+        Swift.Mirror(
+            self,
+            children: [
+                "sessionToken": sessionToken.map { _ in "hidden" } as Any,
+                "sessionKey": sessionKey.map { _ in "hidden" } as Any,
+            ],
+            displayStyle: .struct
+        )
+    }
+}

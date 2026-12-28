@@ -3525,6 +3525,45 @@ extension MicrosoftAzureStorageBlobContracts1.Request.UploadPagesFromUrlHeaders.
     }
 }
 
+extension MicrosoftAzureStorageBlobContracts1.Request.UploadPagesFromUrlHeaders.Values: Swift.CustomReflectable {
+    public var customMirror: Swift.Mirror {
+        Swift.Mirror(
+            self,
+            children: [
+                "copySource": copySource as Any,
+                "sourceRange": sourceRange as Any,
+                "range": range as Any,
+                "clientRequestId": clientRequestId as Any,
+                "sourceContentMd5": sourceContentMd5 as Any,
+                "sourceContentCrc64": sourceContentCrc64 as Any,
+                "encryptionKey": encryptionKey.map { _ in "hidden" } as Any,
+                "encryptionKeySha256": encryptionKeySha256 as Any,
+                "encryptionAlgorithm": encryptionAlgorithm as Any,
+                "encryptionScope": encryptionScope as Any,
+                "leaseId": leaseId as Any,
+                "ifSequenceNumberLe": ifSequenceNumberLe as Any,
+                "ifSequenceNumberLt": ifSequenceNumberLt as Any,
+                "ifSequenceNumberEq": ifSequenceNumberEq as Any,
+                "ifModifiedSince": ifModifiedSince as Any,
+                "ifUnmodifiedSince": ifUnmodifiedSince as Any,
+                "ifNoneMatch": ifNoneMatch as Any,
+                "ifMatch": ifMatch as Any,
+                "ifTags": ifTags as Any,
+                "sourceIfModifiedSince": sourceIfModifiedSince as Any,
+                "sourceIfUnmodifiedSince": sourceIfUnmodifiedSince as Any,
+                "sourceIfMatch": sourceIfMatch as Any,
+                "sourceIfNoneMatch": sourceIfNoneMatch as Any,
+                "copySourceAuthorization": copySourceAuthorization.map { _ in "hidden" } as Any,
+                "fileRequestIntent": fileRequestIntent as Any,
+                "sourceEncryptionKey": sourceEncryptionKey.map { _ in "hidden" } as Any,
+                "sourceEncryptionKeySha256": sourceEncryptionKeySha256 as Any,
+                "sourceEncryptionAlgorithm": sourceEncryptionAlgorithm as Any,
+            ],
+            displayStyle: .struct
+        )
+    }
+}
+
 extension MicrosoftAzureStorageBlobContracts1.Request.UploadPagesFromUrlHeaders {
     public static var names: [String] {
         [
@@ -3818,6 +3857,45 @@ extension MicrosoftAzureStorageBlobContracts1.Request.UploadPagesFromUrlHeaders 
     }
 }
 
+extension MicrosoftAzureStorageBlobContracts1.Request.UploadPagesFromUrlHeaders: Swift.CustomReflectable {
+    public var customMirror: Swift.Mirror {
+        Swift.Mirror(
+            self,
+            children: [
+                "copySource": copySource as Any,
+                "sourceRange": sourceRange as Any,
+                "range": range as Any,
+                "clientRequestId": clientRequestId as Any,
+                "sourceContentMd5": sourceContentMd5 as Any,
+                "sourceContentCrc64": sourceContentCrc64 as Any,
+                "encryptionKey": encryptionKey.map { _ in "hidden" } as Any,
+                "encryptionKeySha256": encryptionKeySha256 as Any,
+                "encryptionAlgorithm": encryptionAlgorithm as Any,
+                "encryptionScope": encryptionScope as Any,
+                "leaseId": leaseId as Any,
+                "ifSequenceNumberLe": ifSequenceNumberLe as Any,
+                "ifSequenceNumberLt": ifSequenceNumberLt as Any,
+                "ifSequenceNumberEq": ifSequenceNumberEq as Any,
+                "ifModifiedSince": ifModifiedSince as Any,
+                "ifUnmodifiedSince": ifUnmodifiedSince as Any,
+                "ifNoneMatch": ifNoneMatch as Any,
+                "ifMatch": ifMatch as Any,
+                "ifTags": ifTags as Any,
+                "sourceIfModifiedSince": sourceIfModifiedSince as Any,
+                "sourceIfUnmodifiedSince": sourceIfUnmodifiedSince as Any,
+                "sourceIfMatch": sourceIfMatch as Any,
+                "sourceIfNoneMatch": sourceIfNoneMatch as Any,
+                "copySourceAuthorization": copySourceAuthorization.map { _ in "hidden" } as Any,
+                "fileRequestIntent": fileRequestIntent as Any,
+                "sourceEncryptionKey": sourceEncryptionKey.map { _ in "hidden" } as Any,
+                "sourceEncryptionKeySha256": sourceEncryptionKeySha256 as Any,
+                "sourceEncryptionAlgorithm": sourceEncryptionAlgorithm as Any,
+            ],
+            displayStyle: .struct
+        )
+    }
+}
+
 extension MicrosoftAzureStorageBlobContracts1.Request.ChangeLeaseContainerBlobHeaders {
     public static var names: [String] {
         ["x-ms-client-request-id", "x-ms-lease-id", "x-ms-proposed-lease-id", "If-Modified-Since", "If-Unmodified-Since", "If-None-Match", "If-Match", "x-ms-if-tags"]
@@ -3956,6 +4034,36 @@ extension MicrosoftAzureStorageBlobContracts1.Request.FindBlobsByTagsQueryHeader
         public init(clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil) {
             self.clientRequestId = clientRequestId
         }
+    }
+}
+
+extension MicrosoftAzureStorageBlobContracts1.Request.StageBlockFromUrlHeaders.Values: Swift.CustomReflectable {
+    public var customMirror: Swift.Mirror {
+        Swift.Mirror(
+            self,
+            children: [
+                "copySource": copySource as Any,
+                "clientRequestId": clientRequestId as Any,
+                "sourceRange": sourceRange as Any,
+                "sourceContentMd5": sourceContentMd5 as Any,
+                "sourceContentCrc64": sourceContentCrc64 as Any,
+                "encryptionKey": encryptionKey.map { _ in "hidden" } as Any,
+                "encryptionKeySha256": encryptionKeySha256 as Any,
+                "encryptionAlgorithm": encryptionAlgorithm as Any,
+                "encryptionScope": encryptionScope as Any,
+                "leaseId": leaseId as Any,
+                "sourceIfModifiedSince": sourceIfModifiedSince as Any,
+                "sourceIfUnmodifiedSince": sourceIfUnmodifiedSince as Any,
+                "sourceIfMatch": sourceIfMatch as Any,
+                "sourceIfNoneMatch": sourceIfNoneMatch as Any,
+                "copySourceAuthorization": copySourceAuthorization.map { _ in "hidden" } as Any,
+                "fileRequestIntent": fileRequestIntent as Any,
+                "sourceEncryptionKey": sourceEncryptionKey.map { _ in "hidden" } as Any,
+                "sourceEncryptionKeySha256": sourceEncryptionKeySha256 as Any,
+                "sourceEncryptionAlgorithm": sourceEncryptionAlgorithm as Any,
+            ],
+            displayStyle: .struct
+        )
     }
 }
 
@@ -4120,6 +4228,36 @@ extension MicrosoftAzureStorageBlobContracts1.Request.StageBlockFromUrlHeaders {
             self.sourceEncryptionKeySha256 = sourceEncryptionKeySha256
             self.sourceEncryptionAlgorithm = sourceEncryptionAlgorithm
         }
+    }
+}
+
+extension MicrosoftAzureStorageBlobContracts1.Request.StageBlockFromUrlHeaders: Swift.CustomReflectable {
+    public var customMirror: Swift.Mirror {
+        Swift.Mirror(
+            self,
+            children: [
+                "copySource": copySource as Any,
+                "clientRequestId": clientRequestId as Any,
+                "sourceRange": sourceRange as Any,
+                "sourceContentMd5": sourceContentMd5 as Any,
+                "sourceContentCrc64": sourceContentCrc64 as Any,
+                "encryptionKey": encryptionKey.map { _ in "hidden" } as Any,
+                "encryptionKeySha256": encryptionKeySha256 as Any,
+                "encryptionAlgorithm": encryptionAlgorithm as Any,
+                "encryptionScope": encryptionScope as Any,
+                "leaseId": leaseId as Any,
+                "sourceIfModifiedSince": sourceIfModifiedSince as Any,
+                "sourceIfUnmodifiedSince": sourceIfUnmodifiedSince as Any,
+                "sourceIfMatch": sourceIfMatch as Any,
+                "sourceIfNoneMatch": sourceIfNoneMatch as Any,
+                "copySourceAuthorization": copySourceAuthorization.map { _ in "hidden" } as Any,
+                "fileRequestIntent": fileRequestIntent as Any,
+                "sourceEncryptionKey": sourceEncryptionKey.map { _ in "hidden" } as Any,
+                "sourceEncryptionKeySha256": sourceEncryptionKeySha256 as Any,
+                "sourceEncryptionAlgorithm": sourceEncryptionAlgorithm as Any,
+            ],
+            displayStyle: .struct
+        )
     }
 }
 
@@ -4390,6 +4528,36 @@ extension MicrosoftAzureStorageBlobContracts1.Request.UploadPagesHeaders.Values 
     }
 }
 
+extension MicrosoftAzureStorageBlobContracts1.Request.UploadPagesHeaders.Values: Swift.CustomReflectable {
+    public var customMirror: Swift.Mirror {
+        Swift.Mirror(
+            self,
+            children: [
+                "range": range as Any,
+                "clientRequestId": clientRequestId as Any,
+                "contentMd5": contentMd5 as Any,
+                "contentCrc64": contentCrc64 as Any,
+                "leaseId": leaseId as Any,
+                "encryptionKey": encryptionKey.map { _ in "hidden" } as Any,
+                "encryptionKeySha256": encryptionKeySha256 as Any,
+                "encryptionAlgorithm": encryptionAlgorithm as Any,
+                "encryptionScope": encryptionScope as Any,
+                "ifSequenceNumberLe": ifSequenceNumberLe as Any,
+                "ifSequenceNumberLt": ifSequenceNumberLt as Any,
+                "ifSequenceNumberEq": ifSequenceNumberEq as Any,
+                "ifModifiedSince": ifModifiedSince as Any,
+                "ifUnmodifiedSince": ifUnmodifiedSince as Any,
+                "ifNoneMatch": ifNoneMatch as Any,
+                "ifMatch": ifMatch as Any,
+                "ifTags": ifTags as Any,
+                "structuredBody": structuredBody as Any,
+                "structuredContentLength": structuredContentLength as Any,
+            ],
+            displayStyle: .struct
+        )
+    }
+}
+
 extension MicrosoftAzureStorageBlobContracts1.Request.UploadPagesHeaders {
     public static var names: [String] {
         [
@@ -4602,6 +4770,36 @@ extension MicrosoftAzureStorageBlobContracts1.Request.UploadPagesHeaders {
     }
 }
 
+extension MicrosoftAzureStorageBlobContracts1.Request.UploadPagesHeaders: Swift.CustomReflectable {
+    public var customMirror: Swift.Mirror {
+        Swift.Mirror(
+            self,
+            children: [
+                "range": range as Any,
+                "clientRequestId": clientRequestId as Any,
+                "contentMd5": contentMd5 as Any,
+                "contentCrc64": contentCrc64 as Any,
+                "leaseId": leaseId as Any,
+                "encryptionKey": encryptionKey.map { _ in "hidden" } as Any,
+                "encryptionKeySha256": encryptionKeySha256 as Any,
+                "encryptionAlgorithm": encryptionAlgorithm as Any,
+                "encryptionScope": encryptionScope as Any,
+                "ifSequenceNumberLe": ifSequenceNumberLe as Any,
+                "ifSequenceNumberLt": ifSequenceNumberLt as Any,
+                "ifSequenceNumberEq": ifSequenceNumberEq as Any,
+                "ifModifiedSince": ifModifiedSince as Any,
+                "ifUnmodifiedSince": ifUnmodifiedSince as Any,
+                "ifNoneMatch": ifNoneMatch as Any,
+                "ifMatch": ifMatch as Any,
+                "ifTags": ifTags as Any,
+                "structuredBody": structuredBody as Any,
+                "structuredContentLength": structuredContentLength as Any,
+            ],
+            displayStyle: .struct
+        )
+    }
+}
+
 extension MicrosoftAzureStorageBlobContracts1.Request.DeleteImmutabilityPolicyHeaders {
     public static var names: [String] { ["x-ms-client-request-id"] }
     public static var lists: [String] { [] }
@@ -4625,6 +4823,32 @@ extension MicrosoftAzureStorageBlobContracts1.Request.DeleteImmutabilityPolicyHe
         public init(clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil) {
             self.clientRequestId = clientRequestId
         }
+    }
+}
+
+extension MicrosoftAzureStorageBlobContracts1.Request.ClearPagesHeaders.Values: Swift.CustomReflectable {
+    public var customMirror: Swift.Mirror {
+        Swift.Mirror(
+            self,
+            children: [
+                "range": range as Any,
+                "clientRequestId": clientRequestId as Any,
+                "leaseId": leaseId as Any,
+                "encryptionKey": encryptionKey.map { _ in "hidden" } as Any,
+                "encryptionKeySha256": encryptionKeySha256 as Any,
+                "encryptionAlgorithm": encryptionAlgorithm as Any,
+                "encryptionScope": encryptionScope as Any,
+                "ifSequenceNumberLe": ifSequenceNumberLe as Any,
+                "ifSequenceNumberLt": ifSequenceNumberLt as Any,
+                "ifSequenceNumberEq": ifSequenceNumberEq as Any,
+                "ifModifiedSince": ifModifiedSince as Any,
+                "ifUnmodifiedSince": ifUnmodifiedSince as Any,
+                "ifNoneMatch": ifNoneMatch as Any,
+                "ifMatch": ifMatch as Any,
+                "ifTags": ifTags as Any,
+            ],
+            displayStyle: .struct
+        )
     }
 }
 
@@ -4764,6 +4988,32 @@ extension MicrosoftAzureStorageBlobContracts1.Request.ClearPagesHeaders {
     }
 }
 
+extension MicrosoftAzureStorageBlobContracts1.Request.ClearPagesHeaders: Swift.CustomReflectable {
+    public var customMirror: Swift.Mirror {
+        Swift.Mirror(
+            self,
+            children: [
+                "range": range as Any,
+                "clientRequestId": clientRequestId as Any,
+                "leaseId": leaseId as Any,
+                "encryptionKey": encryptionKey.map { _ in "hidden" } as Any,
+                "encryptionKeySha256": encryptionKeySha256 as Any,
+                "encryptionAlgorithm": encryptionAlgorithm as Any,
+                "encryptionScope": encryptionScope as Any,
+                "ifSequenceNumberLe": ifSequenceNumberLe as Any,
+                "ifSequenceNumberLt": ifSequenceNumberLt as Any,
+                "ifSequenceNumberEq": ifSequenceNumberEq as Any,
+                "ifModifiedSince": ifModifiedSince as Any,
+                "ifUnmodifiedSince": ifUnmodifiedSince as Any,
+                "ifNoneMatch": ifNoneMatch as Any,
+                "ifMatch": ifMatch as Any,
+                "ifTags": ifTags as Any,
+            ],
+            displayStyle: .struct
+        )
+    }
+}
+
 extension MicrosoftAzureStorageBlobContracts1.Request.GetBlockListQuery.BlockListType {
     public var description: String { rawValue }
 }
@@ -4805,6 +5055,44 @@ extension MicrosoftAzureStorageBlobContracts1.Request.GetBlockListHeaders {
             self.leaseId = leaseId
             self.ifTags = ifTags
         }
+    }
+}
+
+extension MicrosoftAzureStorageBlobContracts1.Request.AppendBlockFromUrlHeaders.Values: Swift.CustomReflectable {
+    public var customMirror: Swift.Mirror {
+        Swift.Mirror(
+            self,
+            children: [
+                "copySource": copySource as Any,
+                "clientRequestId": clientRequestId as Any,
+                "sourceRange": sourceRange as Any,
+                "sourceContentMd5": sourceContentMd5 as Any,
+                "sourceContentCrc64": sourceContentCrc64 as Any,
+                "contentMd5": contentMd5 as Any,
+                "encryptionKey": encryptionKey.map { _ in "hidden" } as Any,
+                "encryptionKeySha256": encryptionKeySha256 as Any,
+                "encryptionAlgorithm": encryptionAlgorithm as Any,
+                "encryptionScope": encryptionScope as Any,
+                "leaseId": leaseId as Any,
+                "blobConditionMaxsize": blobConditionMaxsize as Any,
+                "blobConditionAppendpos": blobConditionAppendpos as Any,
+                "ifModifiedSince": ifModifiedSince as Any,
+                "ifUnmodifiedSince": ifUnmodifiedSince as Any,
+                "ifNoneMatch": ifNoneMatch as Any,
+                "ifMatch": ifMatch as Any,
+                "ifTags": ifTags as Any,
+                "sourceIfModifiedSince": sourceIfModifiedSince as Any,
+                "sourceIfUnmodifiedSince": sourceIfUnmodifiedSince as Any,
+                "sourceIfMatch": sourceIfMatch as Any,
+                "sourceIfNoneMatch": sourceIfNoneMatch as Any,
+                "copySourceAuthorization": copySourceAuthorization.map { _ in "hidden" } as Any,
+                "fileRequestIntent": fileRequestIntent as Any,
+                "sourceEncryptionKey": sourceEncryptionKey.map { _ in "hidden" } as Any,
+                "sourceEncryptionKeySha256": sourceEncryptionKeySha256 as Any,
+                "sourceEncryptionAlgorithm": sourceEncryptionAlgorithm as Any,
+            ],
+            displayStyle: .struct
+        )
     }
 }
 
@@ -5028,6 +5316,65 @@ extension MicrosoftAzureStorageBlobContracts1.Request.AppendBlockFromUrlHeaders 
     }
 }
 
+extension MicrosoftAzureStorageBlobContracts1.Request.AppendBlockFromUrlHeaders: Swift.CustomReflectable {
+    public var customMirror: Swift.Mirror {
+        Swift.Mirror(
+            self,
+            children: [
+                "copySource": copySource as Any,
+                "clientRequestId": clientRequestId as Any,
+                "sourceRange": sourceRange as Any,
+                "sourceContentMd5": sourceContentMd5 as Any,
+                "sourceContentCrc64": sourceContentCrc64 as Any,
+                "contentMd5": contentMd5 as Any,
+                "encryptionKey": encryptionKey.map { _ in "hidden" } as Any,
+                "encryptionKeySha256": encryptionKeySha256 as Any,
+                "encryptionAlgorithm": encryptionAlgorithm as Any,
+                "encryptionScope": encryptionScope as Any,
+                "leaseId": leaseId as Any,
+                "blobConditionMaxsize": blobConditionMaxsize as Any,
+                "blobConditionAppendpos": blobConditionAppendpos as Any,
+                "ifModifiedSince": ifModifiedSince as Any,
+                "ifUnmodifiedSince": ifUnmodifiedSince as Any,
+                "ifNoneMatch": ifNoneMatch as Any,
+                "ifMatch": ifMatch as Any,
+                "ifTags": ifTags as Any,
+                "sourceIfModifiedSince": sourceIfModifiedSince as Any,
+                "sourceIfUnmodifiedSince": sourceIfUnmodifiedSince as Any,
+                "sourceIfMatch": sourceIfMatch as Any,
+                "sourceIfNoneMatch": sourceIfNoneMatch as Any,
+                "copySourceAuthorization": copySourceAuthorization.map { _ in "hidden" } as Any,
+                "fileRequestIntent": fileRequestIntent as Any,
+                "sourceEncryptionKey": sourceEncryptionKey.map { _ in "hidden" } as Any,
+                "sourceEncryptionKeySha256": sourceEncryptionKeySha256 as Any,
+                "sourceEncryptionAlgorithm": sourceEncryptionAlgorithm as Any,
+            ],
+            displayStyle: .struct
+        )
+    }
+}
+
+extension MicrosoftAzureStorageBlobContracts1.Request.StageBlockHeaders.Values: Swift.CustomReflectable {
+    public var customMirror: Swift.Mirror {
+        Swift.Mirror(
+            self,
+            children: [
+                "clientRequestId": clientRequestId as Any,
+                "contentMd5": contentMd5 as Any,
+                "contentCrc64": contentCrc64 as Any,
+                "leaseId": leaseId as Any,
+                "encryptionKey": encryptionKey.map { _ in "hidden" } as Any,
+                "encryptionKeySha256": encryptionKeySha256 as Any,
+                "encryptionAlgorithm": encryptionAlgorithm as Any,
+                "encryptionScope": encryptionScope as Any,
+                "structuredBody": structuredBody as Any,
+                "structuredContentLength": structuredContentLength as Any,
+            ],
+            displayStyle: .struct
+        )
+    }
+}
+
 extension MicrosoftAzureStorageBlobContracts1.Request.StageBlockHeaders {
     public static var names: [String] {
         [
@@ -5126,6 +5473,27 @@ extension MicrosoftAzureStorageBlobContracts1.Request.StageBlockHeaders {
             self.structuredBody = structuredBody
             self.structuredContentLength = structuredContentLength
         }
+    }
+}
+
+extension MicrosoftAzureStorageBlobContracts1.Request.StageBlockHeaders: Swift.CustomReflectable {
+    public var customMirror: Swift.Mirror {
+        Swift.Mirror(
+            self,
+            children: [
+                "clientRequestId": clientRequestId as Any,
+                "contentMd5": contentMd5 as Any,
+                "contentCrc64": contentCrc64 as Any,
+                "leaseId": leaseId as Any,
+                "encryptionKey": encryptionKey.map { _ in "hidden" } as Any,
+                "encryptionKeySha256": encryptionKeySha256 as Any,
+                "encryptionAlgorithm": encryptionAlgorithm as Any,
+                "encryptionScope": encryptionScope as Any,
+                "structuredBody": structuredBody as Any,
+                "structuredContentLength": structuredContentLength as Any,
+            ],
+            displayStyle: .struct
+        )
     }
 }
 
@@ -5645,6 +6013,29 @@ extension MicrosoftAzureStorageBlobContracts1.Request.SetLegalHoldHeaders {
     }
 }
 
+extension MicrosoftAzureStorageBlobContracts1.Request.ResizeHeaders.Values: Swift.CustomReflectable {
+    public var customMirror: Swift.Mirror {
+        Swift.Mirror(
+            self,
+            children: [
+                "blobContentLength": blobContentLength as Any,
+                "clientRequestId": clientRequestId as Any,
+                "leaseId": leaseId as Any,
+                "encryptionKey": encryptionKey.map { _ in "hidden" } as Any,
+                "encryptionKeySha256": encryptionKeySha256 as Any,
+                "encryptionAlgorithm": encryptionAlgorithm as Any,
+                "encryptionScope": encryptionScope as Any,
+                "ifModifiedSince": ifModifiedSince as Any,
+                "ifUnmodifiedSince": ifUnmodifiedSince as Any,
+                "ifNoneMatch": ifNoneMatch as Any,
+                "ifMatch": ifMatch as Any,
+                "ifTags": ifTags as Any,
+            ],
+            displayStyle: .struct
+        )
+    }
+}
+
 extension MicrosoftAzureStorageBlobContracts1.Request.ResizeHeaders {
     public static var names: [String] {
         [
@@ -5757,6 +6148,29 @@ extension MicrosoftAzureStorageBlobContracts1.Request.ResizeHeaders {
             self.ifMatch = ifMatch
             self.ifTags = ifTags
         }
+    }
+}
+
+extension MicrosoftAzureStorageBlobContracts1.Request.ResizeHeaders: Swift.CustomReflectable {
+    public var customMirror: Swift.Mirror {
+        Swift.Mirror(
+            self,
+            children: [
+                "blobContentLength": blobContentLength as Any,
+                "clientRequestId": clientRequestId as Any,
+                "leaseId": leaseId as Any,
+                "encryptionKey": encryptionKey.map { _ in "hidden" } as Any,
+                "encryptionKeySha256": encryptionKeySha256 as Any,
+                "encryptionAlgorithm": encryptionAlgorithm as Any,
+                "encryptionScope": encryptionScope as Any,
+                "ifModifiedSince": ifModifiedSince as Any,
+                "ifUnmodifiedSince": ifUnmodifiedSince as Any,
+                "ifNoneMatch": ifNoneMatch as Any,
+                "ifMatch": ifMatch as Any,
+                "ifTags": ifTags as Any,
+            ],
+            displayStyle: .struct
+        )
     }
 }
 
@@ -5947,6 +6361,28 @@ extension MicrosoftAzureStorageBlobContracts1.Request.SetTierHeaders {
     }
 }
 
+extension MicrosoftAzureStorageBlobContracts1.Request.GetLayoutHeaders.Values: Swift.CustomReflectable {
+    public var customMirror: Swift.Mirror {
+        Swift.Mirror(
+            self,
+            children: [
+                "clientRequestId": clientRequestId as Any,
+                "range": range as Any,
+                "leaseId": leaseId as Any,
+                "ifTags": ifTags as Any,
+                "ifModifiedSince": ifModifiedSince as Any,
+                "ifUnmodifiedSince": ifUnmodifiedSince as Any,
+                "ifMatch": ifMatch as Any,
+                "ifNoneMatch": ifNoneMatch as Any,
+                "encryptionKey": encryptionKey.map { _ in "hidden" } as Any,
+                "encryptionKeySha256": encryptionKeySha256 as Any,
+                "encryptionAlgorithm": encryptionAlgorithm as Any,
+            ],
+            displayStyle: .struct
+        )
+    }
+}
+
 extension MicrosoftAzureStorageBlobContracts1.Request.GetLayoutHeaders {
     public static var names: [String] {
         [
@@ -6055,6 +6491,28 @@ extension MicrosoftAzureStorageBlobContracts1.Request.GetLayoutHeaders {
     }
 }
 
+extension MicrosoftAzureStorageBlobContracts1.Request.GetLayoutHeaders: Swift.CustomReflectable {
+    public var customMirror: Swift.Mirror {
+        Swift.Mirror(
+            self,
+            children: [
+                "clientRequestId": clientRequestId as Any,
+                "range": range as Any,
+                "leaseId": leaseId as Any,
+                "ifTags": ifTags as Any,
+                "ifModifiedSince": ifModifiedSince as Any,
+                "ifUnmodifiedSince": ifUnmodifiedSince as Any,
+                "ifMatch": ifMatch as Any,
+                "ifNoneMatch": ifNoneMatch as Any,
+                "encryptionKey": encryptionKey.map { _ in "hidden" } as Any,
+                "encryptionKeySha256": encryptionKeySha256 as Any,
+                "encryptionAlgorithm": encryptionAlgorithm as Any,
+            ],
+            displayStyle: .struct
+        )
+    }
+}
+
 extension MicrosoftAzureStorageBlobContracts1.Request.GetPageRangesHeaders {
     public static var names: [String] { ["x-ms-client-request-id", "Range", "x-ms-lease-id", "If-Modified-Since", "If-Unmodified-Since", "If-None-Match", "If-Match", "x-ms-if-tags"] }
     public static var lists: [String] { [] }
@@ -6128,6 +6586,34 @@ extension MicrosoftAzureStorageBlobContracts1.Request.GetPageRangesHeaders {
             self.ifMatch = ifMatch
             self.ifTags = ifTags
         }
+    }
+}
+
+extension MicrosoftAzureStorageBlobContracts1.Request.AppendBlockHeaders.Values: Swift.CustomReflectable {
+    public var customMirror: Swift.Mirror {
+        Swift.Mirror(
+            self,
+            children: [
+                "clientRequestId": clientRequestId as Any,
+                "contentMd5": contentMd5 as Any,
+                "contentCrc64": contentCrc64 as Any,
+                "leaseId": leaseId as Any,
+                "blobConditionMaxsize": blobConditionMaxsize as Any,
+                "blobConditionAppendpos": blobConditionAppendpos as Any,
+                "encryptionKey": encryptionKey.map { _ in "hidden" } as Any,
+                "encryptionKeySha256": encryptionKeySha256 as Any,
+                "encryptionAlgorithm": encryptionAlgorithm as Any,
+                "encryptionScope": encryptionScope as Any,
+                "ifModifiedSince": ifModifiedSince as Any,
+                "ifUnmodifiedSince": ifUnmodifiedSince as Any,
+                "ifNoneMatch": ifNoneMatch as Any,
+                "ifMatch": ifMatch as Any,
+                "ifTags": ifTags as Any,
+                "structuredBody": structuredBody as Any,
+                "structuredContentLength": structuredContentLength as Any,
+            ],
+            displayStyle: .struct
+        )
     }
 }
 
@@ -6281,6 +6767,34 @@ extension MicrosoftAzureStorageBlobContracts1.Request.AppendBlockHeaders {
     }
 }
 
+extension MicrosoftAzureStorageBlobContracts1.Request.AppendBlockHeaders: Swift.CustomReflectable {
+    public var customMirror: Swift.Mirror {
+        Swift.Mirror(
+            self,
+            children: [
+                "clientRequestId": clientRequestId as Any,
+                "contentMd5": contentMd5 as Any,
+                "contentCrc64": contentCrc64 as Any,
+                "leaseId": leaseId as Any,
+                "blobConditionMaxsize": blobConditionMaxsize as Any,
+                "blobConditionAppendpos": blobConditionAppendpos as Any,
+                "encryptionKey": encryptionKey.map { _ in "hidden" } as Any,
+                "encryptionKeySha256": encryptionKeySha256 as Any,
+                "encryptionAlgorithm": encryptionAlgorithm as Any,
+                "encryptionScope": encryptionScope as Any,
+                "ifModifiedSince": ifModifiedSince as Any,
+                "ifUnmodifiedSince": ifUnmodifiedSince as Any,
+                "ifNoneMatch": ifNoneMatch as Any,
+                "ifMatch": ifMatch as Any,
+                "ifTags": ifTags as Any,
+                "structuredBody": structuredBody as Any,
+                "structuredContentLength": structuredContentLength as Any,
+            ],
+            displayStyle: .struct
+        )
+    }
+}
+
 extension MicrosoftAzureStorageBlobContracts1.Request.CommitBlockListHeaders.Values.AccessTier {
     public var description: String { rawValue }
 }
@@ -6316,6 +6830,41 @@ extension MicrosoftAzureStorageBlobContracts1.Request.CommitBlockListHeaders.Val
         case mutable
         case locked
         case unlocked
+    }
+}
+
+extension MicrosoftAzureStorageBlobContracts1.Request.CommitBlockListHeaders.Values: Swift.CustomReflectable {
+    public var customMirror: Swift.Mirror {
+        Swift.Mirror(
+            self,
+            children: [
+                "clientRequestId": clientRequestId as Any,
+                "blobCacheControl": blobCacheControl as Any,
+                "blobContentType": blobContentType as Any,
+                "blobContentEncoding": blobContentEncoding as Any,
+                "blobContentLanguage": blobContentLanguage as Any,
+                "blobContentMd5": blobContentMd5 as Any,
+                "contentMd5": contentMd5 as Any,
+                "contentCrc64": contentCrc64 as Any,
+                "leaseId": leaseId as Any,
+                "blobContentDisposition": blobContentDisposition as Any,
+                "encryptionKey": encryptionKey.map { _ in "hidden" } as Any,
+                "encryptionKeySha256": encryptionKeySha256 as Any,
+                "encryptionAlgorithm": encryptionAlgorithm as Any,
+                "encryptionScope": encryptionScope as Any,
+                "accessTier": accessTier as Any,
+                "ifModifiedSince": ifModifiedSince as Any,
+                "ifUnmodifiedSince": ifUnmodifiedSince as Any,
+                "ifNoneMatch": ifNoneMatch as Any,
+                "ifMatch": ifMatch as Any,
+                "ifTags": ifTags as Any,
+                "tags": tags as Any,
+                "immutabilityPolicyUntilDate": immutabilityPolicyUntilDate as Any,
+                "immutabilityPolicyMode": immutabilityPolicyMode as Any,
+                "legalHold": legalHold as Any,
+            ],
+            displayStyle: .struct
+        )
     }
 }
 
@@ -6519,6 +7068,42 @@ extension MicrosoftAzureStorageBlobContracts1.Request.CommitBlockListHeaders {
     }
 }
 
+extension MicrosoftAzureStorageBlobContracts1.Request.CommitBlockListHeaders: Swift.CustomReflectable {
+    public var customMirror: Swift.Mirror {
+        Swift.Mirror(
+            self,
+            children: [
+                "clientRequestId": clientRequestId as Any,
+                "blobCacheControl": blobCacheControl as Any,
+                "blobContentType": blobContentType as Any,
+                "blobContentEncoding": blobContentEncoding as Any,
+                "blobContentLanguage": blobContentLanguage as Any,
+                "blobContentMd5": blobContentMd5 as Any,
+                "contentMd5": contentMd5 as Any,
+                "contentCrc64": contentCrc64 as Any,
+                "leaseId": leaseId as Any,
+                "blobContentDisposition": blobContentDisposition as Any,
+                "encryptionKey": encryptionKey.map { _ in "hidden" } as Any,
+                "encryptionKeySha256": encryptionKeySha256 as Any,
+                "encryptionAlgorithm": encryptionAlgorithm as Any,
+                "encryptionScope": encryptionScope as Any,
+                "accessTier": accessTier as Any,
+                "ifModifiedSince": ifModifiedSince as Any,
+                "ifUnmodifiedSince": ifUnmodifiedSince as Any,
+                "ifNoneMatch": ifNoneMatch as Any,
+                "ifMatch": ifMatch as Any,
+                "ifTags": ifTags as Any,
+                "tags": tags as Any,
+                "immutabilityPolicyUntilDate": immutabilityPolicyUntilDate as Any,
+                "immutabilityPolicyMode": immutabilityPolicyMode as Any,
+                "legalHold": legalHold as Any,
+                "metadata": metadata as Any,
+            ],
+            displayStyle: .struct
+        )
+    }
+}
+
 extension MicrosoftAzureStorageBlobContracts1.Request.CommitBlockList {
     public static var markup: XML.Coder<Self> {
         .init(
@@ -6534,6 +7119,28 @@ extension MicrosoftAzureStorageBlobContracts1.Request.CommitBlockList {
                 try XML.Member(each: "Uncommitted", XML.Coder(form: IETF.RFC.`4648`.Base64.Bytes.self)).write(value.uncommitted, into: &xml)
                 try XML.Member(each: "Latest", XML.Coder(form: IETF.RFC.`4648`.Base64.Bytes.self)).write(value.latest, into: &xml)
             }
+        )
+    }
+}
+
+extension MicrosoftAzureStorageBlobContracts1.Request.SetMetadataContainerBlobHeaders.Values: Swift.CustomReflectable {
+    public var customMirror: Swift.Mirror {
+        Swift.Mirror(
+            self,
+            children: [
+                "clientRequestId": clientRequestId as Any,
+                "leaseId": leaseId as Any,
+                "encryptionKey": encryptionKey.map { _ in "hidden" } as Any,
+                "encryptionKeySha256": encryptionKeySha256 as Any,
+                "encryptionAlgorithm": encryptionAlgorithm as Any,
+                "encryptionScope": encryptionScope as Any,
+                "ifModifiedSince": ifModifiedSince as Any,
+                "ifUnmodifiedSince": ifUnmodifiedSince as Any,
+                "ifNoneMatch": ifNoneMatch as Any,
+                "ifMatch": ifMatch as Any,
+                "ifTags": ifTags as Any,
+            ],
+            displayStyle: .struct
         )
     }
 }
@@ -6647,6 +7254,50 @@ extension MicrosoftAzureStorageBlobContracts1.Request.SetMetadataContainerBlobHe
     }
 }
 
+extension MicrosoftAzureStorageBlobContracts1.Request.SetMetadataContainerBlobHeaders: Swift.CustomReflectable {
+    public var customMirror: Swift.Mirror {
+        Swift.Mirror(
+            self,
+            children: [
+                "clientRequestId": clientRequestId as Any,
+                "leaseId": leaseId as Any,
+                "encryptionKey": encryptionKey.map { _ in "hidden" } as Any,
+                "encryptionKeySha256": encryptionKeySha256 as Any,
+                "encryptionAlgorithm": encryptionAlgorithm as Any,
+                "encryptionScope": encryptionScope as Any,
+                "ifModifiedSince": ifModifiedSince as Any,
+                "ifUnmodifiedSince": ifUnmodifiedSince as Any,
+                "ifNoneMatch": ifNoneMatch as Any,
+                "ifMatch": ifMatch as Any,
+                "ifTags": ifTags as Any,
+                "metadata": metadata as Any,
+            ],
+            displayStyle: .struct
+        )
+    }
+}
+
+extension MicrosoftAzureStorageBlobContracts1.Request.QueryHeaders.Values: Swift.CustomReflectable {
+    public var customMirror: Swift.Mirror {
+        Swift.Mirror(
+            self,
+            children: [
+                "clientRequestId": clientRequestId as Any,
+                "leaseId": leaseId as Any,
+                "encryptionKey": encryptionKey.map { _ in "hidden" } as Any,
+                "encryptionKeySha256": encryptionKeySha256 as Any,
+                "encryptionAlgorithm": encryptionAlgorithm as Any,
+                "ifModifiedSince": ifModifiedSince as Any,
+                "ifUnmodifiedSince": ifUnmodifiedSince as Any,
+                "ifNoneMatch": ifNoneMatch as Any,
+                "ifMatch": ifMatch as Any,
+                "ifTags": ifTags as Any,
+            ],
+            displayStyle: .struct
+        )
+    }
+}
+
 extension MicrosoftAzureStorageBlobContracts1.Request.QueryHeaders {
     public static var names: [String] {
         [
@@ -6745,6 +7396,27 @@ extension MicrosoftAzureStorageBlobContracts1.Request.QueryHeaders {
             self.ifMatch = ifMatch
             self.ifTags = ifTags
         }
+    }
+}
+
+extension MicrosoftAzureStorageBlobContracts1.Request.QueryHeaders: Swift.CustomReflectable {
+    public var customMirror: Swift.Mirror {
+        Swift.Mirror(
+            self,
+            children: [
+                "clientRequestId": clientRequestId as Any,
+                "leaseId": leaseId as Any,
+                "encryptionKey": encryptionKey.map { _ in "hidden" } as Any,
+                "encryptionKeySha256": encryptionKeySha256 as Any,
+                "encryptionAlgorithm": encryptionAlgorithm as Any,
+                "ifModifiedSince": ifModifiedSince as Any,
+                "ifUnmodifiedSince": ifUnmodifiedSince as Any,
+                "ifNoneMatch": ifNoneMatch as Any,
+                "ifMatch": ifMatch as Any,
+                "ifTags": ifTags as Any,
+            ],
+            displayStyle: .struct
+        )
     }
 }
 
@@ -7055,6 +7727,28 @@ extension MicrosoftAzureStorageBlobContracts1.Request.GetPageRangesDiffHeaders {
     }
 }
 
+extension MicrosoftAzureStorageBlobContracts1.Request.CreateSnapshotHeaders.Values: Swift.CustomReflectable {
+    public var customMirror: Swift.Mirror {
+        Swift.Mirror(
+            self,
+            children: [
+                "clientRequestId": clientRequestId as Any,
+                "encryptionKey": encryptionKey.map { _ in "hidden" } as Any,
+                "encryptionKeySha256": encryptionKeySha256 as Any,
+                "encryptionAlgorithm": encryptionAlgorithm as Any,
+                "encryptionScope": encryptionScope as Any,
+                "ifModifiedSince": ifModifiedSince as Any,
+                "ifUnmodifiedSince": ifUnmodifiedSince as Any,
+                "ifNoneMatch": ifNoneMatch as Any,
+                "ifMatch": ifMatch as Any,
+                "ifTags": ifTags as Any,
+                "leaseId": leaseId as Any,
+            ],
+            displayStyle: .struct
+        )
+    }
+}
+
 extension MicrosoftAzureStorageBlobContracts1.Request.CreateSnapshotHeaders {
     public static var names: [String] {
         [
@@ -7161,6 +7855,29 @@ extension MicrosoftAzureStorageBlobContracts1.Request.CreateSnapshotHeaders {
             self.ifTags = ifTags
             self.leaseId = leaseId
         }
+    }
+}
+
+extension MicrosoftAzureStorageBlobContracts1.Request.CreateSnapshotHeaders: Swift.CustomReflectable {
+    public var customMirror: Swift.Mirror {
+        Swift.Mirror(
+            self,
+            children: [
+                "clientRequestId": clientRequestId as Any,
+                "encryptionKey": encryptionKey.map { _ in "hidden" } as Any,
+                "encryptionKeySha256": encryptionKeySha256 as Any,
+                "encryptionAlgorithm": encryptionAlgorithm as Any,
+                "encryptionScope": encryptionScope as Any,
+                "ifModifiedSince": ifModifiedSince as Any,
+                "ifUnmodifiedSince": ifUnmodifiedSince as Any,
+                "ifNoneMatch": ifNoneMatch as Any,
+                "ifMatch": ifMatch as Any,
+                "ifTags": ifTags as Any,
+                "leaseId": leaseId as Any,
+                "metadata": metadata as Any,
+            ],
+            displayStyle: .struct
+        )
     }
 }
 
@@ -8176,6 +8893,31 @@ extension MicrosoftAzureStorageBlobContracts1.Request.GetPropertiesContainerQuer
     }
 }
 
+extension MicrosoftAzureStorageBlobContracts1.Request.DownloadHeaders.Values: Swift.CustomReflectable {
+    public var customMirror: Swift.Mirror {
+        Swift.Mirror(
+            self,
+            children: [
+                "clientRequestId": clientRequestId as Any,
+                "range": range as Any,
+                "leaseId": leaseId as Any,
+                "rangeGetContentMd5": rangeGetContentMd5 as Any,
+                "rangeGetContentCrc64": rangeGetContentCrc64 as Any,
+                "structuredBody": structuredBody as Any,
+                "encryptionKey": encryptionKey.map { _ in "hidden" } as Any,
+                "encryptionKeySha256": encryptionKeySha256 as Any,
+                "encryptionAlgorithm": encryptionAlgorithm as Any,
+                "ifTags": ifTags as Any,
+                "ifModifiedSince": ifModifiedSince as Any,
+                "ifUnmodifiedSince": ifUnmodifiedSince as Any,
+                "ifNoneMatch": ifNoneMatch as Any,
+                "ifMatch": ifMatch as Any,
+            ],
+            displayStyle: .struct
+        )
+    }
+}
+
 extension MicrosoftAzureStorageBlobContracts1.Request.DownloadHeaders {
     public static var names: [String] {
         [
@@ -8305,6 +9047,31 @@ extension MicrosoftAzureStorageBlobContracts1.Request.DownloadHeaders {
     }
 }
 
+extension MicrosoftAzureStorageBlobContracts1.Request.DownloadHeaders: Swift.CustomReflectable {
+    public var customMirror: Swift.Mirror {
+        Swift.Mirror(
+            self,
+            children: [
+                "clientRequestId": clientRequestId as Any,
+                "range": range as Any,
+                "leaseId": leaseId as Any,
+                "rangeGetContentMd5": rangeGetContentMd5 as Any,
+                "rangeGetContentCrc64": rangeGetContentCrc64 as Any,
+                "structuredBody": structuredBody as Any,
+                "encryptionKey": encryptionKey.map { _ in "hidden" } as Any,
+                "encryptionKeySha256": encryptionKeySha256 as Any,
+                "encryptionAlgorithm": encryptionAlgorithm as Any,
+                "ifTags": ifTags as Any,
+                "ifModifiedSince": ifModifiedSince as Any,
+                "ifUnmodifiedSince": ifUnmodifiedSince as Any,
+                "ifNoneMatch": ifNoneMatch as Any,
+                "ifMatch": ifMatch as Any,
+            ],
+            displayStyle: .struct
+        )
+    }
+}
+
 extension MicrosoftAzureStorageBlobContracts1.Request.CopyFromUrlHeaders.Values.AccessTier {
     public var description: String { rawValue }
 }
@@ -8351,6 +9118,39 @@ extension MicrosoftAzureStorageBlobContracts1.Request.CopyFromUrlHeaders.Values 
     public enum CopySourceTagOption: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
         case replace = "REPLACE"
         case copy = "COPY"
+    }
+}
+
+extension MicrosoftAzureStorageBlobContracts1.Request.CopyFromUrlHeaders.Values: Swift.CustomReflectable {
+    public var customMirror: Swift.Mirror {
+        Swift.Mirror(
+            self,
+            children: [
+                "copySource": copySource as Any,
+                "clientRequestId": clientRequestId as Any,
+                "accessTier": accessTier as Any,
+                "sourceIfModifiedSince": sourceIfModifiedSince as Any,
+                "sourceIfUnmodifiedSince": sourceIfUnmodifiedSince as Any,
+                "sourceIfMatch": sourceIfMatch as Any,
+                "sourceIfNoneMatch": sourceIfNoneMatch as Any,
+                "ifModifiedSince": ifModifiedSince as Any,
+                "ifUnmodifiedSince": ifUnmodifiedSince as Any,
+                "ifNoneMatch": ifNoneMatch as Any,
+                "ifMatch": ifMatch as Any,
+                "ifTags": ifTags as Any,
+                "leaseId": leaseId as Any,
+                "sourceContentMd5": sourceContentMd5 as Any,
+                "tags": tags as Any,
+                "immutabilityPolicyUntilDate": immutabilityPolicyUntilDate as Any,
+                "immutabilityPolicyMode": immutabilityPolicyMode as Any,
+                "legalHold": legalHold as Any,
+                "copySourceAuthorization": copySourceAuthorization.map { _ in "hidden" } as Any,
+                "encryptionScope": encryptionScope as Any,
+                "copySourceTagOption": copySourceTagOption as Any,
+                "fileRequestIntent": fileRequestIntent as Any,
+            ],
+            displayStyle: .struct
+        )
     }
 }
 
@@ -8540,6 +9340,40 @@ extension MicrosoftAzureStorageBlobContracts1.Request.CopyFromUrlHeaders {
     }
 }
 
+extension MicrosoftAzureStorageBlobContracts1.Request.CopyFromUrlHeaders: Swift.CustomReflectable {
+    public var customMirror: Swift.Mirror {
+        Swift.Mirror(
+            self,
+            children: [
+                "copySource": copySource as Any,
+                "clientRequestId": clientRequestId as Any,
+                "accessTier": accessTier as Any,
+                "sourceIfModifiedSince": sourceIfModifiedSince as Any,
+                "sourceIfUnmodifiedSince": sourceIfUnmodifiedSince as Any,
+                "sourceIfMatch": sourceIfMatch as Any,
+                "sourceIfNoneMatch": sourceIfNoneMatch as Any,
+                "ifModifiedSince": ifModifiedSince as Any,
+                "ifUnmodifiedSince": ifUnmodifiedSince as Any,
+                "ifNoneMatch": ifNoneMatch as Any,
+                "ifMatch": ifMatch as Any,
+                "ifTags": ifTags as Any,
+                "leaseId": leaseId as Any,
+                "sourceContentMd5": sourceContentMd5 as Any,
+                "tags": tags as Any,
+                "immutabilityPolicyUntilDate": immutabilityPolicyUntilDate as Any,
+                "immutabilityPolicyMode": immutabilityPolicyMode as Any,
+                "legalHold": legalHold as Any,
+                "copySourceAuthorization": copySourceAuthorization.map { _ in "hidden" } as Any,
+                "encryptionScope": encryptionScope as Any,
+                "copySourceTagOption": copySourceTagOption as Any,
+                "fileRequestIntent": fileRequestIntent as Any,
+                "metadata": metadata as Any,
+            ],
+            displayStyle: .struct
+        )
+    }
+}
+
 extension MicrosoftAzureStorageBlobContracts1.Request.DeleteContainerBlobHeaders.Values.DeleteSnapshots {
     public var description: String { rawValue }
 }
@@ -8652,6 +9486,27 @@ extension MicrosoftAzureStorageBlobContracts1.Request.DeleteContainerBlobHeaders
     }
 }
 
+extension MicrosoftAzureStorageBlobContracts1.Request.GetPropertiesContainerBlobHeaders.Values: Swift.CustomReflectable {
+    public var customMirror: Swift.Mirror {
+        Swift.Mirror(
+            self,
+            children: [
+                "clientRequestId": clientRequestId as Any,
+                "leaseId": leaseId as Any,
+                "encryptionKey": encryptionKey.map { _ in "hidden" } as Any,
+                "encryptionKeySha256": encryptionKeySha256 as Any,
+                "encryptionAlgorithm": encryptionAlgorithm as Any,
+                "ifModifiedSince": ifModifiedSince as Any,
+                "ifUnmodifiedSince": ifUnmodifiedSince as Any,
+                "ifNoneMatch": ifNoneMatch as Any,
+                "ifMatch": ifMatch as Any,
+                "ifTags": ifTags as Any,
+            ],
+            displayStyle: .struct
+        )
+    }
+}
+
 extension MicrosoftAzureStorageBlobContracts1.Request.GetPropertiesContainerBlobHeaders {
     public static var names: [String] {
         [
@@ -8753,6 +9608,27 @@ extension MicrosoftAzureStorageBlobContracts1.Request.GetPropertiesContainerBlob
     }
 }
 
+extension MicrosoftAzureStorageBlobContracts1.Request.GetPropertiesContainerBlobHeaders: Swift.CustomReflectable {
+    public var customMirror: Swift.Mirror {
+        Swift.Mirror(
+            self,
+            children: [
+                "clientRequestId": clientRequestId as Any,
+                "leaseId": leaseId as Any,
+                "encryptionKey": encryptionKey.map { _ in "hidden" } as Any,
+                "encryptionKeySha256": encryptionKeySha256 as Any,
+                "encryptionAlgorithm": encryptionAlgorithm as Any,
+                "ifModifiedSince": ifModifiedSince as Any,
+                "ifUnmodifiedSince": ifUnmodifiedSince as Any,
+                "ifNoneMatch": ifNoneMatch as Any,
+                "ifMatch": ifMatch as Any,
+                "ifTags": ifTags as Any,
+            ],
+            displayStyle: .struct
+        )
+    }
+}
+
 extension MicrosoftAzureStorageBlobContracts1.Request.UploadBlockBlobFromUrlHeaders.Values.AccessTier {
     public var description: String { rawValue }
 }
@@ -8797,6 +9673,51 @@ extension MicrosoftAzureStorageBlobContracts1.Request.UploadBlockBlobFromUrlHead
 extension MicrosoftAzureStorageBlobContracts1.Request.UploadBlockBlobFromUrlHeaders.Values {
     public enum XMsBlobType: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
         case blockBlob = "BlockBlob"
+    }
+}
+
+extension MicrosoftAzureStorageBlobContracts1.Request.UploadBlockBlobFromUrlHeaders.Values: Swift.CustomReflectable {
+    public var customMirror: Swift.Mirror {
+        Swift.Mirror(
+            self,
+            children: [
+                "copySource": copySource as Any,
+                "clientRequestId": clientRequestId as Any,
+                "contentMd5": contentMd5 as Any,
+                "blobContentType": blobContentType as Any,
+                "blobContentEncoding": blobContentEncoding as Any,
+                "blobContentLanguage": blobContentLanguage as Any,
+                "blobContentMd5": blobContentMd5 as Any,
+                "blobCacheControl": blobCacheControl as Any,
+                "leaseId": leaseId as Any,
+                "blobContentDisposition": blobContentDisposition as Any,
+                "encryptionKey": encryptionKey.map { _ in "hidden" } as Any,
+                "encryptionKeySha256": encryptionKeySha256 as Any,
+                "encryptionAlgorithm": encryptionAlgorithm as Any,
+                "encryptionScope": encryptionScope as Any,
+                "accessTier": accessTier as Any,
+                "ifModifiedSince": ifModifiedSince as Any,
+                "ifUnmodifiedSince": ifUnmodifiedSince as Any,
+                "ifNoneMatch": ifNoneMatch as Any,
+                "ifMatch": ifMatch as Any,
+                "ifTags": ifTags as Any,
+                "sourceIfModifiedSince": sourceIfModifiedSince as Any,
+                "sourceIfUnmodifiedSince": sourceIfUnmodifiedSince as Any,
+                "sourceIfMatch": sourceIfMatch as Any,
+                "sourceIfNoneMatch": sourceIfNoneMatch as Any,
+                "sourceIfTags": sourceIfTags as Any,
+                "sourceContentMd5": sourceContentMd5 as Any,
+                "tags": tags as Any,
+                "copySourceBlobProperties": copySourceBlobProperties as Any,
+                "copySourceAuthorization": copySourceAuthorization.map { _ in "hidden" } as Any,
+                "copySourceTagOption": copySourceTagOption as Any,
+                "fileRequestIntent": fileRequestIntent as Any,
+                "sourceEncryptionKey": sourceEncryptionKey.map { _ in "hidden" } as Any,
+                "sourceEncryptionKeySha256": sourceEncryptionKeySha256 as Any,
+                "sourceEncryptionAlgorithm": sourceEncryptionAlgorithm as Any,
+            ],
+            displayStyle: .struct
+        )
     }
 }
 
@@ -9149,6 +10070,52 @@ extension MicrosoftAzureStorageBlobContracts1.Request.UploadBlockBlobFromUrlHead
     }
 }
 
+extension MicrosoftAzureStorageBlobContracts1.Request.UploadBlockBlobFromUrlHeaders: Swift.CustomReflectable {
+    public var customMirror: Swift.Mirror {
+        Swift.Mirror(
+            self,
+            children: [
+                "copySource": copySource as Any,
+                "clientRequestId": clientRequestId as Any,
+                "contentMd5": contentMd5 as Any,
+                "blobContentType": blobContentType as Any,
+                "blobContentEncoding": blobContentEncoding as Any,
+                "blobContentLanguage": blobContentLanguage as Any,
+                "blobContentMd5": blobContentMd5 as Any,
+                "blobCacheControl": blobCacheControl as Any,
+                "leaseId": leaseId as Any,
+                "blobContentDisposition": blobContentDisposition as Any,
+                "encryptionKey": encryptionKey.map { _ in "hidden" } as Any,
+                "encryptionKeySha256": encryptionKeySha256 as Any,
+                "encryptionAlgorithm": encryptionAlgorithm as Any,
+                "encryptionScope": encryptionScope as Any,
+                "accessTier": accessTier as Any,
+                "ifModifiedSince": ifModifiedSince as Any,
+                "ifUnmodifiedSince": ifUnmodifiedSince as Any,
+                "ifNoneMatch": ifNoneMatch as Any,
+                "ifMatch": ifMatch as Any,
+                "ifTags": ifTags as Any,
+                "sourceIfModifiedSince": sourceIfModifiedSince as Any,
+                "sourceIfUnmodifiedSince": sourceIfUnmodifiedSince as Any,
+                "sourceIfMatch": sourceIfMatch as Any,
+                "sourceIfNoneMatch": sourceIfNoneMatch as Any,
+                "sourceIfTags": sourceIfTags as Any,
+                "sourceContentMd5": sourceContentMd5 as Any,
+                "tags": tags as Any,
+                "copySourceBlobProperties": copySourceBlobProperties as Any,
+                "copySourceAuthorization": copySourceAuthorization.map { _ in "hidden" } as Any,
+                "copySourceTagOption": copySourceTagOption as Any,
+                "fileRequestIntent": fileRequestIntent as Any,
+                "sourceEncryptionKey": sourceEncryptionKey.map { _ in "hidden" } as Any,
+                "sourceEncryptionKeySha256": sourceEncryptionKeySha256 as Any,
+                "sourceEncryptionAlgorithm": sourceEncryptionAlgorithm as Any,
+                "metadata": metadata as Any,
+            ],
+            displayStyle: .struct
+        )
+    }
+}
+
 extension MicrosoftAzureStorageBlobContracts1.Request.CreatePageBlobHeaders.Values.ImmutabilityPolicyMode {
     public var description: String { rawValue }
 }
@@ -9178,6 +10145,41 @@ extension MicrosoftAzureStorageBlobContracts1.Request.CreatePageBlobHeaders.Valu
         case p60 = "P60"
         case p70 = "P70"
         case p80 = "P80"
+    }
+}
+
+extension MicrosoftAzureStorageBlobContracts1.Request.CreatePageBlobHeaders.Values: Swift.CustomReflectable {
+    public var customMirror: Swift.Mirror {
+        Swift.Mirror(
+            self,
+            children: [
+                "blobContentLength": blobContentLength as Any,
+                "clientRequestId": clientRequestId as Any,
+                "blobContentType": blobContentType as Any,
+                "blobContentEncoding": blobContentEncoding as Any,
+                "blobContentLanguage": blobContentLanguage as Any,
+                "blobContentMd5": blobContentMd5 as Any,
+                "blobCacheControl": blobCacheControl as Any,
+                "leaseId": leaseId as Any,
+                "blobContentDisposition": blobContentDisposition as Any,
+                "encryptionKey": encryptionKey.map { _ in "hidden" } as Any,
+                "encryptionKeySha256": encryptionKeySha256 as Any,
+                "encryptionAlgorithm": encryptionAlgorithm as Any,
+                "encryptionScope": encryptionScope as Any,
+                "ifModifiedSince": ifModifiedSince as Any,
+                "ifUnmodifiedSince": ifUnmodifiedSince as Any,
+                "ifNoneMatch": ifNoneMatch as Any,
+                "ifMatch": ifMatch as Any,
+                "ifTags": ifTags as Any,
+                "tags": tags as Any,
+                "immutabilityPolicyUntilDate": immutabilityPolicyUntilDate as Any,
+                "immutabilityPolicyMode": immutabilityPolicyMode as Any,
+                "legalHold": legalHold as Any,
+                "accessTier": accessTier as Any,
+                "blobSequenceNumber": blobSequenceNumber as Any,
+            ],
+            displayStyle: .struct
+        )
     }
 }
 
@@ -9378,6 +10380,42 @@ extension MicrosoftAzureStorageBlobContracts1.Request.CreatePageBlobHeaders {
             self.accessTier = accessTier
             self.blobSequenceNumber = blobSequenceNumber
         }
+    }
+}
+
+extension MicrosoftAzureStorageBlobContracts1.Request.CreatePageBlobHeaders: Swift.CustomReflectable {
+    public var customMirror: Swift.Mirror {
+        Swift.Mirror(
+            self,
+            children: [
+                "blobContentLength": blobContentLength as Any,
+                "clientRequestId": clientRequestId as Any,
+                "blobContentType": blobContentType as Any,
+                "blobContentEncoding": blobContentEncoding as Any,
+                "blobContentLanguage": blobContentLanguage as Any,
+                "blobContentMd5": blobContentMd5 as Any,
+                "blobCacheControl": blobCacheControl as Any,
+                "leaseId": leaseId as Any,
+                "blobContentDisposition": blobContentDisposition as Any,
+                "encryptionKey": encryptionKey.map { _ in "hidden" } as Any,
+                "encryptionKeySha256": encryptionKeySha256 as Any,
+                "encryptionAlgorithm": encryptionAlgorithm as Any,
+                "encryptionScope": encryptionScope as Any,
+                "ifModifiedSince": ifModifiedSince as Any,
+                "ifUnmodifiedSince": ifUnmodifiedSince as Any,
+                "ifNoneMatch": ifNoneMatch as Any,
+                "ifMatch": ifMatch as Any,
+                "ifTags": ifTags as Any,
+                "tags": tags as Any,
+                "immutabilityPolicyUntilDate": immutabilityPolicyUntilDate as Any,
+                "immutabilityPolicyMode": immutabilityPolicyMode as Any,
+                "legalHold": legalHold as Any,
+                "accessTier": accessTier as Any,
+                "blobSequenceNumber": blobSequenceNumber as Any,
+                "metadata": metadata as Any,
+            ],
+            displayStyle: .struct
+        )
     }
 }
 
@@ -9614,6 +10652,38 @@ extension MicrosoftAzureStorageBlobContracts1.Request.CreateAppendBlobHeaders.Va
     }
 }
 
+extension MicrosoftAzureStorageBlobContracts1.Request.CreateAppendBlobHeaders.Values: Swift.CustomReflectable {
+    public var customMirror: Swift.Mirror {
+        Swift.Mirror(
+            self,
+            children: [
+                "clientRequestId": clientRequestId as Any,
+                "blobContentType": blobContentType as Any,
+                "blobContentEncoding": blobContentEncoding as Any,
+                "blobContentLanguage": blobContentLanguage as Any,
+                "blobContentMd5": blobContentMd5 as Any,
+                "blobCacheControl": blobCacheControl as Any,
+                "leaseId": leaseId as Any,
+                "blobContentDisposition": blobContentDisposition as Any,
+                "encryptionKey": encryptionKey.map { _ in "hidden" } as Any,
+                "encryptionKeySha256": encryptionKeySha256 as Any,
+                "encryptionAlgorithm": encryptionAlgorithm as Any,
+                "encryptionScope": encryptionScope as Any,
+                "ifModifiedSince": ifModifiedSince as Any,
+                "ifUnmodifiedSince": ifUnmodifiedSince as Any,
+                "ifNoneMatch": ifNoneMatch as Any,
+                "ifMatch": ifMatch as Any,
+                "ifTags": ifTags as Any,
+                "tags": tags as Any,
+                "immutabilityPolicyUntilDate": immutabilityPolicyUntilDate as Any,
+                "immutabilityPolicyMode": immutabilityPolicyMode as Any,
+                "legalHold": legalHold as Any,
+            ],
+            displayStyle: .struct
+        )
+    }
+}
+
 extension MicrosoftAzureStorageBlobContracts1.Request.CreateAppendBlobHeaders {
     public static var names: [String] {
         [
@@ -9793,6 +10863,39 @@ extension MicrosoftAzureStorageBlobContracts1.Request.CreateAppendBlobHeaders {
     }
 }
 
+extension MicrosoftAzureStorageBlobContracts1.Request.CreateAppendBlobHeaders: Swift.CustomReflectable {
+    public var customMirror: Swift.Mirror {
+        Swift.Mirror(
+            self,
+            children: [
+                "clientRequestId": clientRequestId as Any,
+                "blobContentType": blobContentType as Any,
+                "blobContentEncoding": blobContentEncoding as Any,
+                "blobContentLanguage": blobContentLanguage as Any,
+                "blobContentMd5": blobContentMd5 as Any,
+                "blobCacheControl": blobCacheControl as Any,
+                "leaseId": leaseId as Any,
+                "blobContentDisposition": blobContentDisposition as Any,
+                "encryptionKey": encryptionKey.map { _ in "hidden" } as Any,
+                "encryptionKeySha256": encryptionKeySha256 as Any,
+                "encryptionAlgorithm": encryptionAlgorithm as Any,
+                "encryptionScope": encryptionScope as Any,
+                "ifModifiedSince": ifModifiedSince as Any,
+                "ifUnmodifiedSince": ifUnmodifiedSince as Any,
+                "ifNoneMatch": ifNoneMatch as Any,
+                "ifMatch": ifMatch as Any,
+                "ifTags": ifTags as Any,
+                "tags": tags as Any,
+                "immutabilityPolicyUntilDate": immutabilityPolicyUntilDate as Any,
+                "immutabilityPolicyMode": immutabilityPolicyMode as Any,
+                "legalHold": legalHold as Any,
+                "metadata": metadata as Any,
+            ],
+            displayStyle: .struct
+        )
+    }
+}
+
 extension MicrosoftAzureStorageBlobContracts1.Request.UploadBlockBlobHeaders.Values.AccessTier {
     public var description: String { rawValue }
 }
@@ -9838,6 +10941,43 @@ extension MicrosoftAzureStorageBlobContracts1.Request.UploadBlockBlobHeaders.Val
 extension MicrosoftAzureStorageBlobContracts1.Request.UploadBlockBlobHeaders.Values {
     public enum XMsBlobType: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
         case blockBlob = "BlockBlob"
+    }
+}
+
+extension MicrosoftAzureStorageBlobContracts1.Request.UploadBlockBlobHeaders.Values: Swift.CustomReflectable {
+    public var customMirror: Swift.Mirror {
+        Swift.Mirror(
+            self,
+            children: [
+                "clientRequestId": clientRequestId as Any,
+                "contentMd5": contentMd5 as Any,
+                "blobContentType": blobContentType as Any,
+                "blobContentEncoding": blobContentEncoding as Any,
+                "blobContentLanguage": blobContentLanguage as Any,
+                "blobContentMd5": blobContentMd5 as Any,
+                "blobCacheControl": blobCacheControl as Any,
+                "leaseId": leaseId as Any,
+                "blobContentDisposition": blobContentDisposition as Any,
+                "encryptionKey": encryptionKey.map { _ in "hidden" } as Any,
+                "encryptionKeySha256": encryptionKeySha256 as Any,
+                "encryptionAlgorithm": encryptionAlgorithm as Any,
+                "encryptionScope": encryptionScope as Any,
+                "accessTier": accessTier as Any,
+                "ifModifiedSince": ifModifiedSince as Any,
+                "ifUnmodifiedSince": ifUnmodifiedSince as Any,
+                "ifNoneMatch": ifNoneMatch as Any,
+                "ifMatch": ifMatch as Any,
+                "ifTags": ifTags as Any,
+                "tags": tags as Any,
+                "immutabilityPolicyUntilDate": immutabilityPolicyUntilDate as Any,
+                "immutabilityPolicyMode": immutabilityPolicyMode as Any,
+                "legalHold": legalHold as Any,
+                "contentCrc64": contentCrc64 as Any,
+                "structuredBody": structuredBody as Any,
+                "structuredContentLength": structuredContentLength as Any,
+            ],
+            displayStyle: .struct
+        )
     }
 }
 
@@ -10114,5 +11254,43 @@ extension MicrosoftAzureStorageBlobContracts1.Request.UploadBlockBlobHeaders {
             self.structuredBody = structuredBody
             self.structuredContentLength = structuredContentLength
         }
+    }
+}
+
+extension MicrosoftAzureStorageBlobContracts1.Request.UploadBlockBlobHeaders: Swift.CustomReflectable {
+    public var customMirror: Swift.Mirror {
+        Swift.Mirror(
+            self,
+            children: [
+                "clientRequestId": clientRequestId as Any,
+                "contentMd5": contentMd5 as Any,
+                "blobContentType": blobContentType as Any,
+                "blobContentEncoding": blobContentEncoding as Any,
+                "blobContentLanguage": blobContentLanguage as Any,
+                "blobContentMd5": blobContentMd5 as Any,
+                "blobCacheControl": blobCacheControl as Any,
+                "leaseId": leaseId as Any,
+                "blobContentDisposition": blobContentDisposition as Any,
+                "encryptionKey": encryptionKey.map { _ in "hidden" } as Any,
+                "encryptionKeySha256": encryptionKeySha256 as Any,
+                "encryptionAlgorithm": encryptionAlgorithm as Any,
+                "encryptionScope": encryptionScope as Any,
+                "accessTier": accessTier as Any,
+                "ifModifiedSince": ifModifiedSince as Any,
+                "ifUnmodifiedSince": ifUnmodifiedSince as Any,
+                "ifNoneMatch": ifNoneMatch as Any,
+                "ifMatch": ifMatch as Any,
+                "ifTags": ifTags as Any,
+                "tags": tags as Any,
+                "immutabilityPolicyUntilDate": immutabilityPolicyUntilDate as Any,
+                "immutabilityPolicyMode": immutabilityPolicyMode as Any,
+                "legalHold": legalHold as Any,
+                "contentCrc64": contentCrc64 as Any,
+                "structuredBody": structuredBody as Any,
+                "structuredContentLength": structuredContentLength as Any,
+                "metadata": metadata as Any,
+            ],
+            displayStyle: .struct
+        )
     }
 }

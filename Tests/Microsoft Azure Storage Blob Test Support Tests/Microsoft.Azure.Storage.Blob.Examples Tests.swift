@@ -173,6 +173,16 @@ extension `Microsoft.Azure.Storage.Blob.Examples Tests` {
     }
 
     @Test
+    func `a session's credentials and a customer's encryption key are never shown`() {
+        let credentials = Microsoft.Azure.Storage.Blob.SessionCredentials(sessionToken: "hush-1", sessionKey: "hush-2")
+        let headers = Microsoft.Azure.Storage.Blob.API.Request.DownloadHeaders(encryptionKey: "hush-3")
+        var shown = "\(credentials)\(headers)"
+        dump(credentials, to: &shown)
+        dump(headers, to: &shown)
+        #expect(!shown.contains("hush"))
+    }
+
+    @Test
     func `a refusal in XML gives Microsoft's code and message, also one the description does not name`() throws {
         let text = "\u{FEFF}<?xml version=\"1.0\" encoding=\"utf-8\"?><Error><Code>ContainerNotFound</Code><Message>No such container.</Message></Error>"
         var response = HTTP.Router.Response(status: .notFound, content: text.utf8.map { Byte($0) })

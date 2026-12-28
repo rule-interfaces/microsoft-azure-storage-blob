@@ -208,6 +208,15 @@
     "Error": "StorageError"
   },
   "parameters": {
+    "x-ms-encryption-key": {
+      "x-sensitive": true
+    },
+    "x-ms-source-encryption-key": {
+      "x-sensitive": true
+    },
+    "x-ms-copy-source-authorization": {
+      "x-sensitive": true
+    },
     "Content-Length": null,
     "x-ms-meta": {
       "name": "x-ms-meta-*",
@@ -301,6 +310,23 @@
           "Name",
           "Properties"
         ]
+      },
+      "SessionCredentials": {
+        "properties": {
+          "SessionToken": {
+            "x-sensitive": true
+          },
+          "SessionKey": {
+            "x-sensitive": true
+          }
+        }
+      },
+      "UserDelegationKey": {
+        "properties": {
+          "Value": {
+            "x-sensitive": true
+          }
+        }
       },
       "Azure.Core.eTag": {
         "xml": null
@@ -546,7 +572,8 @@
               "description": "Specifies the encryption key to use to encrypt the data provided in the request.",
               "required": false,
               "type": "string",
-              "x-ms-client-name": "encryptionKey"
+              "x-ms-client-name": "encryptionKey",
+              "x-sensitive": true
             },
             {
               "name": "x-ms-encryption-key-sha256",
