@@ -18,12 +18,20 @@
                 HTTP.Router.Response(status: .ok, headers: [], content: [])
             })
             let service = Microsoft.Azure.Storage.Blob.Path(api)
-            Self.record("Microsoft.Azure.Storage.Blob.Path.getUserDelegationKey(_:_:_:)", within: { Benchmark.consume(try? await api.getUserDelegationKey(.init(), .init(), info).body) }) {
-                Benchmark.consume(try? await service.getUserDelegationKey(.init(), .init(), info))
-            }
-            Self.record("Microsoft.Azure.Storage.Blob.Path.getUserDelegationKeyReply(_:_:_:)", within: { Benchmark.consume(try? await api.getUserDelegationKey(.init(), .init(), info)) }) {
-                Benchmark.consume(try? await service.getUserDelegationKeyReply(.init(), .init(), info))
-            }
+            Self.record(
+                "Microsoft.Azure.Storage.Blob.Path.getUserDelegationKey(_:_:_:)",
+                within: { Benchmark.consume(try? await api.getUserDelegationKey(.init(), .init(), info).body) },
+                {
+                    Benchmark.consume(try? await service.getUserDelegationKey(.init(), .init(), info))
+                }
+            )
+            Self.record(
+                "Microsoft.Azure.Storage.Blob.Path.getUserDelegationKeyReply(_:_:_:)",
+                within: { Benchmark.consume(try? await api.getUserDelegationKey(.init(), .init(), info)) },
+                {
+                    Benchmark.consume(try? await service.getUserDelegationKeyReply(.init(), .init(), info))
+                }
+            )
         }
     }
 #endif
