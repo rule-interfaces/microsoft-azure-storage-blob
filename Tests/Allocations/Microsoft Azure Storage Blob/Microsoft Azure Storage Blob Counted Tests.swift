@@ -20,16 +20,16 @@
             let service = Microsoft.Azure.Storage.Blob.Path(api)
             Self.record(
                 "Microsoft.Azure.Storage.Blob.Path.getUserDelegationKey(_:_:_:)",
-                within: { Benchmark.consume(try? await api.getUserDelegationKey(.init(), .init(), info).body) },
+                within: { do { Benchmark.consume(try await api.getUserDelegationKey(.init(), .init(), info).body) } catch {} },
                 {
-                    Benchmark.consume(try? await service.getUserDelegationKey(.init(), .init(), info))
+                    do { Benchmark.consume(try await service.getUserDelegationKey(.init(), .init(), info)) } catch {}
                 }
             )
             Self.record(
                 "Microsoft.Azure.Storage.Blob.Path.getUserDelegationKeyReply(_:_:_:)",
-                within: { Benchmark.consume(try? await api.getUserDelegationKey(.init(), .init(), info)) },
+                within: { do { Benchmark.consume(try await api.getUserDelegationKey(.init(), .init(), info)) } catch {} },
                 {
-                    Benchmark.consume(try? await service.getUserDelegationKeyReply(.init(), .init(), info))
+                    do { Benchmark.consume(try await service.getUserDelegationKeyReply(.init(), .init(), info)) } catch {}
                 }
             )
         }
