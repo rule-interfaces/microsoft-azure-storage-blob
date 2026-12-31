@@ -1,0 +1,11 @@
+[
+  {
+    "url": "https://raw.githubusercontent.com/Azure/azure-rest-api-specs/main/specification/storage/data-plane/BlobStorage/stable/2026-12-06/generated_blob.json",
+    "file": "Tests/Fixtures/openapi.json"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/Azure/azure-rest-api-specs/main/LICENSE",
+    "file": "Tests/Fixtures/LICENSE",
+    "unchanged": true
+  }
+]

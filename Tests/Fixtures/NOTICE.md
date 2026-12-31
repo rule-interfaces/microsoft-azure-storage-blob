@@ -2,9 +2,9 @@
 
 `openapi.json` in this folder is Microsoft's description of the Azure Blob Storage service, version 2026-12-06, copied
 unchanged from https://github.com/Azure/azure-rest-api-specs, file
-`specification/storage/data-plane/BlobStorage/stable/2026-12-06/generated_blob.json`, at commit
-`699b1cecd72ba8c3fb61586603b1225b0abfcb20`. It was copied on 28 December 2026. It is licensed under the MIT Licence, the
-text of which is in `LICENSE`, unchanged from that commit.
+`specification/storage/data-plane/BlobStorage/stable/2026-12-06/generated_blob.json` on `main`. The weekly update (`.github/workflows/update.yml`) copies it again, from the address in `source.json`, so the history of the file says when its copy was made.
+A later version of the service stands in a folder of its own and is not taken by the update. It is licensed under the
+MIT Licence, the text of which is in `LICENSE`, unchanged from there; the update stops when that text changes.
 
 Version 2027-03-07 stands beside it with the same operations. On 28 December 2026 only beta releases of Microsoft's
 libraries sent it, while Microsoft had said on 6 October 2026 that 2026-12-06 is in use on all of its storage
