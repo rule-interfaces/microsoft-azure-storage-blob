@@ -1,7 +1,7 @@
 #if (os(macOS) || os(Linux)) && !DEBUG
     import Benchmark
     import Form
-    import Microsoft_Azure_Storage_Blob_Contracts_1
+    import Microsoft_Azure_Storage_Blob_Types
     import Testing
 
     extension Allocations {

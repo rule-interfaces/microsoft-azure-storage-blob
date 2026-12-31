@@ -31,7 +31,7 @@ extension MicrosoftAzureStorageBlobContracts1.Request {
 }
 
 extension MicrosoftAzureStorageBlobContracts1.Request {
-    public struct UploadPagesFromUrlHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct UploadPagesFromUrlHeaders: Hashable, HTTP.Header.Record {
         public var copySource: String
         public var sourceRange: String
         public var range: String
@@ -135,7 +135,7 @@ extension MicrosoftAzureStorageBlobContracts1.Request {
 }
 
 extension MicrosoftAzureStorageBlobContracts1.Request {
-    public struct ChangeLeaseContainerBlobHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct ChangeLeaseContainerBlobHeaders: Hashable, HTTP.Header.Record {
         public var leaseId: String
         public var proposedLeaseId: String
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
@@ -179,7 +179,7 @@ extension MicrosoftAzureStorageBlobContracts1.Request {
 }
 
 extension MicrosoftAzureStorageBlobContracts1.Request {
-    public struct SubmitBatchQueryHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct SubmitBatchQueryHeaders: Hashable, HTTP.Header.Record {
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
 
         public init(clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil) {
@@ -215,7 +215,7 @@ extension MicrosoftAzureStorageBlobContracts1.Request {
 }
 
 extension MicrosoftAzureStorageBlobContracts1.Request {
-    public struct FindBlobsByTagsQueryHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct FindBlobsByTagsQueryHeaders: Hashable, HTTP.Header.Record {
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
 
         public init(clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil) {
@@ -239,7 +239,7 @@ extension MicrosoftAzureStorageBlobContracts1.Request {
 }
 
 extension MicrosoftAzureStorageBlobContracts1.Request {
-    public struct StageBlockFromUrlHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct StageBlockFromUrlHeaders: Hashable, HTTP.Header.Record {
         public var copySource: String
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         public var sourceRange: String?
@@ -319,7 +319,7 @@ extension MicrosoftAzureStorageBlobContracts1.Request {
 }
 
 extension MicrosoftAzureStorageBlobContracts1.Request {
-    public struct AbortCopyFromUrlHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct AbortCopyFromUrlHeaders: Hashable, HTTP.Header.Record {
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         public var leaseId: String?
 
@@ -342,7 +342,7 @@ extension MicrosoftAzureStorageBlobContracts1.Request {
 }
 
 extension MicrosoftAzureStorageBlobContracts1.Request {
-    public struct GetAccountInfoContainerBlobHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct GetAccountInfoContainerBlobHeaders: Hashable, HTTP.Header.Record {
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
 
         public init(clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil) {
@@ -363,7 +363,7 @@ extension MicrosoftAzureStorageBlobContracts1.Request {
 }
 
 extension MicrosoftAzureStorageBlobContracts1.Request {
-    public struct AcquireLeaseContainerBlobHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct AcquireLeaseContainerBlobHeaders: Hashable, HTTP.Header.Record {
         public var leaseDuration: Int32
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         public var proposedLeaseId: String?
@@ -407,7 +407,7 @@ extension MicrosoftAzureStorageBlobContracts1.Request {
 }
 
 extension MicrosoftAzureStorageBlobContracts1.Request {
-    public struct ReleaseLeaseContainerBlobHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct ReleaseLeaseContainerBlobHeaders: Hashable, HTTP.Header.Record {
         public var leaseId: String
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         public var ifModifiedSince: String?
@@ -448,7 +448,7 @@ extension MicrosoftAzureStorageBlobContracts1.Request {
 }
 
 extension MicrosoftAzureStorageBlobContracts1.Request {
-    public struct RenewLeaseContainerBlobHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct RenewLeaseContainerBlobHeaders: Hashable, HTTP.Header.Record {
         public var leaseId: String
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         public var ifModifiedSince: String?
@@ -489,7 +489,7 @@ extension MicrosoftAzureStorageBlobContracts1.Request {
 }
 
 extension MicrosoftAzureStorageBlobContracts1.Request {
-    public struct UploadPagesHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct UploadPagesHeaders: Hashable, HTTP.Header.Record {
         public var range: String
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         public var contentMd5: IETF.RFC.`4648`.Base64.Bytes?
@@ -571,7 +571,7 @@ extension MicrosoftAzureStorageBlobContracts1.Request {
 }
 
 extension MicrosoftAzureStorageBlobContracts1.Request {
-    public struct DeleteImmutabilityPolicyHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct DeleteImmutabilityPolicyHeaders: Hashable, HTTP.Header.Record {
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
 
         public init(clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil) {
@@ -592,7 +592,7 @@ extension MicrosoftAzureStorageBlobContracts1.Request {
 }
 
 extension MicrosoftAzureStorageBlobContracts1.Request {
-    public struct ClearPagesHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct ClearPagesHeaders: Hashable, HTTP.Header.Record {
         public var range: String
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         public var leaseId: String?
@@ -662,7 +662,7 @@ extension MicrosoftAzureStorageBlobContracts1.Request {
 }
 
 extension MicrosoftAzureStorageBlobContracts1.Request {
-    public struct GetBlockListHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct GetBlockListHeaders: Hashable, HTTP.Header.Record {
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         public var leaseId: String?
         public var ifTags: String?
@@ -687,7 +687,7 @@ extension MicrosoftAzureStorageBlobContracts1.Request {
 }
 
 extension MicrosoftAzureStorageBlobContracts1.Request {
-    public struct AppendBlockFromUrlHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct AppendBlockFromUrlHeaders: Hashable, HTTP.Header.Record {
         public var copySource: String
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         public var sourceRange: String?
@@ -791,7 +791,7 @@ extension MicrosoftAzureStorageBlobContracts1.Request {
 }
 
 extension MicrosoftAzureStorageBlobContracts1.Request {
-    public struct StageBlockHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct StageBlockHeaders: Hashable, HTTP.Header.Record {
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         public var contentMd5: IETF.RFC.`4648`.Base64.Bytes?
         public var contentCrc64: IETF.RFC.`4648`.Base64.Bytes?
@@ -841,7 +841,7 @@ extension MicrosoftAzureStorageBlobContracts1.Request {
 }
 
 extension MicrosoftAzureStorageBlobContracts1.Request {
-    public struct SetExpiryHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct SetExpiryHeaders: Hashable, HTTP.Header.Record {
         public var expiryOption: MicrosoftAzureStorageBlobContracts1.Request.SetExpiryHeaders.Values.ExpiryOption
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         public var expiryTime: String?
@@ -875,7 +875,7 @@ extension MicrosoftAzureStorageBlobContracts1.Request {
 }
 
 extension MicrosoftAzureStorageBlobContracts1.Request {
-    public struct SetImmutabilityPolicyHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct SetImmutabilityPolicyHeaders: Hashable, HTTP.Header.Record {
         public var immutabilityPolicyUntilDate: String
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         public var ifUnmodifiedSince: String?
@@ -907,7 +907,7 @@ extension MicrosoftAzureStorageBlobContracts1.Request {
 }
 
 extension MicrosoftAzureStorageBlobContracts1.Request {
-    public struct CopyIncrementalHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CopyIncrementalHeaders: Hashable, HTTP.Header.Record {
         public var copySource: String
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         public var ifModifiedSince: String?
@@ -948,7 +948,7 @@ extension MicrosoftAzureStorageBlobContracts1.Request {
 }
 
 extension MicrosoftAzureStorageBlobContracts1.Request {
-    public struct ChangeLeaseContainerQueryHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct ChangeLeaseContainerQueryHeaders: Hashable, HTTP.Header.Record {
         public var leaseId: String
         public var proposedLeaseId: String
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
@@ -977,7 +977,7 @@ extension MicrosoftAzureStorageBlobContracts1.Request {
 }
 
 extension MicrosoftAzureStorageBlobContracts1.Request {
-    public struct AcquireLeaseContainerQueryHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct AcquireLeaseContainerQueryHeaders: Hashable, HTTP.Header.Record {
         public var leaseDuration: Int32
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         public var proposedLeaseId: String?
@@ -1012,7 +1012,7 @@ extension MicrosoftAzureStorageBlobContracts1.Request {
 }
 
 extension MicrosoftAzureStorageBlobContracts1.Request {
-    public struct ReleaseLeaseContainerQueryHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct ReleaseLeaseContainerQueryHeaders: Hashable, HTTP.Header.Record {
         public var leaseId: String
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         public var ifModifiedSince: String?
@@ -1039,7 +1039,7 @@ extension MicrosoftAzureStorageBlobContracts1.Request {
 }
 
 extension MicrosoftAzureStorageBlobContracts1.Request {
-    public struct RenewLeaseContainerQueryHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct RenewLeaseContainerQueryHeaders: Hashable, HTTP.Header.Record {
         public var leaseId: String
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         public var ifModifiedSince: String?
@@ -1066,7 +1066,7 @@ extension MicrosoftAzureStorageBlobContracts1.Request {
 }
 
 extension MicrosoftAzureStorageBlobContracts1.Request {
-    public struct BreakLeaseContainerQueryHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct BreakLeaseContainerQueryHeaders: Hashable, HTTP.Header.Record {
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         public var ifModifiedSince: String?
         public var ifUnmodifiedSince: String?
@@ -1093,7 +1093,7 @@ extension MicrosoftAzureStorageBlobContracts1.Request {
 }
 
 extension MicrosoftAzureStorageBlobContracts1.Request {
-    public struct BreakLeaseContainerBlobHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct BreakLeaseContainerBlobHeaders: Hashable, HTTP.Header.Record {
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         public var leaseBreakPeriod: Int32?
         public var ifModifiedSince: String?
@@ -1149,7 +1149,7 @@ extension MicrosoftAzureStorageBlobContracts1.Request {
 }
 
 extension MicrosoftAzureStorageBlobContracts1.Request {
-    public struct ListContainersHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct ListContainersHeaders: Hashable, HTTP.Header.Record {
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
 
         public init(clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil) {
@@ -1175,7 +1175,7 @@ extension MicrosoftAzureStorageBlobContracts1.Request {
 }
 
 extension MicrosoftAzureStorageBlobContracts1.Request {
-    public struct SetLegalHoldHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct SetLegalHoldHeaders: Hashable, HTTP.Header.Record {
         public var legalHold: Bool
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
 
@@ -1198,7 +1198,7 @@ extension MicrosoftAzureStorageBlobContracts1.Request {
 }
 
 extension MicrosoftAzureStorageBlobContracts1.Request {
-    public struct ResizeHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct ResizeHeaders: Hashable, HTTP.Header.Record {
         public var blobContentLength: Int64
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         public var leaseId: String?
@@ -1254,7 +1254,7 @@ extension MicrosoftAzureStorageBlobContracts1.Request {
 }
 
 extension MicrosoftAzureStorageBlobContracts1.Request {
-    public struct SetSequenceNumberHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct SetSequenceNumberHeaders: Hashable, HTTP.Header.Record {
         public var sequenceNumberAction: MicrosoftAzureStorageBlobContracts1.Request.SetSequenceNumberHeaders.Values.SequenceNumberAction
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         public var leaseId: String?
@@ -1306,7 +1306,7 @@ extension MicrosoftAzureStorageBlobContracts1.Request {
 }
 
 extension MicrosoftAzureStorageBlobContracts1.Request {
-    public struct SetTierHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct SetTierHeaders: Hashable, HTTP.Header.Record {
         public var accessTier: MicrosoftAzureStorageBlobContracts1.Request.SetTierHeaders.Values.AccessTier
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         public var rehydratePriority: MicrosoftAzureStorageBlobContracts1.Request.SetTierHeaders.Values.RehydratePriority?
@@ -1351,7 +1351,7 @@ extension MicrosoftAzureStorageBlobContracts1.Request {
 }
 
 extension MicrosoftAzureStorageBlobContracts1.Request {
-    public struct GetLayoutHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct GetLayoutHeaders: Hashable, HTTP.Header.Record {
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         public var range: String?
         public var leaseId: String?
@@ -1411,7 +1411,7 @@ extension MicrosoftAzureStorageBlobContracts1.Request {
 }
 
 extension MicrosoftAzureStorageBlobContracts1.Request {
-    public struct GetPageRangesHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct GetPageRangesHeaders: Hashable, HTTP.Header.Record {
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         public var range: String?
         public var leaseId: String?
@@ -1455,7 +1455,7 @@ extension MicrosoftAzureStorageBlobContracts1.Request {
 }
 
 extension MicrosoftAzureStorageBlobContracts1.Request {
-    public struct AppendBlockHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct AppendBlockHeaders: Hashable, HTTP.Header.Record {
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         public var contentMd5: IETF.RFC.`4648`.Base64.Bytes?
         public var contentCrc64: IETF.RFC.`4648`.Base64.Bytes?
@@ -1526,7 +1526,7 @@ extension MicrosoftAzureStorageBlobContracts1.Request {
 }
 
 extension MicrosoftAzureStorageBlobContracts1.Request {
-    public struct CommitBlockListHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CommitBlockListHeaders: Hashable, HTTP.Header.Record {
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         public var blobCacheControl: String?
         public var blobContentType: String?
@@ -1635,7 +1635,7 @@ extension MicrosoftAzureStorageBlobContracts1.Request {
 }
 
 extension MicrosoftAzureStorageBlobContracts1.Request {
-    public struct SetMetadataContainerBlobHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct SetMetadataContainerBlobHeaders: Hashable, HTTP.Header.Record {
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         public var leaseId: String?
         public var encryptionKey: String?
@@ -1693,7 +1693,7 @@ extension MicrosoftAzureStorageBlobContracts1.Request {
 }
 
 extension MicrosoftAzureStorageBlobContracts1.Request {
-    public struct QueryHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct QueryHeaders: Hashable, HTTP.Header.Record {
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         public var leaseId: String?
         public var encryptionKey: String?
@@ -1771,7 +1771,7 @@ extension MicrosoftAzureStorageBlobContracts1.Request {
 }
 
 extension MicrosoftAzureStorageBlobContracts1.Request {
-    public struct SetPropertiesContainerHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct SetPropertiesContainerHeaders: Hashable, HTTP.Header.Record {
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         public var blobCacheControl: String?
         public var blobContentType: String?
@@ -1830,7 +1830,7 @@ extension MicrosoftAzureStorageBlobContracts1.Request {
 }
 
 extension MicrosoftAzureStorageBlobContracts1.Request {
-    public struct SealHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct SealHeaders: Hashable, HTTP.Header.Record {
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         public var leaseId: String?
         public var ifModifiedSince: String?
@@ -1881,7 +1881,7 @@ extension MicrosoftAzureStorageBlobContracts1.Request {
 }
 
 extension MicrosoftAzureStorageBlobContracts1.Request {
-    public struct GetPageRangesDiffHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct GetPageRangesDiffHeaders: Hashable, HTTP.Header.Record {
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         public var previousSnapshotUrl: String?
         public var range: String?
@@ -1928,7 +1928,7 @@ extension MicrosoftAzureStorageBlobContracts1.Request {
 }
 
 extension MicrosoftAzureStorageBlobContracts1.Request {
-    public struct CreateSnapshotHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateSnapshotHeaders: Hashable, HTTP.Header.Record {
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         public var encryptionKey: String?
         public var encryptionKeySha256: String?
@@ -1987,7 +1987,7 @@ extension MicrosoftAzureStorageBlobContracts1.Request {
 }
 
 extension MicrosoftAzureStorageBlobContracts1.Request {
-    public struct SetTagsHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct SetTagsHeaders: Hashable, HTTP.Header.Record {
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         public var contentMd5: IETF.RFC.`4648`.Base64.Bytes?
         public var contentCrc64: IETF.RFC.`4648`.Base64.Bytes?
@@ -2044,7 +2044,7 @@ extension MicrosoftAzureStorageBlobContracts1.Request {
 }
 
 extension MicrosoftAzureStorageBlobContracts1.Request {
-    public struct UndeleteHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct UndeleteHeaders: Hashable, HTTP.Header.Record {
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
 
         public init(clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil) {
@@ -2065,7 +2065,7 @@ extension MicrosoftAzureStorageBlobContracts1.Request {
 }
 
 extension MicrosoftAzureStorageBlobContracts1.Request {
-    public struct GetAccountInfoQueryHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct GetAccountInfoQueryHeaders: Hashable, HTTP.Header.Record {
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
 
         public init(clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil) {
@@ -2091,7 +2091,7 @@ extension MicrosoftAzureStorageBlobContracts1.Request {
 }
 
 extension MicrosoftAzureStorageBlobContracts1.Request {
-    public struct GetTagsHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct GetTagsHeaders: Hashable, HTTP.Header.Record {
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         public var leaseId: String?
         public var ifTags: String?
@@ -2158,7 +2158,7 @@ extension MicrosoftAzureStorageBlobContracts1.Request {
 }
 
 extension MicrosoftAzureStorageBlobContracts1.Request {
-    public struct ListBlobsByHierarchyArrowHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct ListBlobsByHierarchyArrowHeaders: Hashable, HTTP.Header.Record {
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
 
         public init(clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil) {
@@ -2179,7 +2179,7 @@ extension MicrosoftAzureStorageBlobContracts1.Request {
 }
 
 extension MicrosoftAzureStorageBlobContracts1.Request {
-    public struct RenameHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct RenameHeaders: Hashable, HTTP.Header.Record {
         public var sourceContainerName: String
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         public var sourceLeaseId: String?
@@ -2204,7 +2204,7 @@ extension MicrosoftAzureStorageBlobContracts1.Request {
 }
 
 extension MicrosoftAzureStorageBlobContracts1.Request {
-    public struct DeleteContainerQueryHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct DeleteContainerQueryHeaders: Hashable, HTTP.Header.Record {
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         public var leaseId: String?
         public var ifModifiedSince: String?
@@ -2254,7 +2254,7 @@ extension MicrosoftAzureStorageBlobContracts1.Request {
 }
 
 extension MicrosoftAzureStorageBlobContracts1.Request {
-    public struct ListBlobsArrowHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct ListBlobsArrowHeaders: Hashable, HTTP.Header.Record {
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
 
         public init(clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil) {
@@ -2275,7 +2275,7 @@ extension MicrosoftAzureStorageBlobContracts1.Request {
 }
 
 extension MicrosoftAzureStorageBlobContracts1.Request {
-    public struct SetAccessPolicyHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct SetAccessPolicyHeaders: Hashable, HTTP.Header.Record {
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         public var leaseId: String?
         public var blobPublicAccess: MicrosoftAzureStorageBlobContracts1.Request.SetAccessPolicyHeaders.Values.BlobPublicAccess?
@@ -2310,7 +2310,7 @@ extension MicrosoftAzureStorageBlobContracts1.Request {
 }
 
 extension MicrosoftAzureStorageBlobContracts1.Request {
-    public struct SubmitBatchContainerHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct SubmitBatchContainerHeaders: Hashable, HTTP.Header.Record {
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
 
         public init(clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil) {
@@ -2346,7 +2346,7 @@ extension MicrosoftAzureStorageBlobContracts1.Request {
 }
 
 extension MicrosoftAzureStorageBlobContracts1.Request {
-    public struct FindBlobsByTagsContainerHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct FindBlobsByTagsContainerHeaders: Hashable, HTTP.Header.Record {
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
 
         public init(clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil) {
@@ -2389,7 +2389,7 @@ extension MicrosoftAzureStorageBlobContracts1.Request {
 }
 
 extension MicrosoftAzureStorageBlobContracts1.Request {
-    public struct ListBlobsByHierarchyHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct ListBlobsByHierarchyHeaders: Hashable, HTTP.Header.Record {
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
 
         public init(clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil) {
@@ -2410,7 +2410,7 @@ extension MicrosoftAzureStorageBlobContracts1.Request {
 }
 
 extension MicrosoftAzureStorageBlobContracts1.Request {
-    public struct GetAccessPolicyHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct GetAccessPolicyHeaders: Hashable, HTTP.Header.Record {
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         public var leaseId: String?
 
@@ -2452,7 +2452,7 @@ extension MicrosoftAzureStorageBlobContracts1.Request {
 }
 
 extension MicrosoftAzureStorageBlobContracts1.Request {
-    public struct ListBlobsHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct ListBlobsHeaders: Hashable, HTTP.Header.Record {
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
 
         public init(clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil) {
@@ -2473,7 +2473,7 @@ extension MicrosoftAzureStorageBlobContracts1.Request {
 }
 
 extension MicrosoftAzureStorageBlobContracts1.Request {
-    public struct GetAccountInfoContainerQueryHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct GetAccountInfoContainerQueryHeaders: Hashable, HTTP.Header.Record {
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
 
         public init(clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil) {
@@ -2494,7 +2494,7 @@ extension MicrosoftAzureStorageBlobContracts1.Request {
 }
 
 extension MicrosoftAzureStorageBlobContracts1.Request {
-    public struct SetMetadataContainerQueryHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct SetMetadataContainerQueryHeaders: Hashable, HTTP.Header.Record {
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         public var leaseId: String?
         public var ifModifiedSince: String?
@@ -2521,7 +2521,7 @@ extension MicrosoftAzureStorageBlobContracts1.Request {
 }
 
 extension MicrosoftAzureStorageBlobContracts1.Request {
-    public struct RestoreHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct RestoreHeaders: Hashable, HTTP.Header.Record {
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         public var deletedContainerName: String?
         public var deletedContainerVersion: String?
@@ -2546,7 +2546,7 @@ extension MicrosoftAzureStorageBlobContracts1.Request {
 }
 
 extension MicrosoftAzureStorageBlobContracts1.Request {
-    public struct CreateSessionHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateSessionHeaders: Hashable, HTTP.Header.Record {
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
 
         public init(clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil) {
@@ -2581,7 +2581,7 @@ extension MicrosoftAzureStorageBlobContracts1.Request {
 }
 
 extension MicrosoftAzureStorageBlobContracts1.Request {
-    public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateHeaders: Hashable, HTTP.Header.Record {
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         public var blobPublicAccess: MicrosoftAzureStorageBlobContracts1.Request.CreateHeaders.Values.BlobPublicAccess?
         public var defaultEncryptionScope: String?
@@ -2616,7 +2616,7 @@ extension MicrosoftAzureStorageBlobContracts1.Request {
 }
 
 extension MicrosoftAzureStorageBlobContracts1.Request {
-    public struct GetPropertiesQueryHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct GetPropertiesQueryHeaders: Hashable, HTTP.Header.Record {
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
 
         public init(clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil) {
@@ -2637,7 +2637,7 @@ extension MicrosoftAzureStorageBlobContracts1.Request {
 }
 
 extension MicrosoftAzureStorageBlobContracts1.Request {
-    public struct SetPropertiesQueryHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct SetPropertiesQueryHeaders: Hashable, HTTP.Header.Record {
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
 
         public init(clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil) {
@@ -2688,7 +2688,7 @@ extension MicrosoftAzureStorageBlobContracts1.Request {
 }
 
 extension MicrosoftAzureStorageBlobContracts1.Request {
-    public struct GetStatisticsHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct GetStatisticsHeaders: Hashable, HTTP.Header.Record {
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
 
         public init(clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil) {
@@ -2709,7 +2709,7 @@ extension MicrosoftAzureStorageBlobContracts1.Request {
 }
 
 extension MicrosoftAzureStorageBlobContracts1.Request {
-    public struct GetUserDelegationKeyHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct GetUserDelegationKeyHeaders: Hashable, HTTP.Header.Record {
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
 
         public init(clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil) {
@@ -2744,7 +2744,7 @@ extension MicrosoftAzureStorageBlobContracts1.Request {
 }
 
 extension MicrosoftAzureStorageBlobContracts1.Request {
-    public struct GetPropertiesContainerQueryHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct GetPropertiesContainerQueryHeaders: Hashable, HTTP.Header.Record {
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         public var leaseId: String?
 
@@ -2772,7 +2772,7 @@ extension MicrosoftAzureStorageBlobContracts1.Request {
 }
 
 extension MicrosoftAzureStorageBlobContracts1.Request {
-    public struct DownloadHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct DownloadHeaders: Hashable, HTTP.Header.Record {
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         public var range: String?
         public var leaseId: String?
@@ -2834,7 +2834,7 @@ extension MicrosoftAzureStorageBlobContracts1.Request {
 }
 
 extension MicrosoftAzureStorageBlobContracts1.Request {
-    public struct CopyFromUrlHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CopyFromUrlHeaders: Hashable, HTTP.Header.Record {
         public var copySource: String
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         public var accessTier: MicrosoftAzureStorageBlobContracts1.Request.CopyFromUrlHeaders.Values.AccessTier?
@@ -2931,7 +2931,7 @@ extension MicrosoftAzureStorageBlobContracts1.Request {
 }
 
 extension MicrosoftAzureStorageBlobContracts1.Request {
-    public struct DeleteContainerBlobHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct DeleteContainerBlobHeaders: Hashable, HTTP.Header.Record {
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         public var leaseId: String?
         public var deleteSnapshots: MicrosoftAzureStorageBlobContracts1.Request.DeleteContainerBlobHeaders.Values.DeleteSnapshots?
@@ -2986,7 +2986,7 @@ extension MicrosoftAzureStorageBlobContracts1.Request {
 }
 
 extension MicrosoftAzureStorageBlobContracts1.Request {
-    public struct GetPropertiesContainerBlobHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct GetPropertiesContainerBlobHeaders: Hashable, HTTP.Header.Record {
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         public var leaseId: String?
         public var encryptionKey: String?
@@ -3036,7 +3036,7 @@ extension MicrosoftAzureStorageBlobContracts1.Request {
 }
 
 extension MicrosoftAzureStorageBlobContracts1.Request {
-    public struct UploadBlockBlobFromUrlHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct UploadBlockBlobFromUrlHeaders: Hashable, HTTP.Header.Record {
         public var copySource: String
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         public var contentMd5: IETF.RFC.`4648`.Base64.Bytes?
@@ -3162,7 +3162,7 @@ extension MicrosoftAzureStorageBlobContracts1.Request {
 }
 
 extension MicrosoftAzureStorageBlobContracts1.Request {
-    public struct CreatePageBlobHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreatePageBlobHeaders: Hashable, HTTP.Header.Record {
         public var blobContentLength: Int64
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         public var blobContentType: String?
@@ -3257,7 +3257,7 @@ extension MicrosoftAzureStorageBlobContracts1.Request {
 }
 
 extension MicrosoftAzureStorageBlobContracts1.Request {
-    public struct StartCopyFromUrlHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct StartCopyFromUrlHeaders: Hashable, HTTP.Header.Record {
         public var copySource: String
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         public var accessTier: MicrosoftAzureStorageBlobContracts1.Request.StartCopyFromUrlHeaders.Values.AccessTier?
@@ -3340,7 +3340,7 @@ extension MicrosoftAzureStorageBlobContracts1.Request {
 }
 
 extension MicrosoftAzureStorageBlobContracts1.Request {
-    public struct CreateAppendBlobHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateAppendBlobHeaders: Hashable, HTTP.Header.Record {
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         public var blobContentType: String?
         public var blobContentEncoding: String?
@@ -3426,7 +3426,7 @@ extension MicrosoftAzureStorageBlobContracts1.Request {
 }
 
 extension MicrosoftAzureStorageBlobContracts1.Request {
-    public struct UploadBlockBlobHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct UploadBlockBlobHeaders: Hashable, HTTP.Header.Record {
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         public var contentMd5: IETF.RFC.`4648`.Base64.Bytes?
         public var blobContentType: String?

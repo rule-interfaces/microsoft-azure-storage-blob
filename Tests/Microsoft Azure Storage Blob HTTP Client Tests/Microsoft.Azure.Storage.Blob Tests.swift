@@ -97,7 +97,7 @@
         func `a listing sends its query so that Microsoft's signature reads it, and gives the blobs of its reply`() async throws {
             let record = Record()
             let reply = HTTP.Router.Response(status: .ok, content: Self.bytes("\u{FEFF}<EnumerationResults ServiceEndpoint=\"a\" ContainerName=\"films\"><Blobs /></EnumerationResults>"))
-            let list = try await record.service(reply).container("films").listBlobs(.init(prefix: "a b/", include: [.metadata, .snapshots]), .init())
+            let list = try await record.service(reply).container("films").listBlobs(prefix: "a b/", include: [.metadata, .snapshots])
             #expect(list.blobs.isEmpty)
 
             let request = try #require(record.last)
@@ -119,7 +119,7 @@
             )
             let service = Microsoft.Azure.Storage.Blob.Path(Microsoft.Azure.Storage.Blob.API(over: client))
 
-            try await service.container("films").create(.init(), .init())
+            try await service.container("films").create()
 
             let request = try #require(record.last)
             #expect(request.target.reference == "http://127.0.0.1:10000/devstoreaccount1/films?restype=container")
@@ -133,7 +133,7 @@
             let code = HTTP.Field(name: .init(unchecked: "x-ms-error-code"), value: .init(unchecked: "BlobNotFound"))
             let refused = try Record().service(.init(status: .notFound, headers: [code])).blob("films", "a")
             await #expect(throws: Microsoft.Azure.Storage.Blob.Failure.refused(.notFound, error: .init(code: .init(rawValue: "BlobNotFound")))) {
-                try await refused.getProperties(.init(), .init())
+                try await refused.getProperties()
             }
         }
 

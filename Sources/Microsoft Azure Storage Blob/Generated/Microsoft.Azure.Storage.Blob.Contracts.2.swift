@@ -1,9 +1,13 @@
 public import Byte
+public import Coder
+import Form_IETF_RFC_3339
+import Form_IETF_RFC_4122
 public import HTTP
 public import HTTP_Router
 public import HTTP_Router_Reply
+public import IETF_RFC_3339
+public import IETF_RFC_9562
 public import Microsoft_Azure_Storage_Blob_Contracts_1
-public import Microsoft_Azure_Storage_Blob_Types
 
 extension Microsoft.Azure.Storage.Blob {
     public struct Path: Sendable {
@@ -23,54 +27,98 @@ extension Microsoft.Azure.Storage.Blob.Path {
     }
 
     public func findBlobsByTags(
-        _ query: MicrosoftAzureStorageBlobContracts1.Request.FindBlobsByTagsQuery,
-        _ headers: MicrosoftAzureStorageBlobContracts1.Request.FindBlobsByTagsQueryHeaders
+        where: String,
+        timeout: Int32? = nil,
+        marker: String? = nil,
+        maxResults: Int32? = nil,
+        include: Microsoft.Azure.Storage.Blob.Joined<MicrosoftAzureStorageBlobContracts1.Request.FindBlobsByTagsQuery.Include>? = nil,
+        clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil
     ) async throws(Microsoft.Azure.Storage.Blob.Failure) -> Microsoft.Azure.Storage.Blob.FilteredBlobResponse {
-        try await self.contract.findBlobsByTags(query, headers).body
+        try await self.contract.findBlobsByTags(
+            MicrosoftAzureStorageBlobContracts1.Request.FindBlobsByTagsQuery(where: `where`, timeout: timeout, marker: marker, maxResults: maxResults, include: include),
+            MicrosoftAzureStorageBlobContracts1.Request.FindBlobsByTagsQueryHeaders(clientRequestId: clientRequestId)
+        ).body
     }
 
     public func listContainers(
-        _ query: MicrosoftAzureStorageBlobContracts1.Request.ListContainersQuery,
-        _ headers: MicrosoftAzureStorageBlobContracts1.Request.ListContainersHeaders
+        prefix: String? = nil,
+        marker: String? = nil,
+        maxResults: Int32? = nil,
+        timeout: Int32? = nil,
+        include: Microsoft.Azure.Storage.Blob.Joined<MicrosoftAzureStorageBlobContracts1.Request.ListContainersQuery.Include>? = nil,
+        clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil
     ) async throws(Microsoft.Azure.Storage.Blob.Failure) -> Microsoft.Azure.Storage.Blob.ListContainersResponse {
-        try await self.contract.listContainers(query, headers).body
+        try await self.contract.listContainers(
+            MicrosoftAzureStorageBlobContracts1.Request.ListContainersQuery(prefix: prefix, marker: marker, maxResults: maxResults, timeout: timeout, include: include),
+            MicrosoftAzureStorageBlobContracts1.Request.ListContainersHeaders(clientRequestId: clientRequestId)
+        ).body
     }
 
-    public func getAccountInfo(
-        _ query: MicrosoftAzureStorageBlobContracts1.Request.GetAccountInfoQuery,
-        _ headers: MicrosoftAzureStorageBlobContracts1.Request.GetAccountInfoQueryHeaders
-    ) async throws(Microsoft.Azure.Storage.Blob.Failure) {
-        _ = try await self.contract.getAccountInfo(query, headers)
+    public func getAccountInfo(timeout: Int32? = nil, clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil) async throws(Microsoft.Azure.Storage.Blob.Failure) {
+        _ = try await self.contract.getAccountInfo(
+            MicrosoftAzureStorageBlobContracts1.Request.GetAccountInfoQuery(timeout: timeout),
+            MicrosoftAzureStorageBlobContracts1.Request.GetAccountInfoQueryHeaders(clientRequestId: clientRequestId)
+        )
     }
 
     public func getProperties(
-        _ query: MicrosoftAzureStorageBlobContracts1.Request.GetPropertiesQuery,
-        _ headers: MicrosoftAzureStorageBlobContracts1.Request.GetPropertiesQueryHeaders
+        timeout: Int32? = nil,
+        clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil
     ) async throws(Microsoft.Azure.Storage.Blob.Failure) -> Microsoft.Azure.Storage.Blob.BlobServiceProperties {
-        try await self.contract.getProperties(query, headers).body
+        try await self.contract.getProperties(
+            MicrosoftAzureStorageBlobContracts1.Request.GetPropertiesQuery(timeout: timeout),
+            MicrosoftAzureStorageBlobContracts1.Request.GetPropertiesQueryHeaders(clientRequestId: clientRequestId)
+        ).body
     }
 
     public func setProperties(
-        _ query: MicrosoftAzureStorageBlobContracts1.Request.SetPropertiesQuery2,
-        _ headers: MicrosoftAzureStorageBlobContracts1.Request.SetPropertiesQueryHeaders,
-        _ request: MicrosoftAzureStorageBlobContracts1.Request.SetPropertiesQuery
+        timeout: Int32? = nil,
+        logging: Microsoft.Azure.Storage.Blob.Logging? = nil,
+        hourMetrics: Microsoft.Azure.Storage.Blob.Metrics? = nil,
+        minuteMetrics: Microsoft.Azure.Storage.Blob.Metrics? = nil,
+        cors: [Microsoft.Azure.Storage.Blob.CorsRule]? = nil,
+        defaultServiceVersion: String? = nil,
+        deleteRetentionPolicy: Microsoft.Azure.Storage.Blob.RetentionPolicy? = nil,
+        staticWebsite: Microsoft.Azure.Storage.Blob.StaticWebsite? = nil,
+        clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil
     ) async throws(Microsoft.Azure.Storage.Blob.Failure) {
-        _ = try await self.contract.setProperties(query, headers, request)
+        _ = try await self.contract.setProperties(
+            MicrosoftAzureStorageBlobContracts1.Request.SetPropertiesQuery2(timeout: timeout),
+            MicrosoftAzureStorageBlobContracts1.Request.SetPropertiesQueryHeaders(clientRequestId: clientRequestId),
+            MicrosoftAzureStorageBlobContracts1.Request.SetPropertiesQuery(
+                logging: logging,
+                hourMetrics: hourMetrics,
+                minuteMetrics: minuteMetrics,
+                cors: cors,
+                defaultServiceVersion: defaultServiceVersion,
+                deleteRetentionPolicy: deleteRetentionPolicy,
+                staticWebsite: staticWebsite
+            )
+        )
     }
 
     public func getStatistics(
-        _ query: MicrosoftAzureStorageBlobContracts1.Request.GetStatisticsQuery,
-        _ headers: MicrosoftAzureStorageBlobContracts1.Request.GetStatisticsHeaders
+        timeout: Int32? = nil,
+        clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil
     ) async throws(Microsoft.Azure.Storage.Blob.Failure) -> Microsoft.Azure.Storage.Blob.StorageServiceStats {
-        try await self.contract.getStatistics(query, headers).body
+        try await self.contract.getStatistics(
+            MicrosoftAzureStorageBlobContracts1.Request.GetStatisticsQuery(timeout: timeout),
+            MicrosoftAzureStorageBlobContracts1.Request.GetStatisticsHeaders(clientRequestId: clientRequestId)
+        ).body
     }
 
     public func getUserDelegationKey(
-        _ query: MicrosoftAzureStorageBlobContracts1.Request.GetUserDelegationKeyQuery,
-        _ headers: MicrosoftAzureStorageBlobContracts1.Request.GetUserDelegationKeyHeaders,
-        _ request: MicrosoftAzureStorageBlobContracts1.Request.GetUserDelegationKey
+        start: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
+        expiry: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
+        timeout: Int32? = nil,
+        delegatedUserTid: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
+        clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil
     ) async throws(Microsoft.Azure.Storage.Blob.Failure) -> Microsoft.Azure.Storage.Blob.UserDelegationKey {
-        try await self.contract.getUserDelegationKey(query, headers, request).body
+        try await self.contract.getUserDelegationKey(
+            MicrosoftAzureStorageBlobContracts1.Request.GetUserDelegationKeyQuery(timeout: timeout),
+            MicrosoftAzureStorageBlobContracts1.Request.GetUserDelegationKeyHeaders(clientRequestId: clientRequestId),
+            MicrosoftAzureStorageBlobContracts1.Request.GetUserDelegationKey(start: start, expiry: expiry, delegatedUserTid: delegatedUserTid)
+        ).body
     }
 
     public func submitBatchReply(
@@ -82,61 +130,108 @@ extension Microsoft.Azure.Storage.Blob.Path {
     }
 
     public func findBlobsByTagsReply(
-        _ query: MicrosoftAzureStorageBlobContracts1.Request.FindBlobsByTagsQuery,
-        _ headers: MicrosoftAzureStorageBlobContracts1.Request.FindBlobsByTagsQueryHeaders
+        where: String,
+        timeout: Int32? = nil,
+        marker: String? = nil,
+        maxResults: Int32? = nil,
+        include: Microsoft.Azure.Storage.Blob.Joined<MicrosoftAzureStorageBlobContracts1.Request.FindBlobsByTagsQuery.Include>? = nil,
+        clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil
     ) async throws(Microsoft.Azure.Storage.Blob.Failure)
         -> HTTP.Reply.Message<MicrosoftAzureStorageBlobContracts.API.Reply.FindBlobsByTagsQueryHeaders, Microsoft.Azure.Storage.Blob.FilteredBlobResponse>
     {
-        try await self.contract.findBlobsByTags(query, headers)
+        try await self.contract.findBlobsByTags(
+            MicrosoftAzureStorageBlobContracts1.Request.FindBlobsByTagsQuery(where: `where`, timeout: timeout, marker: marker, maxResults: maxResults, include: include),
+            MicrosoftAzureStorageBlobContracts1.Request.FindBlobsByTagsQueryHeaders(clientRequestId: clientRequestId)
+        )
     }
 
     public func listContainersReply(
-        _ query: MicrosoftAzureStorageBlobContracts1.Request.ListContainersQuery,
-        _ headers: MicrosoftAzureStorageBlobContracts1.Request.ListContainersHeaders
+        prefix: String? = nil,
+        marker: String? = nil,
+        maxResults: Int32? = nil,
+        timeout: Int32? = nil,
+        include: Microsoft.Azure.Storage.Blob.Joined<MicrosoftAzureStorageBlobContracts1.Request.ListContainersQuery.Include>? = nil,
+        clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil
     ) async throws(Microsoft.Azure.Storage.Blob.Failure)
         -> HTTP.Reply.Message<MicrosoftAzureStorageBlobContracts.API.Reply.ListContainersHeaders, Microsoft.Azure.Storage.Blob.ListContainersResponse>
     {
-        try await self.contract.listContainers(query, headers)
+        try await self.contract.listContainers(
+            MicrosoftAzureStorageBlobContracts1.Request.ListContainersQuery(prefix: prefix, marker: marker, maxResults: maxResults, timeout: timeout, include: include),
+            MicrosoftAzureStorageBlobContracts1.Request.ListContainersHeaders(clientRequestId: clientRequestId)
+        )
     }
 
     public func getAccountInfoReply(
-        _ query: MicrosoftAzureStorageBlobContracts1.Request.GetAccountInfoQuery,
-        _ headers: MicrosoftAzureStorageBlobContracts1.Request.GetAccountInfoQueryHeaders
+        timeout: Int32? = nil,
+        clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil
     ) async throws(Microsoft.Azure.Storage.Blob.Failure) -> HTTP.Reply.Message<MicrosoftAzureStorageBlobContracts.API.Reply.GetAccountInfoQueryHeaders, HTTP.Reply.Nothing> {
-        try await self.contract.getAccountInfo(query, headers)
+        try await self.contract.getAccountInfo(
+            MicrosoftAzureStorageBlobContracts1.Request.GetAccountInfoQuery(timeout: timeout),
+            MicrosoftAzureStorageBlobContracts1.Request.GetAccountInfoQueryHeaders(clientRequestId: clientRequestId)
+        )
     }
 
     public func getPropertiesReply(
-        _ query: MicrosoftAzureStorageBlobContracts1.Request.GetPropertiesQuery,
-        _ headers: MicrosoftAzureStorageBlobContracts1.Request.GetPropertiesQueryHeaders
+        timeout: Int32? = nil,
+        clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil
     ) async throws(Microsoft.Azure.Storage.Blob.Failure)
         -> HTTP.Reply.Message<MicrosoftAzureStorageBlobContracts.API.Reply.GetPropertiesQueryHeaders, Microsoft.Azure.Storage.Blob.BlobServiceProperties>
     {
-        try await self.contract.getProperties(query, headers)
+        try await self.contract.getProperties(
+            MicrosoftAzureStorageBlobContracts1.Request.GetPropertiesQuery(timeout: timeout),
+            MicrosoftAzureStorageBlobContracts1.Request.GetPropertiesQueryHeaders(clientRequestId: clientRequestId)
+        )
     }
 
     public func setPropertiesReply(
-        _ query: MicrosoftAzureStorageBlobContracts1.Request.SetPropertiesQuery2,
-        _ headers: MicrosoftAzureStorageBlobContracts1.Request.SetPropertiesQueryHeaders,
-        _ request: MicrosoftAzureStorageBlobContracts1.Request.SetPropertiesQuery
+        timeout: Int32? = nil,
+        logging: Microsoft.Azure.Storage.Blob.Logging? = nil,
+        hourMetrics: Microsoft.Azure.Storage.Blob.Metrics? = nil,
+        minuteMetrics: Microsoft.Azure.Storage.Blob.Metrics? = nil,
+        cors: [Microsoft.Azure.Storage.Blob.CorsRule]? = nil,
+        defaultServiceVersion: String? = nil,
+        deleteRetentionPolicy: Microsoft.Azure.Storage.Blob.RetentionPolicy? = nil,
+        staticWebsite: Microsoft.Azure.Storage.Blob.StaticWebsite? = nil,
+        clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil
     ) async throws(Microsoft.Azure.Storage.Blob.Failure) -> HTTP.Reply.Message<MicrosoftAzureStorageBlobContracts.API.Reply.SetPropertiesQueryHeaders, HTTP.Reply.Nothing> {
-        try await self.contract.setProperties(query, headers, request)
+        try await self.contract.setProperties(
+            MicrosoftAzureStorageBlobContracts1.Request.SetPropertiesQuery2(timeout: timeout),
+            MicrosoftAzureStorageBlobContracts1.Request.SetPropertiesQueryHeaders(clientRequestId: clientRequestId),
+            MicrosoftAzureStorageBlobContracts1.Request.SetPropertiesQuery(
+                logging: logging,
+                hourMetrics: hourMetrics,
+                minuteMetrics: minuteMetrics,
+                cors: cors,
+                defaultServiceVersion: defaultServiceVersion,
+                deleteRetentionPolicy: deleteRetentionPolicy,
+                staticWebsite: staticWebsite
+            )
+        )
     }
 
     public func getStatisticsReply(
-        _ query: MicrosoftAzureStorageBlobContracts1.Request.GetStatisticsQuery,
-        _ headers: MicrosoftAzureStorageBlobContracts1.Request.GetStatisticsHeaders
+        timeout: Int32? = nil,
+        clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil
     ) async throws(Microsoft.Azure.Storage.Blob.Failure) -> HTTP.Reply.Message<MicrosoftAzureStorageBlobContracts.API.Reply.GetStatisticsHeaders, Microsoft.Azure.Storage.Blob.StorageServiceStats> {
-        try await self.contract.getStatistics(query, headers)
+        try await self.contract.getStatistics(
+            MicrosoftAzureStorageBlobContracts1.Request.GetStatisticsQuery(timeout: timeout),
+            MicrosoftAzureStorageBlobContracts1.Request.GetStatisticsHeaders(clientRequestId: clientRequestId)
+        )
     }
 
     public func getUserDelegationKeyReply(
-        _ query: MicrosoftAzureStorageBlobContracts1.Request.GetUserDelegationKeyQuery,
-        _ headers: MicrosoftAzureStorageBlobContracts1.Request.GetUserDelegationKeyHeaders,
-        _ request: MicrosoftAzureStorageBlobContracts1.Request.GetUserDelegationKey
+        start: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
+        expiry: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
+        timeout: Int32? = nil,
+        delegatedUserTid: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
+        clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil
     ) async throws(Microsoft.Azure.Storage.Blob.Failure)
         -> HTTP.Reply.Message<MicrosoftAzureStorageBlobContracts.API.Reply.GetUserDelegationKeyHeaders, Microsoft.Azure.Storage.Blob.UserDelegationKey>
     {
-        try await self.contract.getUserDelegationKey(query, headers, request)
+        try await self.contract.getUserDelegationKey(
+            MicrosoftAzureStorageBlobContracts1.Request.GetUserDelegationKeyQuery(timeout: timeout),
+            MicrosoftAzureStorageBlobContracts1.Request.GetUserDelegationKeyHeaders(clientRequestId: clientRequestId),
+            MicrosoftAzureStorageBlobContracts1.Request.GetUserDelegationKey(start: start, expiry: expiry, delegatedUserTid: delegatedUserTid)
+        )
     }
 }

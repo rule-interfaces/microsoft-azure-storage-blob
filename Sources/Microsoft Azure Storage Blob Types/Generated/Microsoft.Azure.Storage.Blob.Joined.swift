@@ -1,5 +1,4 @@
 public import Form
-public import Microsoft_Azure_Storage_Blob_Types
 
 extension Microsoft.Azure.Storage.Blob {
     public struct Joined<Element: Hashable & Sendable & Form.Coded>: Hashable, Sendable, ExpressibleByArrayLiteral {
