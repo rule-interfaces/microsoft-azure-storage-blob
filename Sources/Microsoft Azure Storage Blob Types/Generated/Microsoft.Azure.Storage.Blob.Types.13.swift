@@ -1,57 +1,46 @@
+public import Coder
+import Form_IETF_RFC_9110
+import Form_XML
+public import IETF_RFC_9110
 public import XML
 
 extension Microsoft.Azure.Storage.Blob {
-    public struct BlobServiceProperties: Hashable, Sendable, XML.Coded {
-        public var logging: Microsoft.Azure.Storage.Blob.Logging?
-        public var hourMetrics: Microsoft.Azure.Storage.Blob.Metrics?
-        public var minuteMetrics: Microsoft.Azure.Storage.Blob.Metrics?
-        public var cors: [Microsoft.Azure.Storage.Blob.CorsRule]?
-        public var defaultServiceVersion: String?
-        public var deleteRetentionPolicy: Microsoft.Azure.Storage.Blob.RetentionPolicy?
-        public var staticWebsite: Microsoft.Azure.Storage.Blob.StaticWebsite?
+    public struct CreateSessionResponse: Hashable, Sendable, XML.Coded {
+        public var id: String?
+        public var expiration: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
+        public var authenticationType: String?
+        public var credentials: Microsoft.Azure.Storage.Blob.SessionCredentials?
 
         public init(
-            logging: Microsoft.Azure.Storage.Blob.Logging? = nil,
-            hourMetrics: Microsoft.Azure.Storage.Blob.Metrics? = nil,
-            minuteMetrics: Microsoft.Azure.Storage.Blob.Metrics? = nil,
-            cors: [Microsoft.Azure.Storage.Blob.CorsRule]? = nil,
-            defaultServiceVersion: String? = nil,
-            deleteRetentionPolicy: Microsoft.Azure.Storage.Blob.RetentionPolicy? = nil,
-            staticWebsite: Microsoft.Azure.Storage.Blob.StaticWebsite? = nil
+            id: String? = nil,
+            expiration: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
+            authenticationType: String? = nil,
+            credentials: Microsoft.Azure.Storage.Blob.SessionCredentials? = nil
         ) {
-            self.logging = logging
-            self.hourMetrics = hourMetrics
-            self.minuteMetrics = minuteMetrics
-            self.cors = cors
-            self.defaultServiceVersion = defaultServiceVersion
-            self.deleteRetentionPolicy = deleteRetentionPolicy
-            self.staticWebsite = staticWebsite
+            self.id = id
+            self.expiration = expiration
+            self.authenticationType = authenticationType
+            self.credentials = credentials
         }
     }
 }
 
-extension Microsoft.Azure.Storage.Blob.BlobServiceProperties {
+extension Microsoft.Azure.Storage.Blob.CreateSessionResponse {
     public static var markup: XML.Coder<Self> {
         .init(
             read: { (xml: XML) throws(XML.Error) in
                 Self(
-                    logging: try XML.Member("Logging", Microsoft.Azure.Storage.Blob.Logging.markup).optional(in: xml),
-                    hourMetrics: try XML.Member("HourMetrics", Microsoft.Azure.Storage.Blob.Metrics.markup).optional(in: xml),
-                    minuteMetrics: try XML.Member("MinuteMetrics", Microsoft.Azure.Storage.Blob.Metrics.markup).optional(in: xml),
-                    cors: try XML.Member("Cors", XML.Coder.list("Cors", Microsoft.Azure.Storage.Blob.CorsRule.markup)).optional(in: xml),
-                    defaultServiceVersion: try XML.Member("DefaultServiceVersion", String.markup).optional(in: xml),
-                    deleteRetentionPolicy: try XML.Member("DeleteRetentionPolicy", Microsoft.Azure.Storage.Blob.RetentionPolicy.markup).optional(in: xml),
-                    staticWebsite: try XML.Member("StaticWebsite", Microsoft.Azure.Storage.Blob.StaticWebsite.markup).optional(in: xml)
+                    id: try XML.Member("Id", String.markup).optional(in: xml),
+                    expiration: try XML.Member("Expiration", XML.Coder(form: Coder::Coder.Text<IETF.RFC.`9110`.Date>.self)).optional(in: xml),
+                    authenticationType: try XML.Member("AuthenticationType", String.markup).optional(in: xml),
+                    credentials: try XML.Member("Credentials", Microsoft.Azure.Storage.Blob.SessionCredentials.markup).optional(in: xml)
                 )
             },
             write: { (value: Self, xml: inout XML) throws(XML.Error) in
-                try XML.Member("Logging", Microsoft.Azure.Storage.Blob.Logging.markup).write(value.logging, into: &xml)
-                try XML.Member("HourMetrics", Microsoft.Azure.Storage.Blob.Metrics.markup).write(value.hourMetrics, into: &xml)
-                try XML.Member("MinuteMetrics", Microsoft.Azure.Storage.Blob.Metrics.markup).write(value.minuteMetrics, into: &xml)
-                try XML.Member("Cors", XML.Coder.list("Cors", Microsoft.Azure.Storage.Blob.CorsRule.markup)).write(value.cors, into: &xml)
-                try XML.Member("DefaultServiceVersion", String.markup).write(value.defaultServiceVersion, into: &xml)
-                try XML.Member("DeleteRetentionPolicy", Microsoft.Azure.Storage.Blob.RetentionPolicy.markup).write(value.deleteRetentionPolicy, into: &xml)
-                try XML.Member("StaticWebsite", Microsoft.Azure.Storage.Blob.StaticWebsite.markup).write(value.staticWebsite, into: &xml)
+                try XML.Member("Id", String.markup).write(value.id, into: &xml)
+                try XML.Member("Expiration", XML.Coder(form: Coder::Coder.Text<IETF.RFC.`9110`.Date>.self)).write(value.expiration, into: &xml)
+                try XML.Member("AuthenticationType", String.markup).write(value.authenticationType, into: &xml)
+                try XML.Member("Credentials", Microsoft.Azure.Storage.Blob.SessionCredentials.markup).write(value.credentials, into: &xml)
             }
         )
     }

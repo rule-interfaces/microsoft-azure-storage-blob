@@ -1,9 +1,11 @@
 public import Byte
 public import Coder
 import Form_IETF_RFC_4122
+import Form_IETF_RFC_9110
 public import HTTP
 public import HTTP_Router
 public import HTTP_Router_Reply
+public import IETF_RFC_9110
 public import IETF_RFC_9562
 public import Microsoft_Azure_Storage_Blob_Contracts_1
 
@@ -24,8 +26,8 @@ extension Microsoft.Azure.Storage.Blob.Path.Container {
         proposedLeaseId: String,
         timeout: Int32? = nil,
         clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
-        ifModifiedSince: String? = nil,
-        ifUnmodifiedSince: String? = nil
+        ifModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
+        ifUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil
     ) async throws(Microsoft.Azure.Storage.Blob.Failure) {
         _ = try await self.contract.changeLease(
             container: self.container,
@@ -45,8 +47,8 @@ extension Microsoft.Azure.Storage.Blob.Path.Container {
         timeout: Int32? = nil,
         clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
         proposedLeaseId: String? = nil,
-        ifModifiedSince: String? = nil,
-        ifUnmodifiedSince: String? = nil
+        ifModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
+        ifUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil
     ) async throws(Microsoft.Azure.Storage.Blob.Failure) {
         _ = try await self.contract.acquireLease(
             container: self.container,
@@ -65,8 +67,8 @@ extension Microsoft.Azure.Storage.Blob.Path.Container {
         leaseId: String,
         timeout: Int32? = nil,
         clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
-        ifModifiedSince: String? = nil,
-        ifUnmodifiedSince: String? = nil
+        ifModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
+        ifUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil
     ) async throws(Microsoft.Azure.Storage.Blob.Failure) {
         _ = try await self.contract.releaseLease(
             container: self.container,
@@ -84,8 +86,8 @@ extension Microsoft.Azure.Storage.Blob.Path.Container {
         leaseId: String,
         timeout: Int32? = nil,
         clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
-        ifModifiedSince: String? = nil,
-        ifUnmodifiedSince: String? = nil
+        ifModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
+        ifUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil
     ) async throws(Microsoft.Azure.Storage.Blob.Failure) {
         _ = try await self.contract.renewLease(
             container: self.container,
@@ -102,8 +104,8 @@ extension Microsoft.Azure.Storage.Blob.Path.Container {
     public func breakLease(
         timeout: Int32? = nil,
         clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
-        ifModifiedSince: String? = nil,
-        ifUnmodifiedSince: String? = nil,
+        ifModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
+        ifUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
         leaseBreakPeriod: Int32? = nil
     ) async throws(Microsoft.Azure.Storage.Blob.Failure) {
         _ = try await self.contract.breakLease(
@@ -162,8 +164,8 @@ extension Microsoft.Azure.Storage.Blob.Path.Container {
         timeout: Int32? = nil,
         clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
         leaseId: String? = nil,
-        ifModifiedSince: String? = nil,
-        ifUnmodifiedSince: String? = nil
+        ifModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
+        ifUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil
     ) async throws(Microsoft.Azure.Storage.Blob.Failure) {
         _ = try await self.contract.delete(
             container: self.container,
@@ -298,7 +300,7 @@ extension Microsoft.Azure.Storage.Blob.Path.Container {
         timeout: Int32? = nil,
         clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
         leaseId: String? = nil,
-        ifModifiedSince: String? = nil,
+        ifModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
         metadata: [String: String] = [:]
     ) async throws(Microsoft.Azure.Storage.Blob.Failure) {
         _ = try await self.contract.setMetadata(
@@ -367,8 +369,8 @@ extension Microsoft.Azure.Storage.Blob.Path.Container {
         proposedLeaseId: String,
         timeout: Int32? = nil,
         clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
-        ifModifiedSince: String? = nil,
-        ifUnmodifiedSince: String? = nil
+        ifModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
+        ifUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil
     ) async throws(Microsoft.Azure.Storage.Blob.Failure) -> HTTP.Reply.Message<MicrosoftAzureStorageBlobContracts.API.Reply.ChangeLeaseContainerQueryHeaders, HTTP.Reply.Nothing> {
         try await self.contract.changeLease(
             container: self.container,
@@ -388,8 +390,8 @@ extension Microsoft.Azure.Storage.Blob.Path.Container {
         timeout: Int32? = nil,
         clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
         proposedLeaseId: String? = nil,
-        ifModifiedSince: String? = nil,
-        ifUnmodifiedSince: String? = nil
+        ifModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
+        ifUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil
     ) async throws(Microsoft.Azure.Storage.Blob.Failure) -> HTTP.Reply.Message<MicrosoftAzureStorageBlobContracts.API.Reply.AcquireLeaseContainerQueryHeaders, HTTP.Reply.Nothing> {
         try await self.contract.acquireLease(
             container: self.container,
@@ -408,8 +410,8 @@ extension Microsoft.Azure.Storage.Blob.Path.Container {
         leaseId: String,
         timeout: Int32? = nil,
         clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
-        ifModifiedSince: String? = nil,
-        ifUnmodifiedSince: String? = nil
+        ifModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
+        ifUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil
     ) async throws(Microsoft.Azure.Storage.Blob.Failure) -> HTTP.Reply.Message<MicrosoftAzureStorageBlobContracts.API.Reply.ReleaseLeaseContainerQueryHeaders, HTTP.Reply.Nothing> {
         try await self.contract.releaseLease(
             container: self.container,
@@ -427,8 +429,8 @@ extension Microsoft.Azure.Storage.Blob.Path.Container {
         leaseId: String,
         timeout: Int32? = nil,
         clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
-        ifModifiedSince: String? = nil,
-        ifUnmodifiedSince: String? = nil
+        ifModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
+        ifUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil
     ) async throws(Microsoft.Azure.Storage.Blob.Failure) -> HTTP.Reply.Message<MicrosoftAzureStorageBlobContracts.API.Reply.RenewLeaseContainerQueryHeaders, HTTP.Reply.Nothing> {
         try await self.contract.renewLease(
             container: self.container,
@@ -445,8 +447,8 @@ extension Microsoft.Azure.Storage.Blob.Path.Container {
     public func breakLeaseReply(
         timeout: Int32? = nil,
         clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
-        ifModifiedSince: String? = nil,
-        ifUnmodifiedSince: String? = nil,
+        ifModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
+        ifUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
         leaseBreakPeriod: Int32? = nil
     ) async throws(Microsoft.Azure.Storage.Blob.Failure) -> HTTP.Reply.Message<MicrosoftAzureStorageBlobContracts.API.Reply.BreakLeaseContainerQueryHeaders, HTTP.Reply.Nothing> {
         try await self.contract.breakLease(
@@ -505,8 +507,8 @@ extension Microsoft.Azure.Storage.Blob.Path.Container {
         timeout: Int32? = nil,
         clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
         leaseId: String? = nil,
-        ifModifiedSince: String? = nil,
-        ifUnmodifiedSince: String? = nil
+        ifModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
+        ifUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil
     ) async throws(Microsoft.Azure.Storage.Blob.Failure) -> HTTP.Reply.Message<MicrosoftAzureStorageBlobContracts.API.Reply.DeleteContainerQueryHeaders, HTTP.Reply.Nothing> {
         try await self.contract.delete(
             container: self.container,
@@ -648,7 +650,7 @@ extension Microsoft.Azure.Storage.Blob.Path.Container {
         timeout: Int32? = nil,
         clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
         leaseId: String? = nil,
-        ifModifiedSince: String? = nil,
+        ifModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
         metadata: [String: String] = [:]
     ) async throws(Microsoft.Azure.Storage.Blob.Failure) -> HTTP.Reply.Message<MicrosoftAzureStorageBlobContracts.API.Reply.SetMetadataContainerQueryHeaders, HTTP.Reply.Nothing> {
         try await self.contract.setMetadata(

@@ -44,7 +44,7 @@
             Dictionary(request.headers.map { ($0.name.description.lowercased(), $0.value.text) }, uniquingKeysWith: { "\($0),\($1)" })
         }
 
-        static func bytes(_ text: String) -> [Byte] { text.utf8.map { Byte($0) } }
+        static func bytes(_ text: String) -> [Byte] { [Byte](utf8: text) }
 
         @Test
         func `an upload is one whole request: method, address, headers, signature and body`() async throws {
@@ -126,6 +126,20 @@
             #expect(Self.headers(request)["authorization"] == "Bearer t-test")
             #expect(Self.headers(request)["x-ms-version"] == Microsoft.Azure.Storage.Blob.version)
             #expect(request.content?.isEmpty == true)
+        }
+
+        @Test
+        func `a date in a header is sent as HTTP writes it, and read as a moment`() async throws {
+            let record = Record()
+            let modified = HTTP.Field(name: .lastModified, value: .init(unchecked: "Fri, 17 Nov 2017 05:16:48 GMT"))
+            let blob = try record.service(.init(status: .ok, headers: [modified])).blob("films", "a")
+            let since = try IETF.RFC.`9110`.Date("Fri, 17 Nov 2017 05:16:47 GMT")
+
+            let reply = try await blob.getPropertiesReply(ifModifiedSince: .init(since))
+
+            #expect(Self.headers(try #require(record.last))["if-modified-since"] == "Fri, 17 Nov 2017 05:16:47 GMT")
+            let read = try #require(reply.headers.lastModified?.value)
+            #expect(read > since)
         }
 
         @Test

@@ -1,7 +1,7 @@
 public import XML
 
 extension Microsoft.Azure.Storage.Blob {
-    public struct ClearRange: Hashable, Sendable, XML.Coded {
+    public struct PageRange: Hashable, Sendable, XML.Coded {
         public var start: Int64
         public var end: Int64
 
@@ -12,7 +12,7 @@ extension Microsoft.Azure.Storage.Blob {
     }
 }
 
-extension Microsoft.Azure.Storage.Blob.ClearRange {
+extension Microsoft.Azure.Storage.Blob.PageRange {
     public static var markup: XML.Coder<Self> {
         .init(
             read: { (xml: XML) throws(XML.Error) in

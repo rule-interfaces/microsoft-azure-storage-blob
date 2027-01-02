@@ -1,29 +1,33 @@
 public import XML
 
 extension Microsoft.Azure.Storage.Blob {
-    public struct BlobLayoutEndpoint: Hashable, Sendable, XML.Coded {
-        public var index: Int32
-        public var value: String
+    public struct BlobLayoutRange: Hashable, Sendable, XML.Coded {
+        public var start: Int64
+        public var end: Int64
+        public var endpointIndex: Int32
 
-        public init(index: Int32, value: String) {
-            self.index = index
-            self.value = value
+        public init(start: Int64, end: Int64, endpointIndex: Int32) {
+            self.start = start
+            self.end = end
+            self.endpointIndex = endpointIndex
         }
     }
 }
 
-extension Microsoft.Azure.Storage.Blob.BlobLayoutEndpoint {
+extension Microsoft.Azure.Storage.Blob.BlobLayoutRange {
     public static var markup: XML.Coder<Self> {
         .init(
             read: { (xml: XML) throws(XML.Error) in
                 Self(
-                    index: try XML.Member(attribute: "Index", Int32.markup).required(in: xml),
-                    value: try XML.Member(attribute: "Value", String.markup).required(in: xml)
+                    start: try XML.Member(attribute: "Start", Int64.markup).required(in: xml),
+                    end: try XML.Member(attribute: "End", Int64.markup).required(in: xml),
+                    endpointIndex: try XML.Member(attribute: "EndpointIndex", Int32.markup).required(in: xml)
                 )
             },
             write: { (value: Self, xml: inout XML) throws(XML.Error) in
-                try XML.Member(attribute: "Index", Int32.markup).write(value.index, into: &xml)
-                try XML.Member(attribute: "Value", String.markup).write(value.value, into: &xml)
+                try XML.Member(attribute: "Start", Int64.markup).write(value.start, into: &xml)
+                try XML.Member(attribute: "End", Int64.markup).write(value.end, into: &xml)
+                try XML.Member(attribute: "EndpointIndex", Int32.markup).write(value.endpointIndex, into: &xml)
             }
         )
     }

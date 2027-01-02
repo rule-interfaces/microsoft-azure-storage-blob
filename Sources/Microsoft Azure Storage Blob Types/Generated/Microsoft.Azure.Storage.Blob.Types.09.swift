@@ -1,25 +1,25 @@
 public import XML
 
 extension Microsoft.Azure.Storage.Blob {
-    public struct SignedIdentifiers: Hashable, Sendable, XML.Coded {
-        public var signedIdentifier: [Microsoft.Azure.Storage.Blob.SignedIdentifier]
+    public struct BlobTags: Hashable, Sendable, XML.Coded {
+        public var tagSet: [Microsoft.Azure.Storage.Blob.BlobTag]
 
-        public init(signedIdentifier: [Microsoft.Azure.Storage.Blob.SignedIdentifier]) {
-            self.signedIdentifier = signedIdentifier
+        public init(tagSet: [Microsoft.Azure.Storage.Blob.BlobTag]) {
+            self.tagSet = tagSet
         }
     }
 }
 
-extension Microsoft.Azure.Storage.Blob.SignedIdentifiers {
+extension Microsoft.Azure.Storage.Blob.BlobTags {
     public static var markup: XML.Coder<Self> {
         .init(
             read: { (xml: XML) throws(XML.Error) in
                 Self(
-                    signedIdentifier: try XML.Member(each: "SignedIdentifier", Microsoft.Azure.Storage.Blob.SignedIdentifier.markup).required(in: xml)
+                    tagSet: try XML.Member("TagSet", XML.Coder.list("Tag", Microsoft.Azure.Storage.Blob.BlobTag.markup)).required(in: xml)
                 )
             },
             write: { (value: Self, xml: inout XML) throws(XML.Error) in
-                try XML.Member(each: "SignedIdentifier", Microsoft.Azure.Storage.Blob.SignedIdentifier.markup).write(value.signedIdentifier, into: &xml)
+                try XML.Member("TagSet", XML.Coder.list("Tag", Microsoft.Azure.Storage.Blob.BlobTag.markup)).write(value.tagSet, into: &xml)
             }
         )
     }

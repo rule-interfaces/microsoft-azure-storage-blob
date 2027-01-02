@@ -1,41 +1,29 @@
 public import XML
 
 extension Microsoft.Azure.Storage.Blob {
-    public struct DelimitedTextConfiguration: Hashable, Sendable, XML.Coded {
-        public var columnSeparator: String?
-        public var fieldQuote: String?
-        public var recordSeparator: String?
-        public var escapeChar: String?
-        public var hasHeaders: Bool?
+    public struct BlobLayoutEndpoint: Hashable, Sendable, XML.Coded {
+        public var index: Int32
+        public var value: String
 
-        public init(columnSeparator: String? = nil, fieldQuote: String? = nil, recordSeparator: String? = nil, escapeChar: String? = nil, hasHeaders: Bool? = nil) {
-            self.columnSeparator = columnSeparator
-            self.fieldQuote = fieldQuote
-            self.recordSeparator = recordSeparator
-            self.escapeChar = escapeChar
-            self.hasHeaders = hasHeaders
+        public init(index: Int32, value: String) {
+            self.index = index
+            self.value = value
         }
     }
 }
 
-extension Microsoft.Azure.Storage.Blob.DelimitedTextConfiguration {
+extension Microsoft.Azure.Storage.Blob.BlobLayoutEndpoint {
     public static var markup: XML.Coder<Self> {
         .init(
             read: { (xml: XML) throws(XML.Error) in
                 Self(
-                    columnSeparator: try XML.Member("ColumnSeparator", String.markup).optional(in: xml),
-                    fieldQuote: try XML.Member("FieldQuote", String.markup).optional(in: xml),
-                    recordSeparator: try XML.Member("RecordSeparator", String.markup).optional(in: xml),
-                    escapeChar: try XML.Member("EscapeChar", String.markup).optional(in: xml),
-                    hasHeaders: try XML.Member("HasHeaders", Bool.markup).optional(in: xml)
+                    index: try XML.Member(attribute: "Index", Int32.markup).required(in: xml),
+                    value: try XML.Member(attribute: "Value", String.markup).required(in: xml)
                 )
             },
             write: { (value: Self, xml: inout XML) throws(XML.Error) in
-                try XML.Member("ColumnSeparator", String.markup).write(value.columnSeparator, into: &xml)
-                try XML.Member("FieldQuote", String.markup).write(value.fieldQuote, into: &xml)
-                try XML.Member("RecordSeparator", String.markup).write(value.recordSeparator, into: &xml)
-                try XML.Member("EscapeChar", String.markup).write(value.escapeChar, into: &xml)
-                try XML.Member("HasHeaders", Bool.markup).write(value.hasHeaders, into: &xml)
+                try XML.Member(attribute: "Index", Int32.markup).write(value.index, into: &xml)
+                try XML.Member(attribute: "Value", String.markup).write(value.value, into: &xml)
             }
         )
     }

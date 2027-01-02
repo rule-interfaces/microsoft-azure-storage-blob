@@ -4,6 +4,7 @@ import Coder_Macros
 public import Form
 import Form_IETF_RFC_4122
 import Form_IETF_RFC_4648
+import Form_IETF_RFC_9110
 public import Form_Macros
 public import HTTP
 public import HTTP_Router
@@ -220,7 +221,7 @@ extension MicrosoftAzureStorageBlobContracts {
                 blob: String,
                 _ query: MicrosoftAzureStorageBlobContracts1.Request.CommitBlockListQuery,
                 _ headers: MicrosoftAzureStorageBlobContracts1.Request.CommitBlockListHeaders,
-                _ request: MicrosoftAzureStorageBlobContracts1.Request.CommitBlockList
+                _ request: [Microsoft.Azure.Storage.Blob.BlockLookup]
             ) async throws(Microsoft.Azure.Storage.Blob.Failure) -> HTTP.Reply.Message<MicrosoftAzureStorageBlobContracts.API.Reply.CommitBlockListHeaders, HTTP.Reply.Nothing>
             func setMetadata(
                 container: String,
@@ -1236,7 +1237,7 @@ extension MicrosoftAzureStorageBlobContracts.API.CommitBlockList: HTTP.Operation
         HTTP.Query.Pair("comp", "blocklist")
         HTTP.Query.form(MicrosoftAzureStorageBlobContracts1.Request.CommitBlockListQuery.self)
         HTTP.Header.record(MicrosoftAzureStorageBlobContracts1.Request.CommitBlockListHeaders.self)
-        HTTP.Body.Coded(HTTP.Body.XML(MicrosoftAzureStorageBlobContracts1.Request.CommitBlockList.markup, as: "BlockList"))
+        HTTP.Body.Coded(HTTP.Body.XML(XML.Coder.list(of: Microsoft.Azure.Storage.Blob.BlockLookup.markup), as: "BlockList"))
     }
 
     public static var reply:
@@ -2182,9 +2183,9 @@ extension MicrosoftAzureStorageBlobContracts.API {
 extension MicrosoftAzureStorageBlobContracts.API.Reply {
     public struct UploadPagesFromUrlHeaders: Hashable, HTTP.Header.Record {
         public var contentMd5: IETF.RFC.`4648`.Base64.Bytes?
-        public var date: String?
+        public var date: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         public var eTag: String?
-        public var lastModified: String?
+        public var lastModified: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         public var blobSequenceNumber: Int64?
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         public var contentCrc64: IETF.RFC.`4648`.Base64.Bytes?
@@ -2195,9 +2196,9 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply {
 
         public init(
             contentMd5: IETF.RFC.`4648`.Base64.Bytes? = nil,
-            date: String? = nil,
+            date: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             eTag: String? = nil,
-            lastModified: String? = nil,
+            lastModified: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             blobSequenceNumber: Int64? = nil,
             clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
             contentCrc64: IETF.RFC.`4648`.Base64.Bytes? = nil,
@@ -2223,17 +2224,17 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply {
 
 extension MicrosoftAzureStorageBlobContracts.API.Reply {
     public struct ChangeLeaseContainerBlobHeaders: Hashable, HTTP.Header.Record {
-        public var date: String?
+        public var date: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         public var eTag: String?
-        public var lastModified: String?
+        public var lastModified: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         public var leaseId: String?
         public var requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
 
         public init(
-            date: String? = nil,
+            date: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             eTag: String? = nil,
-            lastModified: String? = nil,
+            lastModified: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
             leaseId: String? = nil,
             requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil
@@ -2264,11 +2265,11 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply {
 
 extension MicrosoftAzureStorageBlobContracts.API.Reply {
     public struct FindBlobsByTagsQueryHeaders: Hashable, HTTP.Header.Record {
-        public var date: String?
+        public var date: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         public var requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
 
-        public init(date: String? = nil, clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil, requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil) {
+        public init(date: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil, clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil, requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil) {
             self.date = date
             self.clientRequestId = clientRequestId
             self.requestId = requestId
@@ -2279,7 +2280,7 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply {
 extension MicrosoftAzureStorageBlobContracts.API.Reply {
     public struct StageBlockFromUrlHeaders: Hashable, HTTP.Header.Record {
         public var contentMd5: IETF.RFC.`4648`.Base64.Bytes?
-        public var date: String?
+        public var date: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         public var contentCrc64: IETF.RFC.`4648`.Base64.Bytes?
         public var encryptionKeySha256: String?
@@ -2289,7 +2290,7 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply {
 
         public init(
             contentMd5: IETF.RFC.`4648`.Base64.Bytes? = nil,
-            date: String? = nil,
+            date: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
             contentCrc64: IETF.RFC.`4648`.Base64.Bytes? = nil,
             encryptionKeySha256: String? = nil,
@@ -2311,11 +2312,11 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply {
 
 extension MicrosoftAzureStorageBlobContracts.API.Reply {
     public struct AbortCopyFromUrlHeaders: Hashable, HTTP.Header.Record {
-        public var date: String?
+        public var date: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         public var requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
 
-        public init(date: String? = nil, clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil, requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil) {
+        public init(date: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil, clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil, requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil) {
             self.date = date
             self.clientRequestId = clientRequestId
             self.requestId = requestId
@@ -2325,7 +2326,7 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply {
 
 extension MicrosoftAzureStorageBlobContracts.API.Reply {
     public struct GetAccountInfoContainerBlobHeaders: Hashable, HTTP.Header.Record {
-        public var date: String?
+        public var date: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         public var accountKind: MicrosoftAzureStorageBlobContracts.API.Reply.GetAccountInfoContainerBlobHeaders.Values.AccountKind?
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         public var isHnsEnabled: Bool?
@@ -2333,7 +2334,7 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply {
         public var skuName: MicrosoftAzureStorageBlobContracts.API.Reply.GetAccountInfoContainerBlobHeaders.Values.SkuName?
 
         public init(
-            date: String? = nil,
+            date: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             accountKind: MicrosoftAzureStorageBlobContracts.API.Reply.GetAccountInfoContainerBlobHeaders.Values.AccountKind? = nil,
             clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
             isHnsEnabled: Bool? = nil,
@@ -2352,17 +2353,17 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply {
 
 extension MicrosoftAzureStorageBlobContracts.API.Reply {
     public struct AcquireLeaseContainerBlobHeaders: Hashable, HTTP.Header.Record {
-        public var date: String?
+        public var date: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         public var eTag: String?
-        public var lastModified: String?
+        public var lastModified: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         public var leaseId: String?
         public var requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
 
         public init(
-            date: String? = nil,
+            date: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             eTag: String? = nil,
-            lastModified: String? = nil,
+            lastModified: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
             leaseId: String? = nil,
             requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil
@@ -2379,16 +2380,16 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply {
 
 extension MicrosoftAzureStorageBlobContracts.API.Reply {
     public struct ReleaseLeaseContainerBlobHeaders: Hashable, HTTP.Header.Record {
-        public var date: String?
+        public var date: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         public var eTag: String?
-        public var lastModified: String?
+        public var lastModified: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         public var requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
 
         public init(
-            date: String? = nil,
+            date: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             eTag: String? = nil,
-            lastModified: String? = nil,
+            lastModified: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
             requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil
         ) {
@@ -2403,17 +2404,17 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply {
 
 extension MicrosoftAzureStorageBlobContracts.API.Reply {
     public struct RenewLeaseContainerBlobHeaders: Hashable, HTTP.Header.Record {
-        public var date: String?
+        public var date: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         public var eTag: String?
-        public var lastModified: String?
+        public var lastModified: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         public var leaseId: String?
         public var requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
 
         public init(
-            date: String? = nil,
+            date: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             eTag: String? = nil,
-            lastModified: String? = nil,
+            lastModified: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
             leaseId: String? = nil,
             requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil
@@ -2431,9 +2432,9 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply {
 extension MicrosoftAzureStorageBlobContracts.API.Reply {
     public struct UploadPagesHeaders: Hashable, HTTP.Header.Record {
         public var contentMd5: IETF.RFC.`4648`.Base64.Bytes?
-        public var date: String?
+        public var date: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         public var eTag: String?
-        public var lastModified: String?
+        public var lastModified: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         public var blobSequenceNumber: Int64?
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         public var contentCrc64: IETF.RFC.`4648`.Base64.Bytes?
@@ -2445,9 +2446,9 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply {
 
         public init(
             contentMd5: IETF.RFC.`4648`.Base64.Bytes? = nil,
-            date: String? = nil,
+            date: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             eTag: String? = nil,
-            lastModified: String? = nil,
+            lastModified: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             blobSequenceNumber: Int64? = nil,
             clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
             contentCrc64: IETF.RFC.`4648`.Base64.Bytes? = nil,
@@ -2475,11 +2476,11 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply {
 
 extension MicrosoftAzureStorageBlobContracts.API.Reply {
     public struct DeleteImmutabilityPolicyHeaders: Hashable, HTTP.Header.Record {
-        public var date: String?
+        public var date: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         public var requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
 
-        public init(date: String? = nil, clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil, requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil) {
+        public init(date: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil, clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil, requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil) {
             self.date = date
             self.clientRequestId = clientRequestId
             self.requestId = requestId
@@ -2490,9 +2491,9 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply {
 extension MicrosoftAzureStorageBlobContracts.API.Reply {
     public struct ClearPagesHeaders: Hashable, HTTP.Header.Record {
         public var contentMd5: IETF.RFC.`4648`.Base64.Bytes?
-        public var date: String?
+        public var date: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         public var eTag: String?
-        public var lastModified: String?
+        public var lastModified: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         public var blobSequenceNumber: Int64?
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         public var contentCrc64: IETF.RFC.`4648`.Base64.Bytes?
@@ -2500,9 +2501,9 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply {
 
         public init(
             contentMd5: IETF.RFC.`4648`.Base64.Bytes? = nil,
-            date: String? = nil,
+            date: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             eTag: String? = nil,
-            lastModified: String? = nil,
+            lastModified: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             blobSequenceNumber: Int64? = nil,
             clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
             contentCrc64: IETF.RFC.`4648`.Base64.Bytes? = nil,
@@ -2522,17 +2523,17 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply {
 
 extension MicrosoftAzureStorageBlobContracts.API.Reply {
     public struct GetBlockListHeaders: Hashable, HTTP.Header.Record {
-        public var date: String?
+        public var date: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         public var eTag: String?
-        public var lastModified: String?
+        public var lastModified: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         public var blobContentLength: Int64?
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         public var requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
 
         public init(
-            date: String? = nil,
+            date: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             eTag: String? = nil,
-            lastModified: String? = nil,
+            lastModified: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             blobContentLength: Int64? = nil,
             clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
             requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil
@@ -2550,9 +2551,9 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply {
 extension MicrosoftAzureStorageBlobContracts.API.Reply {
     public struct AppendBlockFromUrlHeaders: Hashable, HTTP.Header.Record {
         public var contentMd5: IETF.RFC.`4648`.Base64.Bytes?
-        public var date: String?
+        public var date: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         public var eTag: String?
-        public var lastModified: String?
+        public var lastModified: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         public var blobAppendOffset: String?
         public var blobCommittedBlockCount: Int32?
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
@@ -2564,9 +2565,9 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply {
 
         public init(
             contentMd5: IETF.RFC.`4648`.Base64.Bytes? = nil,
-            date: String? = nil,
+            date: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             eTag: String? = nil,
-            lastModified: String? = nil,
+            lastModified: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             blobAppendOffset: String? = nil,
             blobCommittedBlockCount: Int32? = nil,
             clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
@@ -2595,7 +2596,7 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply {
 extension MicrosoftAzureStorageBlobContracts.API.Reply {
     public struct StageBlockHeaders: Hashable, HTTP.Header.Record {
         public var contentMd5: IETF.RFC.`4648`.Base64.Bytes?
-        public var date: String?
+        public var date: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         public var contentCrc64: IETF.RFC.`4648`.Base64.Bytes?
         public var encryptionKeySha256: String?
@@ -2606,7 +2607,7 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply {
 
         public init(
             contentMd5: IETF.RFC.`4648`.Base64.Bytes? = nil,
-            date: String? = nil,
+            date: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
             contentCrc64: IETF.RFC.`4648`.Base64.Bytes? = nil,
             encryptionKeySha256: String? = nil,
@@ -2630,16 +2631,16 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply {
 
 extension MicrosoftAzureStorageBlobContracts.API.Reply {
     public struct SetExpiryHeaders: Hashable, HTTP.Header.Record {
-        public var date: String?
+        public var date: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         public var eTag: String?
-        public var lastModified: String?
+        public var lastModified: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         public var requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
 
         public init(
-            date: String? = nil,
+            date: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             eTag: String? = nil,
-            lastModified: String? = nil,
+            lastModified: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
             requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil
         ) {
@@ -2654,17 +2655,17 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply {
 
 extension MicrosoftAzureStorageBlobContracts.API.Reply {
     public struct SetImmutabilityPolicyHeaders: Hashable, HTTP.Header.Record {
-        public var date: String?
+        public var date: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         public var immutabilityPolicyMode: MicrosoftAzureStorageBlobContracts.API.Reply.SetImmutabilityPolicyHeaders.Values.ImmutabilityPolicyMode?
-        public var immutabilityPolicyUntilDate: String?
+        public var immutabilityPolicyUntilDate: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         public var requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
 
         public init(
-            date: String? = nil,
+            date: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
             immutabilityPolicyMode: MicrosoftAzureStorageBlobContracts.API.Reply.SetImmutabilityPolicyHeaders.Values.ImmutabilityPolicyMode? = nil,
-            immutabilityPolicyUntilDate: String? = nil,
+            immutabilityPolicyUntilDate: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil
         ) {
             self.date = date
@@ -2678,18 +2679,18 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply {
 
 extension MicrosoftAzureStorageBlobContracts.API.Reply {
     public struct CopyIncrementalHeaders: Hashable, HTTP.Header.Record {
-        public var date: String?
+        public var date: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         public var eTag: String?
-        public var lastModified: String?
+        public var lastModified: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         public var copyId: String?
         public var copyStatus: MicrosoftAzureStorageBlobContracts.API.Reply.CopyIncrementalHeaders.Values.CopyStatus?
         public var requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
 
         public init(
-            date: String? = nil,
+            date: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             eTag: String? = nil,
-            lastModified: String? = nil,
+            lastModified: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
             copyId: String? = nil,
             copyStatus: MicrosoftAzureStorageBlobContracts.API.Reply.CopyIncrementalHeaders.Values.CopyStatus? = nil,
@@ -2708,17 +2709,17 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply {
 
 extension MicrosoftAzureStorageBlobContracts.API.Reply {
     public struct ChangeLeaseContainerQueryHeaders: Hashable, HTTP.Header.Record {
-        public var date: String?
+        public var date: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         public var eTag: String?
-        public var lastModified: String?
+        public var lastModified: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         public var leaseId: String?
         public var requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
 
         public init(
-            date: String? = nil,
+            date: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             eTag: String? = nil,
-            lastModified: String? = nil,
+            lastModified: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
             leaseId: String? = nil,
             requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil
@@ -2735,17 +2736,17 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply {
 
 extension MicrosoftAzureStorageBlobContracts.API.Reply {
     public struct AcquireLeaseContainerQueryHeaders: Hashable, HTTP.Header.Record {
-        public var date: String?
+        public var date: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         public var eTag: String?
-        public var lastModified: String?
+        public var lastModified: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         public var leaseId: String?
         public var requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
 
         public init(
-            date: String? = nil,
+            date: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             eTag: String? = nil,
-            lastModified: String? = nil,
+            lastModified: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
             leaseId: String? = nil,
             requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil
@@ -2762,16 +2763,16 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply {
 
 extension MicrosoftAzureStorageBlobContracts.API.Reply {
     public struct ReleaseLeaseContainerQueryHeaders: Hashable, HTTP.Header.Record {
-        public var date: String?
+        public var date: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         public var eTag: String?
-        public var lastModified: String?
+        public var lastModified: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         public var requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
 
         public init(
-            date: String? = nil,
+            date: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             eTag: String? = nil,
-            lastModified: String? = nil,
+            lastModified: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
             requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil
         ) {
@@ -2786,17 +2787,17 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply {
 
 extension MicrosoftAzureStorageBlobContracts.API.Reply {
     public struct RenewLeaseContainerQueryHeaders: Hashable, HTTP.Header.Record {
-        public var date: String?
+        public var date: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         public var eTag: String?
-        public var lastModified: String?
+        public var lastModified: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         public var leaseId: String?
         public var requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
 
         public init(
-            date: String? = nil,
+            date: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             eTag: String? = nil,
-            lastModified: String? = nil,
+            lastModified: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
             leaseId: String? = nil,
             requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil
@@ -2813,17 +2814,17 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply {
 
 extension MicrosoftAzureStorageBlobContracts.API.Reply {
     public struct BreakLeaseContainerQueryHeaders: Hashable, HTTP.Header.Record {
-        public var date: String?
+        public var date: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         public var eTag: String?
-        public var lastModified: String?
+        public var lastModified: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         public var leaseTime: Int32?
         public var requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
 
         public init(
-            date: String? = nil,
+            date: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             eTag: String? = nil,
-            lastModified: String? = nil,
+            lastModified: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
             leaseTime: Int32? = nil,
             requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil
@@ -2840,17 +2841,17 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply {
 
 extension MicrosoftAzureStorageBlobContracts.API.Reply {
     public struct BreakLeaseContainerBlobHeaders: Hashable, HTTP.Header.Record {
-        public var date: String?
+        public var date: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         public var eTag: String?
-        public var lastModified: String?
+        public var lastModified: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         public var leaseTime: Int32?
         public var requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
 
         public init(
-            date: String? = nil,
+            date: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             eTag: String? = nil,
-            lastModified: String? = nil,
+            lastModified: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
             leaseTime: Int32? = nil,
             requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil
@@ -2867,11 +2868,11 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply {
 
 extension MicrosoftAzureStorageBlobContracts.API.Reply {
     public struct ListContainersHeaders: Hashable, HTTP.Header.Record {
-        public var date: String?
+        public var date: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         public var requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
 
-        public init(date: String? = nil, clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil, requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil) {
+        public init(date: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil, clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil, requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil) {
             self.date = date
             self.clientRequestId = clientRequestId
             self.requestId = requestId
@@ -2881,12 +2882,17 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply {
 
 extension MicrosoftAzureStorageBlobContracts.API.Reply {
     public struct SetLegalHoldHeaders: Hashable, HTTP.Header.Record {
-        public var date: String?
+        public var date: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         public var legalHold: Bool?
         public var requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
 
-        public init(date: String? = nil, clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil, legalHold: Bool? = nil, requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil) {
+        public init(
+            date: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
+            clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
+            legalHold: Bool? = nil,
+            requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil
+        ) {
             self.date = date
             self.clientRequestId = clientRequestId
             self.legalHold = legalHold
@@ -2897,17 +2903,17 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply {
 
 extension MicrosoftAzureStorageBlobContracts.API.Reply {
     public struct ResizeHeaders: Hashable, HTTP.Header.Record {
-        public var date: String?
+        public var date: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         public var eTag: String?
-        public var lastModified: String?
+        public var lastModified: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         public var blobSequenceNumber: Int64?
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         public var requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
 
         public init(
-            date: String? = nil,
+            date: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             eTag: String? = nil,
-            lastModified: String? = nil,
+            lastModified: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             blobSequenceNumber: Int64? = nil,
             clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
             requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil
@@ -2924,17 +2930,17 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply {
 
 extension MicrosoftAzureStorageBlobContracts.API.Reply {
     public struct SetSequenceNumberHeaders: Hashable, HTTP.Header.Record {
-        public var date: String?
+        public var date: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         public var eTag: String?
-        public var lastModified: String?
+        public var lastModified: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         public var blobSequenceNumber: Int64?
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         public var requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
 
         public init(
-            date: String? = nil,
+            date: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             eTag: String? = nil,
-            lastModified: String? = nil,
+            lastModified: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             blobSequenceNumber: Int64? = nil,
             clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
             requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil
@@ -2951,11 +2957,11 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply {
 
 extension MicrosoftAzureStorageBlobContracts.API.Reply {
     public struct SetTierHeaders: Hashable, HTTP.Header.Record {
-        public var date: String?
+        public var date: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         public var requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
 
-        public init(date: String? = nil, clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil, requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil) {
+        public init(date: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil, clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil, requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil) {
             self.date = date
             self.clientRequestId = clientRequestId
             self.requestId = requestId
@@ -2972,11 +2978,11 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply {
         public var contentLanguage: String?
         public var contentLength: Int64?
         public var contentMd5: IETF.RFC.`4648`.Base64.Bytes?
-        public var date: String?
+        public var date: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         public var eTag: String?
-        public var lastModified: String?
+        public var lastModified: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         public var accessTier: String?
-        public var accessTierChangeTime: String?
+        public var accessTierChangeTime: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         public var accessTierInferred: Bool?
         public var archiveStatus: MicrosoftAzureStorageBlobContracts.API.Reply.GetLayoutHeaders.Values.ArchiveStatus?
         public var blobCommittedBlockCount: Int32?
@@ -2984,27 +2990,27 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply {
         public var blobContentLength: Int64?
         public var blobContentMd5: IETF.RFC.`4648`.Base64.Bytes?
         public var blobContentType: String?
-        public var blobCreationTime: String?
+        public var blobCreationTime: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         public var blobSealed: Bool?
         public var blobSequenceNumber: Int64?
         public var blobType: MicrosoftAzureStorageBlobContracts.API.Reply.GetLayoutHeaders.Values.BlobType?
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
-        public var copyCompletionTime: String?
+        public var copyCompletionTime: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         public var copyDestinationSnapshot: String?
         public var copyId: String?
         public var copyProgress: String?
         public var copySource: String?
         public var copyStatus: MicrosoftAzureStorageBlobContracts.API.Reply.GetLayoutHeaders.Values.CopyStatus?
         public var copyStatusDescription: String?
-        public var creationTime: String?
+        public var creationTime: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         public var encryptionKeySha256: String?
         public var encryptionScope: String?
-        public var expiryTime: String?
+        public var expiryTime: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         public var immutabilityPolicyMode: MicrosoftAzureStorageBlobContracts.API.Reply.GetLayoutHeaders.Values.ImmutabilityPolicyMode?
-        public var immutabilityPolicyUntilDate: String?
+        public var immutabilityPolicyUntilDate: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         public var incrementalCopy: Bool?
         public var isCurrentVersion: Bool?
-        public var lastAccessTime: String?
+        public var lastAccessTime: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         public var leaseDuration: MicrosoftAzureStorageBlobContracts.API.Reply.GetLayoutHeaders.Values.LeaseDuration?
         public var leaseState: MicrosoftAzureStorageBlobContracts.API.Reply.GetLayoutHeaders.Values.LeaseState?
         public var leaseStatus: MicrosoftAzureStorageBlobContracts.API.Reply.GetLayoutHeaders.Values.LeaseStatus?
@@ -3028,11 +3034,11 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply {
             contentLanguage: String? = nil,
             contentLength: Int64? = nil,
             contentMd5: IETF.RFC.`4648`.Base64.Bytes? = nil,
-            date: String? = nil,
+            date: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             eTag: String? = nil,
-            lastModified: String? = nil,
+            lastModified: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             accessTier: String? = nil,
-            accessTierChangeTime: String? = nil,
+            accessTierChangeTime: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             accessTierInferred: Bool? = nil,
             archiveStatus: MicrosoftAzureStorageBlobContracts.API.Reply.GetLayoutHeaders.Values.ArchiveStatus? = nil,
             blobCommittedBlockCount: Int32? = nil,
@@ -3040,27 +3046,27 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply {
             blobContentLength: Int64? = nil,
             blobContentMd5: IETF.RFC.`4648`.Base64.Bytes? = nil,
             blobContentType: String? = nil,
-            blobCreationTime: String? = nil,
+            blobCreationTime: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             blobSealed: Bool? = nil,
             blobSequenceNumber: Int64? = nil,
             blobType: MicrosoftAzureStorageBlobContracts.API.Reply.GetLayoutHeaders.Values.BlobType? = nil,
             clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
-            copyCompletionTime: String? = nil,
+            copyCompletionTime: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             copyDestinationSnapshot: String? = nil,
             copyId: String? = nil,
             copyProgress: String? = nil,
             copySource: String? = nil,
             copyStatus: MicrosoftAzureStorageBlobContracts.API.Reply.GetLayoutHeaders.Values.CopyStatus? = nil,
             copyStatusDescription: String? = nil,
-            creationTime: String? = nil,
+            creationTime: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             encryptionKeySha256: String? = nil,
             encryptionScope: String? = nil,
-            expiryTime: String? = nil,
+            expiryTime: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             immutabilityPolicyMode: MicrosoftAzureStorageBlobContracts.API.Reply.GetLayoutHeaders.Values.ImmutabilityPolicyMode? = nil,
-            immutabilityPolicyUntilDate: String? = nil,
+            immutabilityPolicyUntilDate: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             incrementalCopy: Bool? = nil,
             isCurrentVersion: Bool? = nil,
-            lastAccessTime: String? = nil,
+            lastAccessTime: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             leaseDuration: MicrosoftAzureStorageBlobContracts.API.Reply.GetLayoutHeaders.Values.LeaseDuration? = nil,
             leaseState: MicrosoftAzureStorageBlobContracts.API.Reply.GetLayoutHeaders.Values.LeaseState? = nil,
             leaseStatus: MicrosoftAzureStorageBlobContracts.API.Reply.GetLayoutHeaders.Values.LeaseStatus? = nil,
@@ -3134,17 +3140,17 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply {
 
 extension MicrosoftAzureStorageBlobContracts.API.Reply {
     public struct GetPageRangesHeaders: Hashable, HTTP.Header.Record {
-        public var date: String?
+        public var date: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         public var eTag: String?
-        public var lastModified: String?
+        public var lastModified: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         public var blobContentLength: Int64?
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         public var requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
 
         public init(
-            date: String? = nil,
+            date: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             eTag: String? = nil,
-            lastModified: String? = nil,
+            lastModified: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             blobContentLength: Int64? = nil,
             clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
             requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil
@@ -3162,9 +3168,9 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply {
 extension MicrosoftAzureStorageBlobContracts.API.Reply {
     public struct AppendBlockHeaders: Hashable, HTTP.Header.Record {
         public var contentMd5: IETF.RFC.`4648`.Base64.Bytes?
-        public var date: String?
+        public var date: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         public var eTag: String?
-        public var lastModified: String?
+        public var lastModified: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         public var blobAppendOffset: String?
         public var blobCommittedBlockCount: Int32?
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
@@ -3177,9 +3183,9 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply {
 
         public init(
             contentMd5: IETF.RFC.`4648`.Base64.Bytes? = nil,
-            date: String? = nil,
+            date: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             eTag: String? = nil,
-            lastModified: String? = nil,
+            lastModified: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             blobAppendOffset: String? = nil,
             blobCommittedBlockCount: Int32? = nil,
             clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
@@ -3210,9 +3216,9 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply {
 extension MicrosoftAzureStorageBlobContracts.API.Reply {
     public struct CommitBlockListHeaders: Hashable, HTTP.Header.Record {
         public var contentMd5: IETF.RFC.`4648`.Base64.Bytes?
-        public var date: String?
+        public var date: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         public var eTag: String?
-        public var lastModified: String?
+        public var lastModified: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         public var contentCrc64: IETF.RFC.`4648`.Base64.Bytes?
         public var encryptionKeySha256: String?
@@ -3223,9 +3229,9 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply {
 
         public init(
             contentMd5: IETF.RFC.`4648`.Base64.Bytes? = nil,
-            date: String? = nil,
+            date: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             eTag: String? = nil,
-            lastModified: String? = nil,
+            lastModified: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
             contentCrc64: IETF.RFC.`4648`.Base64.Bytes? = nil,
             encryptionKeySha256: String? = nil,
@@ -3251,9 +3257,9 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply {
 
 extension MicrosoftAzureStorageBlobContracts.API.Reply {
     public struct SetMetadataContainerBlobHeaders: Hashable, HTTP.Header.Record {
-        public var date: String?
+        public var date: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         public var eTag: String?
-        public var lastModified: String?
+        public var lastModified: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         public var encryptionKeySha256: String?
         public var encryptionScope: String?
@@ -3262,9 +3268,9 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply {
         public var versionId: String?
 
         public init(
-            date: String? = nil,
+            date: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             eTag: String? = nil,
-            lastModified: String? = nil,
+            lastModified: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
             encryptionKeySha256: String? = nil,
             encryptionScope: String? = nil,
@@ -3295,16 +3301,16 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply {
         public var contentLength: Int64?
         public var contentMd5: IETF.RFC.`4648`.Base64.Bytes?
         public var contentRange: String?
-        public var date: String?
+        public var date: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         public var eTag: String?
-        public var lastModified: String?
+        public var lastModified: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         public var blobCommittedBlockCount: Int32?
         public var blobContentMd5: IETF.RFC.`4648`.Base64.Bytes?
         public var blobSequenceNumber: Int64?
         public var blobType: MicrosoftAzureStorageBlobContracts.API.Reply.QueryHeaders.Values.BlobType?
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         public var contentCrc64: IETF.RFC.`4648`.Base64.Bytes?
-        public var copyCompletionTime: String?
+        public var copyCompletionTime: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         public var copyId: String?
         public var copyProgress: String?
         public var copySource: String?
@@ -3328,16 +3334,16 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply {
             contentLength: Int64? = nil,
             contentMd5: IETF.RFC.`4648`.Base64.Bytes? = nil,
             contentRange: String? = nil,
-            date: String? = nil,
+            date: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             eTag: String? = nil,
-            lastModified: String? = nil,
+            lastModified: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             blobCommittedBlockCount: Int32? = nil,
             blobContentMd5: IETF.RFC.`4648`.Base64.Bytes? = nil,
             blobSequenceNumber: Int64? = nil,
             blobType: MicrosoftAzureStorageBlobContracts.API.Reply.QueryHeaders.Values.BlobType? = nil,
             clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
             contentCrc64: IETF.RFC.`4648`.Base64.Bytes? = nil,
-            copyCompletionTime: String? = nil,
+            copyCompletionTime: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             copyId: String? = nil,
             copyProgress: String? = nil,
             copySource: String? = nil,
@@ -3389,17 +3395,17 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply {
 
 extension MicrosoftAzureStorageBlobContracts.API.Reply {
     public struct SetPropertiesContainerHeaders: Hashable, HTTP.Header.Record {
-        public var date: String?
+        public var date: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         public var eTag: String?
-        public var lastModified: String?
+        public var lastModified: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         public var blobSequenceNumber: Int64?
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         public var requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
 
         public init(
-            date: String? = nil,
+            date: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             eTag: String? = nil,
-            lastModified: String? = nil,
+            lastModified: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             blobSequenceNumber: Int64? = nil,
             clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
             requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil
@@ -3416,17 +3422,17 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply {
 
 extension MicrosoftAzureStorageBlobContracts.API.Reply {
     public struct SealHeaders: Hashable, HTTP.Header.Record {
-        public var date: String?
+        public var date: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         public var eTag: String?
-        public var lastModified: String?
+        public var lastModified: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         public var blobSealed: Bool?
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         public var requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
 
         public init(
-            date: String? = nil,
+            date: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             eTag: String? = nil,
-            lastModified: String? = nil,
+            lastModified: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             blobSealed: Bool? = nil,
             clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
             requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil
@@ -3443,17 +3449,17 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply {
 
 extension MicrosoftAzureStorageBlobContracts.API.Reply {
     public struct GetPageRangesDiffHeaders: Hashable, HTTP.Header.Record {
-        public var date: String?
+        public var date: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         public var eTag: String?
-        public var lastModified: String?
+        public var lastModified: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         public var blobContentLength: Int64?
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         public var requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
 
         public init(
-            date: String? = nil,
+            date: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             eTag: String? = nil,
-            lastModified: String? = nil,
+            lastModified: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             blobContentLength: Int64? = nil,
             clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
             requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil
@@ -3470,9 +3476,9 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply {
 
 extension MicrosoftAzureStorageBlobContracts.API.Reply {
     public struct CreateSnapshotHeaders: Hashable, HTTP.Header.Record {
-        public var date: String?
+        public var date: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         public var eTag: String?
-        public var lastModified: String?
+        public var lastModified: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         public var requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         public var requestServerEncrypted: Bool?
@@ -3480,9 +3486,9 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply {
         public var versionId: String?
 
         public init(
-            date: String? = nil,
+            date: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             eTag: String? = nil,
-            lastModified: String? = nil,
+            lastModified: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
             requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
             requestServerEncrypted: Bool? = nil,
@@ -3503,11 +3509,11 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply {
 
 extension MicrosoftAzureStorageBlobContracts.API.Reply {
     public struct SetTagsHeaders: Hashable, HTTP.Header.Record {
-        public var date: String?
+        public var date: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         public var requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
 
-        public init(date: String? = nil, clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil, requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil) {
+        public init(date: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil, clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil, requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil) {
             self.date = date
             self.clientRequestId = clientRequestId
             self.requestId = requestId
@@ -3517,11 +3523,11 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply {
 
 extension MicrosoftAzureStorageBlobContracts.API.Reply {
     public struct UndeleteHeaders: Hashable, HTTP.Header.Record {
-        public var date: String?
+        public var date: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         public var requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
 
-        public init(date: String? = nil, clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil, requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil) {
+        public init(date: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil, clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil, requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil) {
             self.date = date
             self.clientRequestId = clientRequestId
             self.requestId = requestId
@@ -3531,7 +3537,7 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply {
 
 extension MicrosoftAzureStorageBlobContracts.API.Reply {
     public struct GetAccountInfoQueryHeaders: Hashable, HTTP.Header.Record {
-        public var date: String?
+        public var date: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         public var accountKind: MicrosoftAzureStorageBlobContracts.API.Reply.GetAccountInfoQueryHeaders.Values.AccountKind?
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         public var isHnsEnabled: Bool?
@@ -3539,7 +3545,7 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply {
         public var skuName: MicrosoftAzureStorageBlobContracts.API.Reply.GetAccountInfoQueryHeaders.Values.SkuName?
 
         public init(
-            date: String? = nil,
+            date: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             accountKind: MicrosoftAzureStorageBlobContracts.API.Reply.GetAccountInfoQueryHeaders.Values.AccountKind? = nil,
             clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
             isHnsEnabled: Bool? = nil,
@@ -3558,11 +3564,11 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply {
 
 extension MicrosoftAzureStorageBlobContracts.API.Reply {
     public struct GetTagsHeaders: Hashable, HTTP.Header.Record {
-        public var date: String?
+        public var date: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         public var requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
 
-        public init(date: String? = nil, clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil, requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil) {
+        public init(date: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil, clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil, requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil) {
             self.date = date
             self.clientRequestId = clientRequestId
             self.requestId = requestId
@@ -3572,11 +3578,11 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply {
 
 extension MicrosoftAzureStorageBlobContracts.API.Reply {
     public struct ListBlobsByHierarchyArrowHeaders: Hashable, HTTP.Header.Record {
-        public var date: String?
+        public var date: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         public var requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
 
-        public init(date: String? = nil, clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil, requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil) {
+        public init(date: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil, clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil, requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil) {
             self.date = date
             self.clientRequestId = clientRequestId
             self.requestId = requestId
@@ -3586,11 +3592,11 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply {
 
 extension MicrosoftAzureStorageBlobContracts.API.Reply {
     public struct RenameHeaders: Hashable, HTTP.Header.Record {
-        public var date: String?
+        public var date: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         public var requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
 
-        public init(date: String? = nil, clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil, requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil) {
+        public init(date: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil, clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil, requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil) {
             self.date = date
             self.clientRequestId = clientRequestId
             self.requestId = requestId
@@ -3600,11 +3606,11 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply {
 
 extension MicrosoftAzureStorageBlobContracts.API.Reply {
     public struct DeleteContainerQueryHeaders: Hashable, HTTP.Header.Record {
-        public var date: String?
+        public var date: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         public var requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
 
-        public init(date: String? = nil, clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil, requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil) {
+        public init(date: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil, clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil, requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil) {
             self.date = date
             self.clientRequestId = clientRequestId
             self.requestId = requestId
@@ -3614,11 +3620,11 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply {
 
 extension MicrosoftAzureStorageBlobContracts.API.Reply {
     public struct ListBlobsArrowHeaders: Hashable, HTTP.Header.Record {
-        public var date: String?
+        public var date: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         public var requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
 
-        public init(date: String? = nil, clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil, requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil) {
+        public init(date: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil, clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil, requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil) {
             self.date = date
             self.clientRequestId = clientRequestId
             self.requestId = requestId
@@ -3628,16 +3634,16 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply {
 
 extension MicrosoftAzureStorageBlobContracts.API.Reply {
     public struct SetAccessPolicyHeaders: Hashable, HTTP.Header.Record {
-        public var date: String?
+        public var date: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         public var eTag: String?
-        public var lastModified: String?
+        public var lastModified: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         public var requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
 
         public init(
-            date: String? = nil,
+            date: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             eTag: String? = nil,
-            lastModified: String? = nil,
+            lastModified: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
             requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil
         ) {
@@ -3664,11 +3670,11 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply {
 
 extension MicrosoftAzureStorageBlobContracts.API.Reply {
     public struct FindBlobsByTagsContainerHeaders: Hashable, HTTP.Header.Record {
-        public var date: String?
+        public var date: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         public var requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
 
-        public init(date: String? = nil, clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil, requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil) {
+        public init(date: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil, clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil, requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil) {
             self.date = date
             self.clientRequestId = clientRequestId
             self.requestId = requestId
@@ -3678,11 +3684,11 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply {
 
 extension MicrosoftAzureStorageBlobContracts.API.Reply {
     public struct ListBlobsByHierarchyHeaders: Hashable, HTTP.Header.Record {
-        public var date: String?
+        public var date: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         public var requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
 
-        public init(date: String? = nil, clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil, requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil) {
+        public init(date: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil, clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil, requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil) {
             self.date = date
             self.clientRequestId = clientRequestId
             self.requestId = requestId
@@ -3692,17 +3698,17 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply {
 
 extension MicrosoftAzureStorageBlobContracts.API.Reply {
     public struct GetAccessPolicyHeaders: Hashable, HTTP.Header.Record {
-        public var date: String?
+        public var date: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         public var eTag: String?
-        public var lastModified: String?
+        public var lastModified: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         public var blobPublicAccess: MicrosoftAzureStorageBlobContracts.API.Reply.GetAccessPolicyHeaders.Values.BlobPublicAccess?
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         public var requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
 
         public init(
-            date: String? = nil,
+            date: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             eTag: String? = nil,
-            lastModified: String? = nil,
+            lastModified: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             blobPublicAccess: MicrosoftAzureStorageBlobContracts.API.Reply.GetAccessPolicyHeaders.Values.BlobPublicAccess? = nil,
             clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
             requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil
@@ -3719,11 +3725,11 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply {
 
 extension MicrosoftAzureStorageBlobContracts.API.Reply {
     public struct ListBlobsHeaders: Hashable, HTTP.Header.Record {
-        public var date: String?
+        public var date: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         public var requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
 
-        public init(date: String? = nil, clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil, requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil) {
+        public init(date: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil, clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil, requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil) {
             self.date = date
             self.clientRequestId = clientRequestId
             self.requestId = requestId
@@ -3733,7 +3739,7 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply {
 
 extension MicrosoftAzureStorageBlobContracts.API.Reply {
     public struct GetAccountInfoContainerQueryHeaders: Hashable, HTTP.Header.Record {
-        public var date: String?
+        public var date: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         public var accountKind: MicrosoftAzureStorageBlobContracts.API.Reply.GetAccountInfoContainerQueryHeaders.Values.AccountKind?
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         public var isHnsEnabled: Bool?
@@ -3741,7 +3747,7 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply {
         public var skuName: MicrosoftAzureStorageBlobContracts.API.Reply.GetAccountInfoContainerQueryHeaders.Values.SkuName?
 
         public init(
-            date: String? = nil,
+            date: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             accountKind: MicrosoftAzureStorageBlobContracts.API.Reply.GetAccountInfoContainerQueryHeaders.Values.AccountKind? = nil,
             clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
             isHnsEnabled: Bool? = nil,
@@ -3760,16 +3766,16 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply {
 
 extension MicrosoftAzureStorageBlobContracts.API.Reply {
     public struct SetMetadataContainerQueryHeaders: Hashable, HTTP.Header.Record {
-        public var date: String?
+        public var date: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         public var eTag: String?
-        public var lastModified: String?
+        public var lastModified: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         public var requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
 
         public init(
-            date: String? = nil,
+            date: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             eTag: String? = nil,
-            lastModified: String? = nil,
+            lastModified: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
             requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil
         ) {
@@ -3784,11 +3790,11 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply {
 
 extension MicrosoftAzureStorageBlobContracts.API.Reply {
     public struct RestoreHeaders: Hashable, HTTP.Header.Record {
-        public var date: String?
+        public var date: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         public var requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
 
-        public init(date: String? = nil, clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil, requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil) {
+        public init(date: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil, clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil, requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil) {
             self.date = date
             self.clientRequestId = clientRequestId
             self.requestId = requestId
@@ -3798,11 +3804,11 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply {
 
 extension MicrosoftAzureStorageBlobContracts.API.Reply {
     public struct CreateSessionHeaders: Hashable, HTTP.Header.Record {
-        public var date: String?
+        public var date: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         public var requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
 
-        public init(date: String? = nil, clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil, requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil) {
+        public init(date: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil, clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil, requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil) {
             self.date = date
             self.clientRequestId = clientRequestId
             self.requestId = requestId
@@ -3812,16 +3818,16 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply {
 
 extension MicrosoftAzureStorageBlobContracts.API.Reply {
     public struct CreateHeaders: Hashable, HTTP.Header.Record {
-        public var date: String?
+        public var date: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         public var eTag: String?
-        public var lastModified: String?
+        public var lastModified: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         public var requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
 
         public init(
-            date: String? = nil,
+            date: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             eTag: String? = nil,
-            lastModified: String? = nil,
+            lastModified: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
             requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil
         ) {
@@ -3836,11 +3842,11 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply {
 
 extension MicrosoftAzureStorageBlobContracts.API.Reply {
     public struct GetPropertiesQueryHeaders: Hashable, HTTP.Header.Record {
-        public var date: String?
+        public var date: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         public var requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
 
-        public init(date: String? = nil, clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil, requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil) {
+        public init(date: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil, clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil, requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil) {
             self.date = date
             self.clientRequestId = clientRequestId
             self.requestId = requestId
@@ -3850,11 +3856,11 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply {
 
 extension MicrosoftAzureStorageBlobContracts.API.Reply {
     public struct SetPropertiesQueryHeaders: Hashable, HTTP.Header.Record {
-        public var date: String?
+        public var date: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         public var requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
 
-        public init(date: String? = nil, clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil, requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil) {
+        public init(date: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil, clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil, requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil) {
             self.date = date
             self.clientRequestId = clientRequestId
             self.requestId = requestId
@@ -3864,11 +3870,11 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply {
 
 extension MicrosoftAzureStorageBlobContracts.API.Reply {
     public struct GetStatisticsHeaders: Hashable, HTTP.Header.Record {
-        public var date: String?
+        public var date: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         public var requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
 
-        public init(date: String? = nil, clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil, requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil) {
+        public init(date: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil, clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil, requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil) {
             self.date = date
             self.clientRequestId = clientRequestId
             self.requestId = requestId
@@ -3878,11 +3884,11 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply {
 
 extension MicrosoftAzureStorageBlobContracts.API.Reply {
     public struct GetUserDelegationKeyHeaders: Hashable, HTTP.Header.Record {
-        public var date: String?
+        public var date: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         public var requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
 
-        public init(date: String? = nil, clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil, requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil) {
+        public init(date: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil, clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil, requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil) {
             self.date = date
             self.clientRequestId = clientRequestId
             self.requestId = requestId
@@ -3892,9 +3898,9 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply {
 
 extension MicrosoftAzureStorageBlobContracts.API.Reply {
     public struct GetPropertiesContainerQueryHeaders: Hashable, HTTP.Header.Record {
-        public var date: String?
+        public var date: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         public var eTag: String?
-        public var lastModified: String?
+        public var lastModified: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         public var blobPublicAccess: MicrosoftAzureStorageBlobContracts.API.Reply.GetPropertiesContainerQueryHeaders.Values.BlobPublicAccess?
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         public var defaultEncryptionScope: String?
@@ -3909,9 +3915,9 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply {
         public var metadata: [String: String]
 
         public init(
-            date: String? = nil,
+            date: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             eTag: String? = nil,
-            lastModified: String? = nil,
+            lastModified: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             blobPublicAccess: MicrosoftAzureStorageBlobContracts.API.Reply.GetPropertiesContainerQueryHeaders.Values.BlobPublicAccess? = nil,
             clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
             defaultEncryptionScope: String? = nil,
@@ -3954,11 +3960,11 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply {
         public var contentLength: Int64?
         public var contentMd5: IETF.RFC.`4648`.Base64.Bytes?
         public var contentRange: String?
-        public var date: String?
+        public var date: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         public var eTag: String?
-        public var lastModified: String?
+        public var lastModified: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         public var accessTier: String?
-        public var accessTierChangeTime: String?
+        public var accessTierChangeTime: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         public var accessTierInferred: Bool?
         public var blobCommittedBlockCount: Int32?
         public var blobContentMd5: IETF.RFC.`4648`.Base64.Bytes?
@@ -3967,20 +3973,20 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply {
         public var blobType: MicrosoftAzureStorageBlobContracts.API.Reply.DownloadHeaders.Values.BlobType?
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         public var contentCrc64: IETF.RFC.`4648`.Base64.Bytes?
-        public var copyCompletionTime: String?
+        public var copyCompletionTime: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         public var copyId: String?
         public var copyProgress: String?
         public var copySource: String?
         public var copyStatus: MicrosoftAzureStorageBlobContracts.API.Reply.DownloadHeaders.Values.CopyStatus?
         public var copyStatusDescription: String?
-        public var creationTime: String?
+        public var creationTime: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         public var downloadHint: String?
         public var encryptionKeySha256: String?
         public var encryptionScope: String?
         public var immutabilityPolicyMode: MicrosoftAzureStorageBlobContracts.API.Reply.DownloadHeaders.Values.ImmutabilityPolicyMode?
-        public var immutabilityPolicyUntilDate: String?
+        public var immutabilityPolicyUntilDate: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         public var isCurrentVersion: Bool?
-        public var lastAccessTime: String?
+        public var lastAccessTime: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         public var leaseDuration: MicrosoftAzureStorageBlobContracts.API.Reply.DownloadHeaders.Values.LeaseDuration?
         public var leaseState: MicrosoftAzureStorageBlobContracts.API.Reply.DownloadHeaders.Values.LeaseState?
         public var leaseStatus: MicrosoftAzureStorageBlobContracts.API.Reply.DownloadHeaders.Values.LeaseStatus?
@@ -4006,11 +4012,11 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply {
             contentLength: Int64? = nil,
             contentMd5: IETF.RFC.`4648`.Base64.Bytes? = nil,
             contentRange: String? = nil,
-            date: String? = nil,
+            date: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             eTag: String? = nil,
-            lastModified: String? = nil,
+            lastModified: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             accessTier: String? = nil,
-            accessTierChangeTime: String? = nil,
+            accessTierChangeTime: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             accessTierInferred: Bool? = nil,
             blobCommittedBlockCount: Int32? = nil,
             blobContentMd5: IETF.RFC.`4648`.Base64.Bytes? = nil,
@@ -4019,20 +4025,20 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply {
             blobType: MicrosoftAzureStorageBlobContracts.API.Reply.DownloadHeaders.Values.BlobType? = nil,
             clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
             contentCrc64: IETF.RFC.`4648`.Base64.Bytes? = nil,
-            copyCompletionTime: String? = nil,
+            copyCompletionTime: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             copyId: String? = nil,
             copyProgress: String? = nil,
             copySource: String? = nil,
             copyStatus: MicrosoftAzureStorageBlobContracts.API.Reply.DownloadHeaders.Values.CopyStatus? = nil,
             copyStatusDescription: String? = nil,
-            creationTime: String? = nil,
+            creationTime: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             downloadHint: String? = nil,
             encryptionKeySha256: String? = nil,
             encryptionScope: String? = nil,
             immutabilityPolicyMode: MicrosoftAzureStorageBlobContracts.API.Reply.DownloadHeaders.Values.ImmutabilityPolicyMode? = nil,
-            immutabilityPolicyUntilDate: String? = nil,
+            immutabilityPolicyUntilDate: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             isCurrentVersion: Bool? = nil,
-            lastAccessTime: String? = nil,
+            lastAccessTime: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             leaseDuration: MicrosoftAzureStorageBlobContracts.API.Reply.DownloadHeaders.Values.LeaseDuration? = nil,
             leaseState: MicrosoftAzureStorageBlobContracts.API.Reply.DownloadHeaders.Values.LeaseState? = nil,
             leaseStatus: MicrosoftAzureStorageBlobContracts.API.Reply.DownloadHeaders.Values.LeaseStatus? = nil,
@@ -4104,9 +4110,9 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply {
 extension MicrosoftAzureStorageBlobContracts.API.Reply {
     public struct CopyFromUrlHeaders: Hashable, HTTP.Header.Record {
         public var contentMd5: IETF.RFC.`4648`.Base64.Bytes?
-        public var date: String?
+        public var date: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         public var eTag: String?
-        public var lastModified: String?
+        public var lastModified: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         public var contentCrc64: IETF.RFC.`4648`.Base64.Bytes?
         public var copyId: String?
@@ -4117,9 +4123,9 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply {
 
         public init(
             contentMd5: IETF.RFC.`4648`.Base64.Bytes? = nil,
-            date: String? = nil,
+            date: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             eTag: String? = nil,
-            lastModified: String? = nil,
+            lastModified: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
             contentCrc64: IETF.RFC.`4648`.Base64.Bytes? = nil,
             copyId: String? = nil,
@@ -4145,11 +4151,11 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply {
 
 extension MicrosoftAzureStorageBlobContracts.API.Reply {
     public struct DeleteContainerBlobHeaders: Hashable, HTTP.Header.Record {
-        public var date: String?
+        public var date: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         public var requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
 
-        public init(date: String? = nil, clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil, requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil) {
+        public init(date: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil, clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil, requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil) {
             self.date = date
             self.clientRequestId = clientRequestId
             self.requestId = requestId
@@ -4167,11 +4173,11 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply {
         public var contentLength: Int64?
         public var contentMd5: IETF.RFC.`4648`.Base64.Bytes?
         public var contentType: String?
-        public var date: String?
+        public var date: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         public var eTag: String?
-        public var lastModified: String?
+        public var lastModified: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         public var accessTier: String?
-        public var accessTierChangeTime: String?
+        public var accessTierChangeTime: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         public var accessTierInferred: Bool?
         public var archiveStatus: MicrosoftAzureStorageBlobContracts.API.Reply.GetPropertiesContainerBlobHeaders.Values.ArchiveStatus?
         public var blobCommittedBlockCount: Int32?
@@ -4179,22 +4185,22 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply {
         public var blobSequenceNumber: Int64?
         public var blobType: MicrosoftAzureStorageBlobContracts.API.Reply.GetPropertiesContainerBlobHeaders.Values.BlobType?
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
-        public var copyCompletionTime: String?
+        public var copyCompletionTime: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         public var copyDestinationSnapshot: String?
         public var copyId: String?
         public var copyProgress: String?
         public var copySource: String?
         public var copyStatus: MicrosoftAzureStorageBlobContracts.API.Reply.GetPropertiesContainerBlobHeaders.Values.CopyStatus?
         public var copyStatusDescription: String?
-        public var creationTime: String?
+        public var creationTime: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         public var encryptionKeySha256: String?
         public var encryptionScope: String?
-        public var expiryTime: String?
+        public var expiryTime: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         public var immutabilityPolicyMode: MicrosoftAzureStorageBlobContracts.API.Reply.GetPropertiesContainerBlobHeaders.Values.ImmutabilityPolicyMode?
-        public var immutabilityPolicyUntilDate: String?
+        public var immutabilityPolicyUntilDate: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         public var incrementalCopy: Bool?
         public var isCurrentVersion: Bool?
-        public var lastAccessTime: String?
+        public var lastAccessTime: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         public var leaseDuration: MicrosoftAzureStorageBlobContracts.API.Reply.GetPropertiesContainerBlobHeaders.Values.LeaseDuration?
         public var leaseState: MicrosoftAzureStorageBlobContracts.API.Reply.GetPropertiesContainerBlobHeaders.Values.LeaseState?
         public var leaseStatus: MicrosoftAzureStorageBlobContracts.API.Reply.GetPropertiesContainerBlobHeaders.Values.LeaseStatus?
@@ -4219,11 +4225,11 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply {
             contentLength: Int64? = nil,
             contentMd5: IETF.RFC.`4648`.Base64.Bytes? = nil,
             contentType: String? = nil,
-            date: String? = nil,
+            date: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             eTag: String? = nil,
-            lastModified: String? = nil,
+            lastModified: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             accessTier: String? = nil,
-            accessTierChangeTime: String? = nil,
+            accessTierChangeTime: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             accessTierInferred: Bool? = nil,
             archiveStatus: MicrosoftAzureStorageBlobContracts.API.Reply.GetPropertiesContainerBlobHeaders.Values.ArchiveStatus? = nil,
             blobCommittedBlockCount: Int32? = nil,
@@ -4231,22 +4237,22 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply {
             blobSequenceNumber: Int64? = nil,
             blobType: MicrosoftAzureStorageBlobContracts.API.Reply.GetPropertiesContainerBlobHeaders.Values.BlobType? = nil,
             clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
-            copyCompletionTime: String? = nil,
+            copyCompletionTime: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             copyDestinationSnapshot: String? = nil,
             copyId: String? = nil,
             copyProgress: String? = nil,
             copySource: String? = nil,
             copyStatus: MicrosoftAzureStorageBlobContracts.API.Reply.GetPropertiesContainerBlobHeaders.Values.CopyStatus? = nil,
             copyStatusDescription: String? = nil,
-            creationTime: String? = nil,
+            creationTime: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             encryptionKeySha256: String? = nil,
             encryptionScope: String? = nil,
-            expiryTime: String? = nil,
+            expiryTime: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             immutabilityPolicyMode: MicrosoftAzureStorageBlobContracts.API.Reply.GetPropertiesContainerBlobHeaders.Values.ImmutabilityPolicyMode? = nil,
-            immutabilityPolicyUntilDate: String? = nil,
+            immutabilityPolicyUntilDate: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             incrementalCopy: Bool? = nil,
             isCurrentVersion: Bool? = nil,
-            lastAccessTime: String? = nil,
+            lastAccessTime: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             leaseDuration: MicrosoftAzureStorageBlobContracts.API.Reply.GetPropertiesContainerBlobHeaders.Values.LeaseDuration? = nil,
             leaseState: MicrosoftAzureStorageBlobContracts.API.Reply.GetPropertiesContainerBlobHeaders.Values.LeaseState? = nil,
             leaseStatus: MicrosoftAzureStorageBlobContracts.API.Reply.GetPropertiesContainerBlobHeaders.Values.LeaseStatus? = nil,
@@ -4317,9 +4323,9 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply {
 extension MicrosoftAzureStorageBlobContracts.API.Reply {
     public struct UploadBlockBlobFromUrlHeaders: Hashable, HTTP.Header.Record {
         public var contentMd5: IETF.RFC.`4648`.Base64.Bytes?
-        public var date: String?
+        public var date: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         public var eTag: String?
-        public var lastModified: String?
+        public var lastModified: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         public var contentCrc64: IETF.RFC.`4648`.Base64.Bytes?
         public var encryptionKeySha256: String?
@@ -4330,9 +4336,9 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply {
 
         public init(
             contentMd5: IETF.RFC.`4648`.Base64.Bytes? = nil,
-            date: String? = nil,
+            date: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             eTag: String? = nil,
-            lastModified: String? = nil,
+            lastModified: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
             contentCrc64: IETF.RFC.`4648`.Base64.Bytes? = nil,
             encryptionKeySha256: String? = nil,
@@ -4359,9 +4365,9 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply {
 extension MicrosoftAzureStorageBlobContracts.API.Reply {
     public struct CreatePageBlobHeaders: Hashable, HTTP.Header.Record {
         public var contentMd5: IETF.RFC.`4648`.Base64.Bytes?
-        public var date: String?
+        public var date: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         public var eTag: String?
-        public var lastModified: String?
+        public var lastModified: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         public var encryptionKeySha256: String?
         public var encryptionScope: String?
@@ -4371,9 +4377,9 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply {
 
         public init(
             contentMd5: IETF.RFC.`4648`.Base64.Bytes? = nil,
-            date: String? = nil,
+            date: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             eTag: String? = nil,
-            lastModified: String? = nil,
+            lastModified: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
             encryptionKeySha256: String? = nil,
             encryptionScope: String? = nil,
@@ -4397,9 +4403,9 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply {
 
 extension MicrosoftAzureStorageBlobContracts.API.Reply {
     public struct StartCopyFromUrlHeaders: Hashable, HTTP.Header.Record {
-        public var date: String?
+        public var date: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         public var eTag: String?
-        public var lastModified: String?
+        public var lastModified: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         public var copyId: String?
         public var copyStatus: MicrosoftAzureStorageBlobContracts.API.Reply.StartCopyFromUrlHeaders.Values.CopyStatus?
@@ -4407,9 +4413,9 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply {
         public var versionId: String?
 
         public init(
-            date: String? = nil,
+            date: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             eTag: String? = nil,
-            lastModified: String? = nil,
+            lastModified: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
             copyId: String? = nil,
             copyStatus: MicrosoftAzureStorageBlobContracts.API.Reply.StartCopyFromUrlHeaders.Values.CopyStatus? = nil,
@@ -4431,9 +4437,9 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply {
 extension MicrosoftAzureStorageBlobContracts.API.Reply {
     public struct CreateAppendBlobHeaders: Hashable, HTTP.Header.Record {
         public var contentMd5: IETF.RFC.`4648`.Base64.Bytes?
-        public var date: String?
+        public var date: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         public var eTag: String?
-        public var lastModified: String?
+        public var lastModified: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         public var encryptionKeySha256: String?
         public var encryptionScope: String?
@@ -4443,9 +4449,9 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply {
 
         public init(
             contentMd5: IETF.RFC.`4648`.Base64.Bytes? = nil,
-            date: String? = nil,
+            date: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             eTag: String? = nil,
-            lastModified: String? = nil,
+            lastModified: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
             encryptionKeySha256: String? = nil,
             encryptionScope: String? = nil,
@@ -4470,9 +4476,9 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply {
 extension MicrosoftAzureStorageBlobContracts.API.Reply {
     public struct UploadBlockBlobHeaders: Hashable, HTTP.Header.Record {
         public var contentMd5: IETF.RFC.`4648`.Base64.Bytes?
-        public var date: String?
+        public var date: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         public var eTag: String?
-        public var lastModified: String?
+        public var lastModified: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         public var contentCrc64: IETF.RFC.`4648`.Base64.Bytes?
         public var encryptionKeySha256: String?
@@ -4484,9 +4490,9 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply {
 
         public init(
             contentMd5: IETF.RFC.`4648`.Base64.Bytes? = nil,
-            date: String? = nil,
+            date: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             eTag: String? = nil,
-            lastModified: String? = nil,
+            lastModified: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
             contentCrc64: IETF.RFC.`4648`.Base64.Bytes? = nil,
             encryptionKeySha256: String? = nil,
@@ -4572,11 +4578,11 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply.UploadPagesFromUrlHeaders
         @Named("Content-MD5")
         public var contentMd5: IETF.RFC.`4648`.Base64.Bytes?
         @Named("Date")
-        public var date: String?
+        public var date: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("ETag")
         public var eTag: String?
         @Named("Last-Modified")
-        public var lastModified: String?
+        public var lastModified: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("x-ms-blob-sequence-number")
         public var blobSequenceNumber: Int64?
         @Named("x-ms-client-request-id")
@@ -4594,9 +4600,9 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply.UploadPagesFromUrlHeaders
 
         public init(
             contentMd5: IETF.RFC.`4648`.Base64.Bytes? = nil,
-            date: String? = nil,
+            date: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             eTag: String? = nil,
-            lastModified: String? = nil,
+            lastModified: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             blobSequenceNumber: Int64? = nil,
             clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
             contentCrc64: IETF.RFC.`4648`.Base64.Bytes? = nil,
@@ -4638,11 +4644,11 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply.ChangeLeaseContainerBlobH
     @Form(keys: .snake, arrays: .repeated)
     public struct Values: Hashable, Sendable, Form.Coded {
         @Named("Date")
-        public var date: String?
+        public var date: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("ETag")
         public var eTag: String?
         @Named("Last-Modified")
-        public var lastModified: String?
+        public var lastModified: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("x-ms-client-request-id")
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         @Named("x-ms-lease-id")
@@ -4651,9 +4657,9 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply.ChangeLeaseContainerBlobH
         public var requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
 
         public init(
-            date: String? = nil,
+            date: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             eTag: String? = nil,
-            lastModified: String? = nil,
+            lastModified: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
             leaseId: String? = nil,
             requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil
@@ -4718,13 +4724,13 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply.FindBlobsByTagsQueryHeade
     @Form(keys: .snake, arrays: .repeated)
     public struct Values: Hashable, Sendable, Form.Coded {
         @Named("Date")
-        public var date: String?
+        public var date: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("x-ms-client-request-id")
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         @Named("x-ms-request-id")
         public var requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
 
-        public init(date: String? = nil, clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil, requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil) {
+        public init(date: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil, clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil, requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil) {
             self.date = date
             self.clientRequestId = clientRequestId
             self.requestId = requestId
@@ -4774,7 +4780,7 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply.StageBlockFromUrlHeaders 
         @Named("Content-MD5")
         public var contentMd5: IETF.RFC.`4648`.Base64.Bytes?
         @Named("Date")
-        public var date: String?
+        public var date: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("x-ms-client-request-id")
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         @Named("x-ms-content-crc64")
@@ -4790,7 +4796,7 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply.StageBlockFromUrlHeaders 
 
         public init(
             contentMd5: IETF.RFC.`4648`.Base64.Bytes? = nil,
-            date: String? = nil,
+            date: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
             contentCrc64: IETF.RFC.`4648`.Base64.Bytes? = nil,
             encryptionKeySha256: String? = nil,
@@ -4828,13 +4834,13 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply.AbortCopyFromUrlHeaders {
     @Form(keys: .snake, arrays: .repeated)
     public struct Values: Hashable, Sendable, Form.Coded {
         @Named("Date")
-        public var date: String?
+        public var date: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("x-ms-client-request-id")
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         @Named("x-ms-request-id")
         public var requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
 
-        public init(date: String? = nil, clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil, requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil) {
+        public init(date: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil, clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil, requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil) {
             self.date = date
             self.clientRequestId = clientRequestId
             self.requestId = requestId
@@ -4945,7 +4951,7 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply.GetAccountInfoContainerBl
     @Form(keys: .snake, arrays: .repeated)
     public struct Values: Hashable, Sendable, Form.Coded {
         @Named("Date")
-        public var date: String?
+        public var date: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("x-ms-account-kind")
         public var accountKind: MicrosoftAzureStorageBlobContracts.API.Reply.GetAccountInfoContainerBlobHeaders.Values.AccountKind?
         @Named("x-ms-client-request-id")
@@ -4958,7 +4964,7 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply.GetAccountInfoContainerBl
         public var skuName: MicrosoftAzureStorageBlobContracts.API.Reply.GetAccountInfoContainerBlobHeaders.Values.SkuName?
 
         public init(
-            date: String? = nil,
+            date: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             accountKind: MicrosoftAzureStorageBlobContracts.API.Reply.GetAccountInfoContainerBlobHeaders.Values.AccountKind? = nil,
             clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
             isHnsEnabled: Bool? = nil,
@@ -4993,11 +4999,11 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply.AcquireLeaseContainerBlob
     @Form(keys: .snake, arrays: .repeated)
     public struct Values: Hashable, Sendable, Form.Coded {
         @Named("Date")
-        public var date: String?
+        public var date: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("ETag")
         public var eTag: String?
         @Named("Last-Modified")
-        public var lastModified: String?
+        public var lastModified: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("x-ms-client-request-id")
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         @Named("x-ms-lease-id")
@@ -5006,9 +5012,9 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply.AcquireLeaseContainerBlob
         public var requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
 
         public init(
-            date: String? = nil,
+            date: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             eTag: String? = nil,
-            lastModified: String? = nil,
+            lastModified: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
             leaseId: String? = nil,
             requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil
@@ -5041,20 +5047,20 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply.ReleaseLeaseContainerBlob
     @Form(keys: .snake, arrays: .repeated)
     public struct Values: Hashable, Sendable, Form.Coded {
         @Named("Date")
-        public var date: String?
+        public var date: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("ETag")
         public var eTag: String?
         @Named("Last-Modified")
-        public var lastModified: String?
+        public var lastModified: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("x-ms-client-request-id")
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         @Named("x-ms-request-id")
         public var requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
 
         public init(
-            date: String? = nil,
+            date: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             eTag: String? = nil,
-            lastModified: String? = nil,
+            lastModified: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
             requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil
         ) {
@@ -5085,11 +5091,11 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply.RenewLeaseContainerBlobHe
     @Form(keys: .snake, arrays: .repeated)
     public struct Values: Hashable, Sendable, Form.Coded {
         @Named("Date")
-        public var date: String?
+        public var date: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("ETag")
         public var eTag: String?
         @Named("Last-Modified")
-        public var lastModified: String?
+        public var lastModified: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("x-ms-client-request-id")
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         @Named("x-ms-lease-id")
@@ -5098,9 +5104,9 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply.RenewLeaseContainerBlobHe
         public var requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
 
         public init(
-            date: String? = nil,
+            date: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             eTag: String? = nil,
-            lastModified: String? = nil,
+            lastModified: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
             leaseId: String? = nil,
             requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil
@@ -5178,11 +5184,11 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply.UploadPagesHeaders {
         @Named("Content-MD5")
         public var contentMd5: IETF.RFC.`4648`.Base64.Bytes?
         @Named("Date")
-        public var date: String?
+        public var date: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("ETag")
         public var eTag: String?
         @Named("Last-Modified")
-        public var lastModified: String?
+        public var lastModified: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("x-ms-blob-sequence-number")
         public var blobSequenceNumber: Int64?
         @Named("x-ms-client-request-id")
@@ -5202,9 +5208,9 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply.UploadPagesHeaders {
 
         public init(
             contentMd5: IETF.RFC.`4648`.Base64.Bytes? = nil,
-            date: String? = nil,
+            date: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             eTag: String? = nil,
-            lastModified: String? = nil,
+            lastModified: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             blobSequenceNumber: Int64? = nil,
             clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
             contentCrc64: IETF.RFC.`4648`.Base64.Bytes? = nil,
@@ -5248,13 +5254,13 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply.DeleteImmutabilityPolicyH
     @Form(keys: .snake, arrays: .repeated)
     public struct Values: Hashable, Sendable, Form.Coded {
         @Named("Date")
-        public var date: String?
+        public var date: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("x-ms-client-request-id")
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         @Named("x-ms-request-id")
         public var requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
 
-        public init(date: String? = nil, clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil, requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil) {
+        public init(date: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil, clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil, requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil) {
             self.date = date
             self.clientRequestId = clientRequestId
             self.requestId = requestId
@@ -5302,11 +5308,11 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply.ClearPagesHeaders {
         @Named("Content-MD5")
         public var contentMd5: IETF.RFC.`4648`.Base64.Bytes?
         @Named("Date")
-        public var date: String?
+        public var date: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("ETag")
         public var eTag: String?
         @Named("Last-Modified")
-        public var lastModified: String?
+        public var lastModified: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("x-ms-blob-sequence-number")
         public var blobSequenceNumber: Int64?
         @Named("x-ms-client-request-id")
@@ -5318,9 +5324,9 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply.ClearPagesHeaders {
 
         public init(
             contentMd5: IETF.RFC.`4648`.Base64.Bytes? = nil,
-            date: String? = nil,
+            date: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             eTag: String? = nil,
-            lastModified: String? = nil,
+            lastModified: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             blobSequenceNumber: Int64? = nil,
             clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
             contentCrc64: IETF.RFC.`4648`.Base64.Bytes? = nil,
@@ -5363,11 +5369,11 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply.GetBlockListHeaders {
     @Form(keys: .snake, arrays: .repeated)
     public struct Values: Hashable, Sendable, Form.Coded {
         @Named("Date")
-        public var date: String?
+        public var date: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("ETag")
         public var eTag: String?
         @Named("Last-Modified")
-        public var lastModified: String?
+        public var lastModified: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("x-ms-blob-content-length")
         public var blobContentLength: Int64?
         @Named("x-ms-client-request-id")
@@ -5376,9 +5382,9 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply.GetBlockListHeaders {
         public var requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
 
         public init(
-            date: String? = nil,
+            date: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             eTag: String? = nil,
-            lastModified: String? = nil,
+            lastModified: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             blobContentLength: Int64? = nil,
             clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
             requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil
@@ -5456,11 +5462,11 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply.AppendBlockFromUrlHeaders
         @Named("Content-MD5")
         public var contentMd5: IETF.RFC.`4648`.Base64.Bytes?
         @Named("Date")
-        public var date: String?
+        public var date: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("ETag")
         public var eTag: String?
         @Named("Last-Modified")
-        public var lastModified: String?
+        public var lastModified: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("x-ms-blob-append-offset")
         public var blobAppendOffset: String?
         @Named("x-ms-blob-committed-block-count")
@@ -5480,9 +5486,9 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply.AppendBlockFromUrlHeaders
 
         public init(
             contentMd5: IETF.RFC.`4648`.Base64.Bytes? = nil,
-            date: String? = nil,
+            date: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             eTag: String? = nil,
-            lastModified: String? = nil,
+            lastModified: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             blobAppendOffset: String? = nil,
             blobCommittedBlockCount: Int32? = nil,
             clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
@@ -5562,7 +5568,7 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply.StageBlockHeaders {
         @Named("Content-MD5")
         public var contentMd5: IETF.RFC.`4648`.Base64.Bytes?
         @Named("Date")
-        public var date: String?
+        public var date: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("x-ms-client-request-id")
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         @Named("x-ms-content-crc64")
@@ -5580,7 +5586,7 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply.StageBlockHeaders {
 
         public init(
             contentMd5: IETF.RFC.`4648`.Base64.Bytes? = nil,
-            date: String? = nil,
+            date: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
             contentCrc64: IETF.RFC.`4648`.Base64.Bytes? = nil,
             encryptionKeySha256: String? = nil,
@@ -5620,20 +5626,20 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply.SetExpiryHeaders {
     @Form(keys: .snake, arrays: .repeated)
     public struct Values: Hashable, Sendable, Form.Coded {
         @Named("Date")
-        public var date: String?
+        public var date: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("ETag")
         public var eTag: String?
         @Named("Last-Modified")
-        public var lastModified: String?
+        public var lastModified: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("x-ms-client-request-id")
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         @Named("x-ms-request-id")
         public var requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
 
         public init(
-            date: String? = nil,
+            date: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             eTag: String? = nil,
-            lastModified: String? = nil,
+            lastModified: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
             requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil
         ) {
@@ -5704,21 +5710,21 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply.SetImmutabilityPolicyHead
     @Form(keys: .snake, arrays: .repeated)
     public struct Values: Hashable, Sendable, Form.Coded {
         @Named("Date")
-        public var date: String?
+        public var date: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("x-ms-client-request-id")
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         @Named("x-ms-immutability-policy-mode")
         public var immutabilityPolicyMode: MicrosoftAzureStorageBlobContracts.API.Reply.SetImmutabilityPolicyHeaders.Values.ImmutabilityPolicyMode?
         @Named("x-ms-immutability-policy-until-date")
-        public var immutabilityPolicyUntilDate: String?
+        public var immutabilityPolicyUntilDate: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("x-ms-request-id")
         public var requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
 
         public init(
-            date: String? = nil,
+            date: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
             immutabilityPolicyMode: MicrosoftAzureStorageBlobContracts.API.Reply.SetImmutabilityPolicyHeaders.Values.ImmutabilityPolicyMode? = nil,
-            immutabilityPolicyUntilDate: String? = nil,
+            immutabilityPolicyUntilDate: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil
         ) {
             self.date = date
@@ -5791,11 +5797,11 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply.CopyIncrementalHeaders {
     @Form(keys: .snake, arrays: .repeated)
     public struct Values: Hashable, Sendable, Form.Coded {
         @Named("Date")
-        public var date: String?
+        public var date: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("ETag")
         public var eTag: String?
         @Named("Last-Modified")
-        public var lastModified: String?
+        public var lastModified: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("x-ms-client-request-id")
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         @Named("x-ms-copy-id")
@@ -5806,9 +5812,9 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply.CopyIncrementalHeaders {
         public var requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
 
         public init(
-            date: String? = nil,
+            date: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             eTag: String? = nil,
-            lastModified: String? = nil,
+            lastModified: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
             copyId: String? = nil,
             copyStatus: MicrosoftAzureStorageBlobContracts.API.Reply.CopyIncrementalHeaders.Values.CopyStatus? = nil,
@@ -5843,11 +5849,11 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply.ChangeLeaseContainerQuery
     @Form(keys: .snake, arrays: .repeated)
     public struct Values: Hashable, Sendable, Form.Coded {
         @Named("Date")
-        public var date: String?
+        public var date: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("ETag")
         public var eTag: String?
         @Named("Last-Modified")
-        public var lastModified: String?
+        public var lastModified: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("x-ms-client-request-id")
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         @Named("x-ms-lease-id")
@@ -5856,9 +5862,9 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply.ChangeLeaseContainerQuery
         public var requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
 
         public init(
-            date: String? = nil,
+            date: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             eTag: String? = nil,
-            lastModified: String? = nil,
+            lastModified: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
             leaseId: String? = nil,
             requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil
@@ -5891,11 +5897,11 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply.AcquireLeaseContainerQuer
     @Form(keys: .snake, arrays: .repeated)
     public struct Values: Hashable, Sendable, Form.Coded {
         @Named("Date")
-        public var date: String?
+        public var date: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("ETag")
         public var eTag: String?
         @Named("Last-Modified")
-        public var lastModified: String?
+        public var lastModified: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("x-ms-client-request-id")
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         @Named("x-ms-lease-id")
@@ -5904,9 +5910,9 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply.AcquireLeaseContainerQuer
         public var requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
 
         public init(
-            date: String? = nil,
+            date: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             eTag: String? = nil,
-            lastModified: String? = nil,
+            lastModified: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
             leaseId: String? = nil,
             requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil
@@ -5939,20 +5945,20 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply.ReleaseLeaseContainerQuer
     @Form(keys: .snake, arrays: .repeated)
     public struct Values: Hashable, Sendable, Form.Coded {
         @Named("Date")
-        public var date: String?
+        public var date: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("ETag")
         public var eTag: String?
         @Named("Last-Modified")
-        public var lastModified: String?
+        public var lastModified: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("x-ms-client-request-id")
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         @Named("x-ms-request-id")
         public var requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
 
         public init(
-            date: String? = nil,
+            date: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             eTag: String? = nil,
-            lastModified: String? = nil,
+            lastModified: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
             requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil
         ) {
@@ -5983,11 +5989,11 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply.RenewLeaseContainerQueryH
     @Form(keys: .snake, arrays: .repeated)
     public struct Values: Hashable, Sendable, Form.Coded {
         @Named("Date")
-        public var date: String?
+        public var date: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("ETag")
         public var eTag: String?
         @Named("Last-Modified")
-        public var lastModified: String?
+        public var lastModified: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("x-ms-client-request-id")
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         @Named("x-ms-lease-id")
@@ -5996,9 +6002,9 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply.RenewLeaseContainerQueryH
         public var requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
 
         public init(
-            date: String? = nil,
+            date: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             eTag: String? = nil,
-            lastModified: String? = nil,
+            lastModified: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
             leaseId: String? = nil,
             requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil
@@ -6031,11 +6037,11 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply.BreakLeaseContainerQueryH
     @Form(keys: .snake, arrays: .repeated)
     public struct Values: Hashable, Sendable, Form.Coded {
         @Named("Date")
-        public var date: String?
+        public var date: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("ETag")
         public var eTag: String?
         @Named("Last-Modified")
-        public var lastModified: String?
+        public var lastModified: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("x-ms-client-request-id")
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         @Named("x-ms-lease-time")
@@ -6044,9 +6050,9 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply.BreakLeaseContainerQueryH
         public var requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
 
         public init(
-            date: String? = nil,
+            date: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             eTag: String? = nil,
-            lastModified: String? = nil,
+            lastModified: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
             leaseTime: Int32? = nil,
             requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil
@@ -6079,11 +6085,11 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply.BreakLeaseContainerBlobHe
     @Form(keys: .snake, arrays: .repeated)
     public struct Values: Hashable, Sendable, Form.Coded {
         @Named("Date")
-        public var date: String?
+        public var date: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("ETag")
         public var eTag: String?
         @Named("Last-Modified")
-        public var lastModified: String?
+        public var lastModified: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("x-ms-client-request-id")
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         @Named("x-ms-lease-time")
@@ -6092,9 +6098,9 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply.BreakLeaseContainerBlobHe
         public var requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
 
         public init(
-            date: String? = nil,
+            date: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             eTag: String? = nil,
-            lastModified: String? = nil,
+            lastModified: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
             leaseTime: Int32? = nil,
             requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil
@@ -6127,13 +6133,13 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply.ListContainersHeaders {
     @Form(keys: .snake, arrays: .repeated)
     public struct Values: Hashable, Sendable, Form.Coded {
         @Named("Date")
-        public var date: String?
+        public var date: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("x-ms-client-request-id")
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         @Named("x-ms-request-id")
         public var requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
 
-        public init(date: String? = nil, clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil, requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil) {
+        public init(date: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil, clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil, requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil) {
             self.date = date
             self.clientRequestId = clientRequestId
             self.requestId = requestId
@@ -6159,7 +6165,7 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply.SetLegalHoldHeaders {
     @Form(keys: .snake, arrays: .repeated)
     public struct Values: Hashable, Sendable, Form.Coded {
         @Named("Date")
-        public var date: String?
+        public var date: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("x-ms-client-request-id")
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         @Named("x-ms-legal-hold")
@@ -6167,7 +6173,12 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply.SetLegalHoldHeaders {
         @Named("x-ms-request-id")
         public var requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
 
-        public init(date: String? = nil, clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil, legalHold: Bool? = nil, requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil) {
+        public init(
+            date: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
+            clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
+            legalHold: Bool? = nil,
+            requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil
+        ) {
             self.date = date
             self.clientRequestId = clientRequestId
             self.legalHold = legalHold
@@ -6201,11 +6212,11 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply.ResizeHeaders {
     @Form(keys: .snake, arrays: .repeated)
     public struct Values: Hashable, Sendable, Form.Coded {
         @Named("Date")
-        public var date: String?
+        public var date: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("ETag")
         public var eTag: String?
         @Named("Last-Modified")
-        public var lastModified: String?
+        public var lastModified: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("x-ms-blob-sequence-number")
         public var blobSequenceNumber: Int64?
         @Named("x-ms-client-request-id")
@@ -6214,9 +6225,9 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply.ResizeHeaders {
         public var requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
 
         public init(
-            date: String? = nil,
+            date: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             eTag: String? = nil,
-            lastModified: String? = nil,
+            lastModified: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             blobSequenceNumber: Int64? = nil,
             clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
             requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil
@@ -6256,11 +6267,11 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply.SetSequenceNumberHeaders 
     @Form(keys: .snake, arrays: .repeated)
     public struct Values: Hashable, Sendable, Form.Coded {
         @Named("Date")
-        public var date: String?
+        public var date: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("ETag")
         public var eTag: String?
         @Named("Last-Modified")
-        public var lastModified: String?
+        public var lastModified: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("x-ms-blob-sequence-number")
         public var blobSequenceNumber: Int64?
         @Named("x-ms-client-request-id")
@@ -6269,9 +6280,9 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply.SetSequenceNumberHeaders 
         public var requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
 
         public init(
-            date: String? = nil,
+            date: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             eTag: String? = nil,
-            lastModified: String? = nil,
+            lastModified: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             blobSequenceNumber: Int64? = nil,
             clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
             requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil
@@ -6304,13 +6315,13 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply.SetTierHeaders {
     @Form(keys: .snake, arrays: .repeated)
     public struct Values: Hashable, Sendable, Form.Coded {
         @Named("Date")
-        public var date: String?
+        public var date: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("x-ms-client-request-id")
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         @Named("x-ms-request-id")
         public var requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
 
-        public init(date: String? = nil, clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil, requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil) {
+        public init(date: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil, clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil, requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil) {
             self.date = date
             self.clientRequestId = clientRequestId
             self.requestId = requestId
@@ -6771,15 +6782,15 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply.GetLayoutHeaders {
         @Named("Content-MD5")
         public var contentMd5: IETF.RFC.`4648`.Base64.Bytes?
         @Named("Date")
-        public var date: String?
+        public var date: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("ETag")
         public var eTag: String?
         @Named("Last-Modified")
-        public var lastModified: String?
+        public var lastModified: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("x-ms-access-tier")
         public var accessTier: String?
         @Named("x-ms-access-tier-change-time")
-        public var accessTierChangeTime: String?
+        public var accessTierChangeTime: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("x-ms-access-tier-inferred")
         public var accessTierInferred: Bool?
         @Named("x-ms-archive-status")
@@ -6795,7 +6806,7 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply.GetLayoutHeaders {
         @Named("x-ms-blob-content-type")
         public var blobContentType: String?
         @Named("x-ms-blob-creation-time")
-        public var blobCreationTime: String?
+        public var blobCreationTime: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("x-ms-blob-sealed")
         public var blobSealed: Bool?
         @Named("x-ms-blob-sequence-number")
@@ -6805,7 +6816,7 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply.GetLayoutHeaders {
         @Named("x-ms-client-request-id")
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         @Named("x-ms-copy-completion-time")
-        public var copyCompletionTime: String?
+        public var copyCompletionTime: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("x-ms-copy-destination-snapshot")
         public var copyDestinationSnapshot: String?
         @Named("x-ms-copy-id")
@@ -6819,23 +6830,23 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply.GetLayoutHeaders {
         @Named("x-ms-copy-status-description")
         public var copyStatusDescription: String?
         @Named("x-ms-creation-time")
-        public var creationTime: String?
+        public var creationTime: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("x-ms-encryption-key-sha256")
         public var encryptionKeySha256: String?
         @Named("x-ms-encryption-scope")
         public var encryptionScope: String?
         @Named("x-ms-expiry-time")
-        public var expiryTime: String?
+        public var expiryTime: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("x-ms-immutability-policy-mode")
         public var immutabilityPolicyMode: MicrosoftAzureStorageBlobContracts.API.Reply.GetLayoutHeaders.Values.ImmutabilityPolicyMode?
         @Named("x-ms-immutability-policy-until-date")
-        public var immutabilityPolicyUntilDate: String?
+        public var immutabilityPolicyUntilDate: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("x-ms-incremental-copy")
         public var incrementalCopy: Bool?
         @Named("x-ms-is-current-version")
         public var isCurrentVersion: Bool?
         @Named("x-ms-last-access-time")
-        public var lastAccessTime: String?
+        public var lastAccessTime: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("x-ms-lease-duration")
         public var leaseDuration: MicrosoftAzureStorageBlobContracts.API.Reply.GetLayoutHeaders.Values.LeaseDuration?
         @Named("x-ms-lease-state")
@@ -6868,11 +6879,11 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply.GetLayoutHeaders {
             contentLanguage: String? = nil,
             contentLength: Int64? = nil,
             contentMd5: IETF.RFC.`4648`.Base64.Bytes? = nil,
-            date: String? = nil,
+            date: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             eTag: String? = nil,
-            lastModified: String? = nil,
+            lastModified: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             accessTier: String? = nil,
-            accessTierChangeTime: String? = nil,
+            accessTierChangeTime: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             accessTierInferred: Bool? = nil,
             archiveStatus: MicrosoftAzureStorageBlobContracts.API.Reply.GetLayoutHeaders.Values.ArchiveStatus? = nil,
             blobCommittedBlockCount: Int32? = nil,
@@ -6880,27 +6891,27 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply.GetLayoutHeaders {
             blobContentLength: Int64? = nil,
             blobContentMd5: IETF.RFC.`4648`.Base64.Bytes? = nil,
             blobContentType: String? = nil,
-            blobCreationTime: String? = nil,
+            blobCreationTime: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             blobSealed: Bool? = nil,
             blobSequenceNumber: Int64? = nil,
             blobType: MicrosoftAzureStorageBlobContracts.API.Reply.GetLayoutHeaders.Values.BlobType? = nil,
             clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
-            copyCompletionTime: String? = nil,
+            copyCompletionTime: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             copyDestinationSnapshot: String? = nil,
             copyId: String? = nil,
             copyProgress: String? = nil,
             copySource: String? = nil,
             copyStatus: MicrosoftAzureStorageBlobContracts.API.Reply.GetLayoutHeaders.Values.CopyStatus? = nil,
             copyStatusDescription: String? = nil,
-            creationTime: String? = nil,
+            creationTime: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             encryptionKeySha256: String? = nil,
             encryptionScope: String? = nil,
-            expiryTime: String? = nil,
+            expiryTime: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             immutabilityPolicyMode: MicrosoftAzureStorageBlobContracts.API.Reply.GetLayoutHeaders.Values.ImmutabilityPolicyMode? = nil,
-            immutabilityPolicyUntilDate: String? = nil,
+            immutabilityPolicyUntilDate: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             incrementalCopy: Bool? = nil,
             isCurrentVersion: Bool? = nil,
-            lastAccessTime: String? = nil,
+            lastAccessTime: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             leaseDuration: MicrosoftAzureStorageBlobContracts.API.Reply.GetLayoutHeaders.Values.LeaseDuration? = nil,
             leaseState: MicrosoftAzureStorageBlobContracts.API.Reply.GetLayoutHeaders.Values.LeaseState? = nil,
             leaseStatus: MicrosoftAzureStorageBlobContracts.API.Reply.GetLayoutHeaders.Values.LeaseStatus? = nil,
@@ -6993,11 +7004,11 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply.GetPageRangesHeaders {
     @Form(keys: .snake, arrays: .repeated)
     public struct Values: Hashable, Sendable, Form.Coded {
         @Named("Date")
-        public var date: String?
+        public var date: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("ETag")
         public var eTag: String?
         @Named("Last-Modified")
-        public var lastModified: String?
+        public var lastModified: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("x-ms-blob-content-length")
         public var blobContentLength: Int64?
         @Named("x-ms-client-request-id")
@@ -7006,9 +7017,9 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply.GetPageRangesHeaders {
         public var requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
 
         public init(
-            date: String? = nil,
+            date: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             eTag: String? = nil,
-            lastModified: String? = nil,
+            lastModified: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             blobContentLength: Int64? = nil,
             clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
             requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil
@@ -7089,11 +7100,11 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply.AppendBlockHeaders {
         @Named("Content-MD5")
         public var contentMd5: IETF.RFC.`4648`.Base64.Bytes?
         @Named("Date")
-        public var date: String?
+        public var date: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("ETag")
         public var eTag: String?
         @Named("Last-Modified")
-        public var lastModified: String?
+        public var lastModified: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("x-ms-blob-append-offset")
         public var blobAppendOffset: String?
         @Named("x-ms-blob-committed-block-count")
@@ -7115,9 +7126,9 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply.AppendBlockHeaders {
 
         public init(
             contentMd5: IETF.RFC.`4648`.Base64.Bytes? = nil,
-            date: String? = nil,
+            date: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             eTag: String? = nil,
-            lastModified: String? = nil,
+            lastModified: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             blobAppendOffset: String? = nil,
             blobCommittedBlockCount: Int32? = nil,
             clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
@@ -7205,11 +7216,11 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply.CommitBlockListHeaders {
         @Named("Content-MD5")
         public var contentMd5: IETF.RFC.`4648`.Base64.Bytes?
         @Named("Date")
-        public var date: String?
+        public var date: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("ETag")
         public var eTag: String?
         @Named("Last-Modified")
-        public var lastModified: String?
+        public var lastModified: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("x-ms-client-request-id")
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         @Named("x-ms-content-crc64")
@@ -7227,9 +7238,9 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply.CommitBlockListHeaders {
 
         public init(
             contentMd5: IETF.RFC.`4648`.Base64.Bytes? = nil,
-            date: String? = nil,
+            date: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             eTag: String? = nil,
-            lastModified: String? = nil,
+            lastModified: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
             contentCrc64: IETF.RFC.`4648`.Base64.Bytes? = nil,
             encryptionKeySha256: String? = nil,
@@ -7295,11 +7306,11 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply.SetMetadataContainerBlobH
     @Form(keys: .snake, arrays: .repeated)
     public struct Values: Hashable, Sendable, Form.Coded {
         @Named("Date")
-        public var date: String?
+        public var date: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("ETag")
         public var eTag: String?
         @Named("Last-Modified")
-        public var lastModified: String?
+        public var lastModified: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("x-ms-client-request-id")
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         @Named("x-ms-encryption-key-sha256")
@@ -7314,9 +7325,9 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply.SetMetadataContainerBlobH
         public var versionId: String?
 
         public init(
-            date: String? = nil,
+            date: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             eTag: String? = nil,
-            lastModified: String? = nil,
+            lastModified: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
             encryptionKeySha256: String? = nil,
             encryptionScope: String? = nil,
@@ -7632,11 +7643,11 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply.QueryHeaders {
         @Named("Content-Range")
         public var contentRange: String?
         @Named("Date")
-        public var date: String?
+        public var date: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("ETag")
         public var eTag: String?
         @Named("Last-Modified")
-        public var lastModified: String?
+        public var lastModified: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("x-ms-blob-committed-block-count")
         public var blobCommittedBlockCount: Int32?
         @Named("x-ms-blob-content-md5")
@@ -7650,7 +7661,7 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply.QueryHeaders {
         @Named("x-ms-content-crc64")
         public var contentCrc64: IETF.RFC.`4648`.Base64.Bytes?
         @Named("x-ms-copy-completion-time")
-        public var copyCompletionTime: String?
+        public var copyCompletionTime: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("x-ms-copy-id")
         public var copyId: String?
         @Named("x-ms-copy-progress")
@@ -7685,16 +7696,16 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply.QueryHeaders {
             contentLength: Int64? = nil,
             contentMd5: IETF.RFC.`4648`.Base64.Bytes? = nil,
             contentRange: String? = nil,
-            date: String? = nil,
+            date: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             eTag: String? = nil,
-            lastModified: String? = nil,
+            lastModified: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             blobCommittedBlockCount: Int32? = nil,
             blobContentMd5: IETF.RFC.`4648`.Base64.Bytes? = nil,
             blobSequenceNumber: Int64? = nil,
             blobType: MicrosoftAzureStorageBlobContracts.API.Reply.QueryHeaders.Values.BlobType? = nil,
             clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
             contentCrc64: IETF.RFC.`4648`.Base64.Bytes? = nil,
-            copyCompletionTime: String? = nil,
+            copyCompletionTime: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             copyId: String? = nil,
             copyProgress: String? = nil,
             copySource: String? = nil,
@@ -7767,11 +7778,11 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply.SetPropertiesContainerHea
     @Form(keys: .snake, arrays: .repeated)
     public struct Values: Hashable, Sendable, Form.Coded {
         @Named("Date")
-        public var date: String?
+        public var date: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("ETag")
         public var eTag: String?
         @Named("Last-Modified")
-        public var lastModified: String?
+        public var lastModified: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("x-ms-blob-sequence-number")
         public var blobSequenceNumber: Int64?
         @Named("x-ms-client-request-id")
@@ -7780,9 +7791,9 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply.SetPropertiesContainerHea
         public var requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
 
         public init(
-            date: String? = nil,
+            date: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             eTag: String? = nil,
-            lastModified: String? = nil,
+            lastModified: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             blobSequenceNumber: Int64? = nil,
             clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
             requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil
@@ -7815,11 +7826,11 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply.SealHeaders {
     @Form(keys: .snake, arrays: .repeated)
     public struct Values: Hashable, Sendable, Form.Coded {
         @Named("Date")
-        public var date: String?
+        public var date: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("ETag")
         public var eTag: String?
         @Named("Last-Modified")
-        public var lastModified: String?
+        public var lastModified: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("x-ms-blob-sealed")
         public var blobSealed: Bool?
         @Named("x-ms-client-request-id")
@@ -7828,9 +7839,9 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply.SealHeaders {
         public var requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
 
         public init(
-            date: String? = nil,
+            date: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             eTag: String? = nil,
-            lastModified: String? = nil,
+            lastModified: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             blobSealed: Bool? = nil,
             clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
             requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil
@@ -7870,11 +7881,11 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply.GetPageRangesDiffHeaders 
     @Form(keys: .snake, arrays: .repeated)
     public struct Values: Hashable, Sendable, Form.Coded {
         @Named("Date")
-        public var date: String?
+        public var date: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("ETag")
         public var eTag: String?
         @Named("Last-Modified")
-        public var lastModified: String?
+        public var lastModified: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("x-ms-blob-content-length")
         public var blobContentLength: Int64?
         @Named("x-ms-client-request-id")
@@ -7883,9 +7894,9 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply.GetPageRangesDiffHeaders 
         public var requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
 
         public init(
-            date: String? = nil,
+            date: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             eTag: String? = nil,
-            lastModified: String? = nil,
+            lastModified: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             blobContentLength: Int64? = nil,
             clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
             requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil
@@ -7938,11 +7949,11 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply.CreateSnapshotHeaders {
     @Form(keys: .snake, arrays: .repeated)
     public struct Values: Hashable, Sendable, Form.Coded {
         @Named("Date")
-        public var date: String?
+        public var date: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("ETag")
         public var eTag: String?
         @Named("Last-Modified")
-        public var lastModified: String?
+        public var lastModified: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("x-ms-client-request-id")
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         @Named("x-ms-request-id")
@@ -7955,9 +7966,9 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply.CreateSnapshotHeaders {
         public var versionId: String?
 
         public init(
-            date: String? = nil,
+            date: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             eTag: String? = nil,
-            lastModified: String? = nil,
+            lastModified: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
             requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
             requestServerEncrypted: Bool? = nil,
@@ -7994,13 +8005,13 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply.SetTagsHeaders {
     @Form(keys: .snake, arrays: .repeated)
     public struct Values: Hashable, Sendable, Form.Coded {
         @Named("Date")
-        public var date: String?
+        public var date: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("x-ms-client-request-id")
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         @Named("x-ms-request-id")
         public var requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
 
-        public init(date: String? = nil, clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil, requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil) {
+        public init(date: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil, clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil, requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil) {
             self.date = date
             self.clientRequestId = clientRequestId
             self.requestId = requestId
@@ -8026,13 +8037,13 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply.UndeleteHeaders {
     @Form(keys: .snake, arrays: .repeated)
     public struct Values: Hashable, Sendable, Form.Coded {
         @Named("Date")
-        public var date: String?
+        public var date: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("x-ms-client-request-id")
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         @Named("x-ms-request-id")
         public var requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
 
-        public init(date: String? = nil, clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil, requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil) {
+        public init(date: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil, clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil, requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil) {
             self.date = date
             self.clientRequestId = clientRequestId
             self.requestId = requestId
@@ -8143,7 +8154,7 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply.GetAccountInfoQueryHeader
     @Form(keys: .snake, arrays: .repeated)
     public struct Values: Hashable, Sendable, Form.Coded {
         @Named("Date")
-        public var date: String?
+        public var date: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("x-ms-account-kind")
         public var accountKind: MicrosoftAzureStorageBlobContracts.API.Reply.GetAccountInfoQueryHeaders.Values.AccountKind?
         @Named("x-ms-client-request-id")
@@ -8156,7 +8167,7 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply.GetAccountInfoQueryHeader
         public var skuName: MicrosoftAzureStorageBlobContracts.API.Reply.GetAccountInfoQueryHeaders.Values.SkuName?
 
         public init(
-            date: String? = nil,
+            date: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             accountKind: MicrosoftAzureStorageBlobContracts.API.Reply.GetAccountInfoQueryHeaders.Values.AccountKind? = nil,
             clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
             isHnsEnabled: Bool? = nil,
@@ -8191,13 +8202,13 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply.GetTagsHeaders {
     @Form(keys: .snake, arrays: .repeated)
     public struct Values: Hashable, Sendable, Form.Coded {
         @Named("Date")
-        public var date: String?
+        public var date: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("x-ms-client-request-id")
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         @Named("x-ms-request-id")
         public var requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
 
-        public init(date: String? = nil, clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil, requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil) {
+        public init(date: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil, clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil, requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil) {
             self.date = date
             self.clientRequestId = clientRequestId
             self.requestId = requestId
@@ -8223,13 +8234,13 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply.ListBlobsByHierarchyArrow
     @Form(keys: .snake, arrays: .repeated)
     public struct Values: Hashable, Sendable, Form.Coded {
         @Named("Date")
-        public var date: String?
+        public var date: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("x-ms-client-request-id")
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         @Named("x-ms-request-id")
         public var requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
 
-        public init(date: String? = nil, clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil, requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil) {
+        public init(date: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil, clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil, requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil) {
             self.date = date
             self.clientRequestId = clientRequestId
             self.requestId = requestId
@@ -8255,13 +8266,13 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply.RenameHeaders {
     @Form(keys: .snake, arrays: .repeated)
     public struct Values: Hashable, Sendable, Form.Coded {
         @Named("Date")
-        public var date: String?
+        public var date: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("x-ms-client-request-id")
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         @Named("x-ms-request-id")
         public var requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
 
-        public init(date: String? = nil, clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil, requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil) {
+        public init(date: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil, clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil, requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil) {
             self.date = date
             self.clientRequestId = clientRequestId
             self.requestId = requestId
@@ -8287,13 +8298,13 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply.DeleteContainerQueryHeade
     @Form(keys: .snake, arrays: .repeated)
     public struct Values: Hashable, Sendable, Form.Coded {
         @Named("Date")
-        public var date: String?
+        public var date: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("x-ms-client-request-id")
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         @Named("x-ms-request-id")
         public var requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
 
-        public init(date: String? = nil, clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil, requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil) {
+        public init(date: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil, clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil, requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil) {
             self.date = date
             self.clientRequestId = clientRequestId
             self.requestId = requestId
@@ -8319,13 +8330,13 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply.ListBlobsArrowHeaders {
     @Form(keys: .snake, arrays: .repeated)
     public struct Values: Hashable, Sendable, Form.Coded {
         @Named("Date")
-        public var date: String?
+        public var date: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("x-ms-client-request-id")
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         @Named("x-ms-request-id")
         public var requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
 
-        public init(date: String? = nil, clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil, requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil) {
+        public init(date: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil, clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil, requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil) {
             self.date = date
             self.clientRequestId = clientRequestId
             self.requestId = requestId
@@ -8351,20 +8362,20 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply.SetAccessPolicyHeaders {
     @Form(keys: .snake, arrays: .repeated)
     public struct Values: Hashable, Sendable, Form.Coded {
         @Named("Date")
-        public var date: String?
+        public var date: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("ETag")
         public var eTag: String?
         @Named("Last-Modified")
-        public var lastModified: String?
+        public var lastModified: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("x-ms-client-request-id")
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         @Named("x-ms-request-id")
         public var requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
 
         public init(
-            date: String? = nil,
+            date: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             eTag: String? = nil,
-            lastModified: String? = nil,
+            lastModified: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
             requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil
         ) {
@@ -8424,13 +8435,13 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply.FindBlobsByTagsContainerH
     @Form(keys: .snake, arrays: .repeated)
     public struct Values: Hashable, Sendable, Form.Coded {
         @Named("Date")
-        public var date: String?
+        public var date: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("x-ms-client-request-id")
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         @Named("x-ms-request-id")
         public var requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
 
-        public init(date: String? = nil, clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil, requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil) {
+        public init(date: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil, clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil, requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil) {
             self.date = date
             self.clientRequestId = clientRequestId
             self.requestId = requestId
@@ -8456,13 +8467,13 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply.ListBlobsByHierarchyHeade
     @Form(keys: .snake, arrays: .repeated)
     public struct Values: Hashable, Sendable, Form.Coded {
         @Named("Date")
-        public var date: String?
+        public var date: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("x-ms-client-request-id")
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         @Named("x-ms-request-id")
         public var requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
 
-        public init(date: String? = nil, clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil, requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil) {
+        public init(date: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil, clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil, requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil) {
             self.date = date
             self.clientRequestId = clientRequestId
             self.requestId = requestId
@@ -8524,11 +8535,11 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply.GetAccessPolicyHeaders {
     @Form(keys: .snake, arrays: .repeated)
     public struct Values: Hashable, Sendable, Form.Coded {
         @Named("Date")
-        public var date: String?
+        public var date: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("ETag")
         public var eTag: String?
         @Named("Last-Modified")
-        public var lastModified: String?
+        public var lastModified: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("x-ms-blob-public-access")
         public var blobPublicAccess: MicrosoftAzureStorageBlobContracts.API.Reply.GetAccessPolicyHeaders.Values.BlobPublicAccess?
         @Named("x-ms-client-request-id")
@@ -8537,9 +8548,9 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply.GetAccessPolicyHeaders {
         public var requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
 
         public init(
-            date: String? = nil,
+            date: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             eTag: String? = nil,
-            lastModified: String? = nil,
+            lastModified: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             blobPublicAccess: MicrosoftAzureStorageBlobContracts.API.Reply.GetAccessPolicyHeaders.Values.BlobPublicAccess? = nil,
             clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
             requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil
@@ -8572,13 +8583,13 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply.ListBlobsHeaders {
     @Form(keys: .snake, arrays: .repeated)
     public struct Values: Hashable, Sendable, Form.Coded {
         @Named("Date")
-        public var date: String?
+        public var date: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("x-ms-client-request-id")
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         @Named("x-ms-request-id")
         public var requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
 
-        public init(date: String? = nil, clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil, requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil) {
+        public init(date: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil, clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil, requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil) {
             self.date = date
             self.clientRequestId = clientRequestId
             self.requestId = requestId
@@ -8689,7 +8700,7 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply.GetAccountInfoContainerQu
     @Form(keys: .snake, arrays: .repeated)
     public struct Values: Hashable, Sendable, Form.Coded {
         @Named("Date")
-        public var date: String?
+        public var date: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("x-ms-account-kind")
         public var accountKind: MicrosoftAzureStorageBlobContracts.API.Reply.GetAccountInfoContainerQueryHeaders.Values.AccountKind?
         @Named("x-ms-client-request-id")
@@ -8702,7 +8713,7 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply.GetAccountInfoContainerQu
         public var skuName: MicrosoftAzureStorageBlobContracts.API.Reply.GetAccountInfoContainerQueryHeaders.Values.SkuName?
 
         public init(
-            date: String? = nil,
+            date: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             accountKind: MicrosoftAzureStorageBlobContracts.API.Reply.GetAccountInfoContainerQueryHeaders.Values.AccountKind? = nil,
             clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
             isHnsEnabled: Bool? = nil,
@@ -8737,20 +8748,20 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply.SetMetadataContainerQuery
     @Form(keys: .snake, arrays: .repeated)
     public struct Values: Hashable, Sendable, Form.Coded {
         @Named("Date")
-        public var date: String?
+        public var date: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("ETag")
         public var eTag: String?
         @Named("Last-Modified")
-        public var lastModified: String?
+        public var lastModified: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("x-ms-client-request-id")
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         @Named("x-ms-request-id")
         public var requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
 
         public init(
-            date: String? = nil,
+            date: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             eTag: String? = nil,
-            lastModified: String? = nil,
+            lastModified: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
             requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil
         ) {
@@ -8781,13 +8792,13 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply.RestoreHeaders {
     @Form(keys: .snake, arrays: .repeated)
     public struct Values: Hashable, Sendable, Form.Coded {
         @Named("Date")
-        public var date: String?
+        public var date: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("x-ms-client-request-id")
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         @Named("x-ms-request-id")
         public var requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
 
-        public init(date: String? = nil, clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil, requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil) {
+        public init(date: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil, clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil, requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil) {
             self.date = date
             self.clientRequestId = clientRequestId
             self.requestId = requestId
@@ -8813,13 +8824,13 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply.CreateSessionHeaders {
     @Form(keys: .snake, arrays: .repeated)
     public struct Values: Hashable, Sendable, Form.Coded {
         @Named("Date")
-        public var date: String?
+        public var date: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("x-ms-client-request-id")
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         @Named("x-ms-request-id")
         public var requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
 
-        public init(date: String? = nil, clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil, requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil) {
+        public init(date: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil, clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil, requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil) {
             self.date = date
             self.clientRequestId = clientRequestId
             self.requestId = requestId
@@ -8845,20 +8856,20 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply.CreateHeaders {
     @Form(keys: .snake, arrays: .repeated)
     public struct Values: Hashable, Sendable, Form.Coded {
         @Named("Date")
-        public var date: String?
+        public var date: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("ETag")
         public var eTag: String?
         @Named("Last-Modified")
-        public var lastModified: String?
+        public var lastModified: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("x-ms-client-request-id")
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         @Named("x-ms-request-id")
         public var requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
 
         public init(
-            date: String? = nil,
+            date: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             eTag: String? = nil,
-            lastModified: String? = nil,
+            lastModified: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
             requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil
         ) {
@@ -8889,13 +8900,13 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply.GetPropertiesQueryHeaders
     @Form(keys: .snake, arrays: .repeated)
     public struct Values: Hashable, Sendable, Form.Coded {
         @Named("Date")
-        public var date: String?
+        public var date: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("x-ms-client-request-id")
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         @Named("x-ms-request-id")
         public var requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
 
-        public init(date: String? = nil, clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil, requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil) {
+        public init(date: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil, clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil, requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil) {
             self.date = date
             self.clientRequestId = clientRequestId
             self.requestId = requestId
@@ -8921,13 +8932,13 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply.SetPropertiesQueryHeaders
     @Form(keys: .snake, arrays: .repeated)
     public struct Values: Hashable, Sendable, Form.Coded {
         @Named("Date")
-        public var date: String?
+        public var date: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("x-ms-client-request-id")
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         @Named("x-ms-request-id")
         public var requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
 
-        public init(date: String? = nil, clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil, requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil) {
+        public init(date: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil, clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil, requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil) {
             self.date = date
             self.clientRequestId = clientRequestId
             self.requestId = requestId
@@ -8953,13 +8964,13 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply.GetStatisticsHeaders {
     @Form(keys: .snake, arrays: .repeated)
     public struct Values: Hashable, Sendable, Form.Coded {
         @Named("Date")
-        public var date: String?
+        public var date: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("x-ms-client-request-id")
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         @Named("x-ms-request-id")
         public var requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
 
-        public init(date: String? = nil, clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil, requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil) {
+        public init(date: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil, clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil, requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil) {
             self.date = date
             self.clientRequestId = clientRequestId
             self.requestId = requestId
@@ -8985,13 +8996,13 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply.GetUserDelegationKeyHeade
     @Form(keys: .snake, arrays: .repeated)
     public struct Values: Hashable, Sendable, Form.Coded {
         @Named("Date")
-        public var date: String?
+        public var date: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("x-ms-client-request-id")
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         @Named("x-ms-request-id")
         public var requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
 
-        public init(date: String? = nil, clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil, requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil) {
+        public init(date: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil, clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil, requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil) {
             self.date = date
             self.clientRequestId = clientRequestId
             self.requestId = requestId
@@ -9192,11 +9203,11 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply.GetPropertiesContainerQue
     @Form(keys: .snake, arrays: .repeated)
     public struct Values: Hashable, Sendable, Form.Coded {
         @Named("Date")
-        public var date: String?
+        public var date: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("ETag")
         public var eTag: String?
         @Named("Last-Modified")
-        public var lastModified: String?
+        public var lastModified: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("x-ms-blob-public-access")
         public var blobPublicAccess: MicrosoftAzureStorageBlobContracts.API.Reply.GetPropertiesContainerQueryHeaders.Values.BlobPublicAccess?
         @Named("x-ms-client-request-id")
@@ -9221,9 +9232,9 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply.GetPropertiesContainerQue
         public var requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
 
         public init(
-            date: String? = nil,
+            date: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             eTag: String? = nil,
-            lastModified: String? = nil,
+            lastModified: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             blobPublicAccess: MicrosoftAzureStorageBlobContracts.API.Reply.GetPropertiesContainerQueryHeaders.Values.BlobPublicAccess? = nil,
             clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
             defaultEncryptionScope: String? = nil,
@@ -9633,15 +9644,15 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply.DownloadHeaders {
         @Named("Content-Range")
         public var contentRange: String?
         @Named("Date")
-        public var date: String?
+        public var date: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("ETag")
         public var eTag: String?
         @Named("Last-Modified")
-        public var lastModified: String?
+        public var lastModified: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("x-ms-access-tier")
         public var accessTier: String?
         @Named("x-ms-access-tier-change-time")
-        public var accessTierChangeTime: String?
+        public var accessTierChangeTime: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("x-ms-access-tier-inferred")
         public var accessTierInferred: Bool?
         @Named("x-ms-blob-committed-block-count")
@@ -9659,7 +9670,7 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply.DownloadHeaders {
         @Named("x-ms-content-crc64")
         public var contentCrc64: IETF.RFC.`4648`.Base64.Bytes?
         @Named("x-ms-copy-completion-time")
-        public var copyCompletionTime: String?
+        public var copyCompletionTime: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("x-ms-copy-id")
         public var copyId: String?
         @Named("x-ms-copy-progress")
@@ -9671,7 +9682,7 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply.DownloadHeaders {
         @Named("x-ms-copy-status-description")
         public var copyStatusDescription: String?
         @Named("x-ms-creation-time")
-        public var creationTime: String?
+        public var creationTime: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("x-ms-download-hint")
         public var downloadHint: String?
         @Named("x-ms-encryption-key-sha256")
@@ -9681,11 +9692,11 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply.DownloadHeaders {
         @Named("x-ms-immutability-policy-mode")
         public var immutabilityPolicyMode: MicrosoftAzureStorageBlobContracts.API.Reply.DownloadHeaders.Values.ImmutabilityPolicyMode?
         @Named("x-ms-immutability-policy-until-date")
-        public var immutabilityPolicyUntilDate: String?
+        public var immutabilityPolicyUntilDate: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("x-ms-is-current-version")
         public var isCurrentVersion: Bool?
         @Named("x-ms-last-access-time")
-        public var lastAccessTime: String?
+        public var lastAccessTime: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("x-ms-lease-duration")
         public var leaseDuration: MicrosoftAzureStorageBlobContracts.API.Reply.DownloadHeaders.Values.LeaseDuration?
         @Named("x-ms-lease-state")
@@ -9721,11 +9732,11 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply.DownloadHeaders {
             contentLength: Int64? = nil,
             contentMd5: IETF.RFC.`4648`.Base64.Bytes? = nil,
             contentRange: String? = nil,
-            date: String? = nil,
+            date: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             eTag: String? = nil,
-            lastModified: String? = nil,
+            lastModified: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             accessTier: String? = nil,
-            accessTierChangeTime: String? = nil,
+            accessTierChangeTime: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             accessTierInferred: Bool? = nil,
             blobCommittedBlockCount: Int32? = nil,
             blobContentMd5: IETF.RFC.`4648`.Base64.Bytes? = nil,
@@ -9734,20 +9745,20 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply.DownloadHeaders {
             blobType: MicrosoftAzureStorageBlobContracts.API.Reply.DownloadHeaders.Values.BlobType? = nil,
             clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
             contentCrc64: IETF.RFC.`4648`.Base64.Bytes? = nil,
-            copyCompletionTime: String? = nil,
+            copyCompletionTime: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             copyId: String? = nil,
             copyProgress: String? = nil,
             copySource: String? = nil,
             copyStatus: MicrosoftAzureStorageBlobContracts.API.Reply.DownloadHeaders.Values.CopyStatus? = nil,
             copyStatusDescription: String? = nil,
-            creationTime: String? = nil,
+            creationTime: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             downloadHint: String? = nil,
             encryptionKeySha256: String? = nil,
             encryptionScope: String? = nil,
             immutabilityPolicyMode: MicrosoftAzureStorageBlobContracts.API.Reply.DownloadHeaders.Values.ImmutabilityPolicyMode? = nil,
-            immutabilityPolicyUntilDate: String? = nil,
+            immutabilityPolicyUntilDate: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             isCurrentVersion: Bool? = nil,
-            lastAccessTime: String? = nil,
+            lastAccessTime: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             leaseDuration: MicrosoftAzureStorageBlobContracts.API.Reply.DownloadHeaders.Values.LeaseDuration? = nil,
             leaseState: MicrosoftAzureStorageBlobContracts.API.Reply.DownloadHeaders.Values.LeaseState? = nil,
             leaseStatus: MicrosoftAzureStorageBlobContracts.API.Reply.DownloadHeaders.Values.LeaseStatus? = nil,
@@ -9872,11 +9883,11 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply.CopyFromUrlHeaders {
         @Named("Content-MD5")
         public var contentMd5: IETF.RFC.`4648`.Base64.Bytes?
         @Named("Date")
-        public var date: String?
+        public var date: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("ETag")
         public var eTag: String?
         @Named("Last-Modified")
-        public var lastModified: String?
+        public var lastModified: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("x-ms-client-request-id")
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         @Named("x-ms-content-crc64")
@@ -9894,9 +9905,9 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply.CopyFromUrlHeaders {
 
         public init(
             contentMd5: IETF.RFC.`4648`.Base64.Bytes? = nil,
-            date: String? = nil,
+            date: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             eTag: String? = nil,
-            lastModified: String? = nil,
+            lastModified: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
             contentCrc64: IETF.RFC.`4648`.Base64.Bytes? = nil,
             copyId: String? = nil,
@@ -9938,13 +9949,13 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply.DeleteContainerBlobHeader
     @Form(keys: .snake, arrays: .repeated)
     public struct Values: Hashable, Sendable, Form.Coded {
         @Named("Date")
-        public var date: String?
+        public var date: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("x-ms-client-request-id")
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         @Named("x-ms-request-id")
         public var requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
 
-        public init(date: String? = nil, clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil, requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil) {
+        public init(date: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil, clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil, requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil) {
             self.date = date
             self.clientRequestId = clientRequestId
             self.requestId = requestId
@@ -10395,15 +10406,15 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply.GetPropertiesContainerBlo
         @Named("Content-Type")
         public var contentType: String?
         @Named("Date")
-        public var date: String?
+        public var date: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("ETag")
         public var eTag: String?
         @Named("Last-Modified")
-        public var lastModified: String?
+        public var lastModified: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("x-ms-access-tier")
         public var accessTier: String?
         @Named("x-ms-access-tier-change-time")
-        public var accessTierChangeTime: String?
+        public var accessTierChangeTime: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("x-ms-access-tier-inferred")
         public var accessTierInferred: Bool?
         @Named("x-ms-archive-status")
@@ -10419,7 +10430,7 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply.GetPropertiesContainerBlo
         @Named("x-ms-client-request-id")
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         @Named("x-ms-copy-completion-time")
-        public var copyCompletionTime: String?
+        public var copyCompletionTime: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("x-ms-copy-destination-snapshot")
         public var copyDestinationSnapshot: String?
         @Named("x-ms-copy-id")
@@ -10433,23 +10444,23 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply.GetPropertiesContainerBlo
         @Named("x-ms-copy-status-description")
         public var copyStatusDescription: String?
         @Named("x-ms-creation-time")
-        public var creationTime: String?
+        public var creationTime: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("x-ms-encryption-key-sha256")
         public var encryptionKeySha256: String?
         @Named("x-ms-encryption-scope")
         public var encryptionScope: String?
         @Named("x-ms-expiry-time")
-        public var expiryTime: String?
+        public var expiryTime: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("x-ms-immutability-policy-mode")
         public var immutabilityPolicyMode: MicrosoftAzureStorageBlobContracts.API.Reply.GetPropertiesContainerBlobHeaders.Values.ImmutabilityPolicyMode?
         @Named("x-ms-immutability-policy-until-date")
-        public var immutabilityPolicyUntilDate: String?
+        public var immutabilityPolicyUntilDate: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("x-ms-incremental-copy")
         public var incrementalCopy: Bool?
         @Named("x-ms-is-current-version")
         public var isCurrentVersion: Bool?
         @Named("x-ms-last-access-time")
-        public var lastAccessTime: String?
+        public var lastAccessTime: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("x-ms-lease-duration")
         public var leaseDuration: MicrosoftAzureStorageBlobContracts.API.Reply.GetPropertiesContainerBlobHeaders.Values.LeaseDuration?
         @Named("x-ms-lease-state")
@@ -10483,11 +10494,11 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply.GetPropertiesContainerBlo
             contentLength: Int64? = nil,
             contentMd5: IETF.RFC.`4648`.Base64.Bytes? = nil,
             contentType: String? = nil,
-            date: String? = nil,
+            date: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             eTag: String? = nil,
-            lastModified: String? = nil,
+            lastModified: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             accessTier: String? = nil,
-            accessTierChangeTime: String? = nil,
+            accessTierChangeTime: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             accessTierInferred: Bool? = nil,
             archiveStatus: MicrosoftAzureStorageBlobContracts.API.Reply.GetPropertiesContainerBlobHeaders.Values.ArchiveStatus? = nil,
             blobCommittedBlockCount: Int32? = nil,
@@ -10495,22 +10506,22 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply.GetPropertiesContainerBlo
             blobSequenceNumber: Int64? = nil,
             blobType: MicrosoftAzureStorageBlobContracts.API.Reply.GetPropertiesContainerBlobHeaders.Values.BlobType? = nil,
             clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
-            copyCompletionTime: String? = nil,
+            copyCompletionTime: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             copyDestinationSnapshot: String? = nil,
             copyId: String? = nil,
             copyProgress: String? = nil,
             copySource: String? = nil,
             copyStatus: MicrosoftAzureStorageBlobContracts.API.Reply.GetPropertiesContainerBlobHeaders.Values.CopyStatus? = nil,
             copyStatusDescription: String? = nil,
-            creationTime: String? = nil,
+            creationTime: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             encryptionKeySha256: String? = nil,
             encryptionScope: String? = nil,
-            expiryTime: String? = nil,
+            expiryTime: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             immutabilityPolicyMode: MicrosoftAzureStorageBlobContracts.API.Reply.GetPropertiesContainerBlobHeaders.Values.ImmutabilityPolicyMode? = nil,
-            immutabilityPolicyUntilDate: String? = nil,
+            immutabilityPolicyUntilDate: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             incrementalCopy: Bool? = nil,
             isCurrentVersion: Bool? = nil,
-            lastAccessTime: String? = nil,
+            lastAccessTime: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             leaseDuration: MicrosoftAzureStorageBlobContracts.API.Reply.GetPropertiesContainerBlobHeaders.Values.LeaseDuration? = nil,
             leaseState: MicrosoftAzureStorageBlobContracts.API.Reply.GetPropertiesContainerBlobHeaders.Values.LeaseState? = nil,
             leaseStatus: MicrosoftAzureStorageBlobContracts.API.Reply.GetPropertiesContainerBlobHeaders.Values.LeaseStatus? = nil,
@@ -10634,11 +10645,11 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply.UploadBlockBlobFromUrlHea
         @Named("Content-MD5")
         public var contentMd5: IETF.RFC.`4648`.Base64.Bytes?
         @Named("Date")
-        public var date: String?
+        public var date: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("ETag")
         public var eTag: String?
         @Named("Last-Modified")
-        public var lastModified: String?
+        public var lastModified: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("x-ms-client-request-id")
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         @Named("x-ms-content-crc64")
@@ -10656,9 +10667,9 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply.UploadBlockBlobFromUrlHea
 
         public init(
             contentMd5: IETF.RFC.`4648`.Base64.Bytes? = nil,
-            date: String? = nil,
+            date: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             eTag: String? = nil,
-            lastModified: String? = nil,
+            lastModified: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
             contentCrc64: IETF.RFC.`4648`.Base64.Bytes? = nil,
             encryptionKeySha256: String? = nil,
@@ -10739,11 +10750,11 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply.CreatePageBlobHeaders {
         @Named("Content-MD5")
         public var contentMd5: IETF.RFC.`4648`.Base64.Bytes?
         @Named("Date")
-        public var date: String?
+        public var date: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("ETag")
         public var eTag: String?
         @Named("Last-Modified")
-        public var lastModified: String?
+        public var lastModified: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("x-ms-client-request-id")
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         @Named("x-ms-encryption-key-sha256")
@@ -10759,9 +10770,9 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply.CreatePageBlobHeaders {
 
         public init(
             contentMd5: IETF.RFC.`4648`.Base64.Bytes? = nil,
-            date: String? = nil,
+            date: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             eTag: String? = nil,
-            lastModified: String? = nil,
+            lastModified: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
             encryptionKeySha256: String? = nil,
             encryptionScope: String? = nil,
@@ -10847,11 +10858,11 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply.StartCopyFromUrlHeaders {
     @Form(keys: .snake, arrays: .repeated)
     public struct Values: Hashable, Sendable, Form.Coded {
         @Named("Date")
-        public var date: String?
+        public var date: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("ETag")
         public var eTag: String?
         @Named("Last-Modified")
-        public var lastModified: String?
+        public var lastModified: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("x-ms-client-request-id")
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         @Named("x-ms-copy-id")
@@ -10864,9 +10875,9 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply.StartCopyFromUrlHeaders {
         public var versionId: String?
 
         public init(
-            date: String? = nil,
+            date: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             eTag: String? = nil,
-            lastModified: String? = nil,
+            lastModified: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
             copyId: String? = nil,
             copyStatus: MicrosoftAzureStorageBlobContracts.API.Reply.StartCopyFromUrlHeaders.Values.CopyStatus? = nil,
@@ -10942,11 +10953,11 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply.CreateAppendBlobHeaders {
         @Named("Content-MD5")
         public var contentMd5: IETF.RFC.`4648`.Base64.Bytes?
         @Named("Date")
-        public var date: String?
+        public var date: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("ETag")
         public var eTag: String?
         @Named("Last-Modified")
-        public var lastModified: String?
+        public var lastModified: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("x-ms-client-request-id")
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         @Named("x-ms-encryption-key-sha256")
@@ -10962,9 +10973,9 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply.CreateAppendBlobHeaders {
 
         public init(
             contentMd5: IETF.RFC.`4648`.Base64.Bytes? = nil,
-            date: String? = nil,
+            date: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             eTag: String? = nil,
-            lastModified: String? = nil,
+            lastModified: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
             encryptionKeySha256: String? = nil,
             encryptionScope: String? = nil,
@@ -11049,11 +11060,11 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply.UploadBlockBlobHeaders {
         @Named("Content-MD5")
         public var contentMd5: IETF.RFC.`4648`.Base64.Bytes?
         @Named("Date")
-        public var date: String?
+        public var date: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("ETag")
         public var eTag: String?
         @Named("Last-Modified")
-        public var lastModified: String?
+        public var lastModified: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("x-ms-client-request-id")
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         @Named("x-ms-content-crc64")
@@ -11073,9 +11084,9 @@ extension MicrosoftAzureStorageBlobContracts.API.Reply.UploadBlockBlobHeaders {
 
         public init(
             contentMd5: IETF.RFC.`4648`.Base64.Bytes? = nil,
-            date: String? = nil,
+            date: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             eTag: String? = nil,
-            lastModified: String? = nil,
+            lastModified: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
             contentCrc64: IETF.RFC.`4648`.Base64.Bytes? = nil,
             encryptionKeySha256: String? = nil,

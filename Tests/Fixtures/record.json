@@ -669,6 +669,7 @@
       "Premium": "premium",
       "Smart": "smart"
     },
+    "Microsoft.Azure.Storage.Blob.BlockLookup": {},
     "Microsoft.Azure.Storage.Blob.ContainerProperties.LeaseDuration": {
       "fixed": "fixed",
       "infinite": "infinite"
@@ -1037,7 +1038,6 @@
     "Microsoft.Azure.Storage.Blob.API.Request.ClearPagesHeaders",
     "Microsoft.Azure.Storage.Blob.API.Request.ClearPagesHeaders.Values",
     "Microsoft.Azure.Storage.Blob.API.Request.ClearPagesQuery",
-    "Microsoft.Azure.Storage.Blob.API.Request.CommitBlockList",
     "Microsoft.Azure.Storage.Blob.API.Request.CommitBlockListHeaders",
     "Microsoft.Azure.Storage.Blob.API.Request.CommitBlockListHeaders.Values",
     "Microsoft.Azure.Storage.Blob.API.Request.CommitBlockListHeaders.Values.AccessTier",
@@ -1382,6 +1382,7 @@
     "BlobTags": "BlobTags",
     "Block": "Block",
     "BlockList": "BlockList",
+    "BlockLookup": "BlockLookup",
     "ClearRange": "ClearRange",
     "ContainerItem": "ContainerItem",
     "ContainerProperties": "ContainerProperties",

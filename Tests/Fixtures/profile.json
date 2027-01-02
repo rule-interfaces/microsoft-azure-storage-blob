@@ -207,6 +207,14 @@
   "types": {
     "Error": "StorageError"
   },
+  "formatTypes": {
+    "date-time-rfc7231": {
+      "type": "IETF.RFC.`9110`.Date",
+      "module": "IETF_RFC_9110",
+      "json": "JSON_IETF_RFC_9110",
+      "form": "Form_IETF_RFC_9110"
+    }
+  },
   "parameters": {
     "x-ms-encryption-key": {
       "x-sensitive": true
@@ -333,6 +341,60 @@
       },
       "Azure.Core.uuid": {
         "xml": null
+      },
+      "BlockLookup": {
+        "description": "A block of the list: where the service looks for it, and its identifier.",
+        "oneOf": [
+          {
+            "type": "object",
+            "required": [
+              "Committed"
+            ],
+            "properties": {
+              "Committed": {
+                "$ref": "#/definitions/base64Bytes",
+                "description": "A block of the blob as it stands."
+              }
+            },
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "required": [
+              "Uncommitted"
+            ],
+            "properties": {
+              "Uncommitted": {
+                "$ref": "#/definitions/base64Bytes",
+                "description": "A block that is staged."
+              }
+            },
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "required": [
+              "Latest"
+            ],
+            "properties": {
+              "Latest": {
+                "$ref": "#/definitions/base64Bytes",
+                "description": "The staged block, else the one of the blob."
+              }
+            },
+            "additionalProperties": false
+          }
+        ]
+      },
+      "BlockLookupList": {
+        "type": "array",
+        "properties": null,
+        "items": {
+          "$ref": "#/definitions/BlockLookup",
+          "xml": {
+            "nodeType": "none"
+          }
+        }
       }
     },
     "paths": {

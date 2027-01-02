@@ -4,6 +4,7 @@ public import Form
 import Form_IETF_RFC_3339
 import Form_IETF_RFC_4122
 import Form_IETF_RFC_4648
+import Form_IETF_RFC_9110
 public import Form_Macros
 import Form_XML
 public import HTTP
@@ -11,6 +12,7 @@ public import HTTP_Router
 public import HTTP_Router_Form
 public import IETF_RFC_3339
 public import IETF_RFC_4648
+public import IETF_RFC_9110
 public import IETF_RFC_9562
 public import Microsoft_Azure_Storage_Blob_Types
 public import XML
@@ -46,13 +48,13 @@ extension MicrosoftAzureStorageBlobContracts1.Request {
         public var ifSequenceNumberLe: Int64?
         public var ifSequenceNumberLt: Int64?
         public var ifSequenceNumberEq: Int64?
-        public var ifModifiedSince: String?
-        public var ifUnmodifiedSince: String?
+        public var ifModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
+        public var ifUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         public var ifNoneMatch: String?
         public var ifMatch: String?
         public var ifTags: String?
-        public var sourceIfModifiedSince: String?
-        public var sourceIfUnmodifiedSince: String?
+        public var sourceIfModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
+        public var sourceIfUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         public var sourceIfMatch: String?
         public var sourceIfNoneMatch: String?
         public var copySourceAuthorization: String?
@@ -76,13 +78,13 @@ extension MicrosoftAzureStorageBlobContracts1.Request {
             ifSequenceNumberLe: Int64? = nil,
             ifSequenceNumberLt: Int64? = nil,
             ifSequenceNumberEq: Int64? = nil,
-            ifModifiedSince: String? = nil,
-            ifUnmodifiedSince: String? = nil,
+            ifModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
+            ifUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             ifNoneMatch: String? = nil,
             ifMatch: String? = nil,
             ifTags: String? = nil,
-            sourceIfModifiedSince: String? = nil,
-            sourceIfUnmodifiedSince: String? = nil,
+            sourceIfModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
+            sourceIfUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             sourceIfMatch: String? = nil,
             sourceIfNoneMatch: String? = nil,
             copySourceAuthorization: String? = nil,
@@ -139,8 +141,8 @@ extension MicrosoftAzureStorageBlobContracts1.Request {
         public var leaseId: String
         public var proposedLeaseId: String
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
-        public var ifModifiedSince: String?
-        public var ifUnmodifiedSince: String?
+        public var ifModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
+        public var ifUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         public var ifNoneMatch: String?
         public var ifMatch: String?
         public var ifTags: String?
@@ -149,8 +151,8 @@ extension MicrosoftAzureStorageBlobContracts1.Request {
             leaseId: String,
             proposedLeaseId: String,
             clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
-            ifModifiedSince: String? = nil,
-            ifUnmodifiedSince: String? = nil,
+            ifModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
+            ifUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             ifNoneMatch: String? = nil,
             ifMatch: String? = nil,
             ifTags: String? = nil
@@ -250,8 +252,8 @@ extension MicrosoftAzureStorageBlobContracts1.Request {
         public var encryptionAlgorithm: String?
         public var encryptionScope: String?
         public var leaseId: String?
-        public var sourceIfModifiedSince: String?
-        public var sourceIfUnmodifiedSince: String?
+        public var sourceIfModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
+        public var sourceIfUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         public var sourceIfMatch: String?
         public var sourceIfNoneMatch: String?
         public var copySourceAuthorization: String?
@@ -271,8 +273,8 @@ extension MicrosoftAzureStorageBlobContracts1.Request {
             encryptionAlgorithm: String? = nil,
             encryptionScope: String? = nil,
             leaseId: String? = nil,
-            sourceIfModifiedSince: String? = nil,
-            sourceIfUnmodifiedSince: String? = nil,
+            sourceIfModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
+            sourceIfUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             sourceIfMatch: String? = nil,
             sourceIfNoneMatch: String? = nil,
             copySourceAuthorization: String? = nil,
@@ -367,8 +369,8 @@ extension MicrosoftAzureStorageBlobContracts1.Request {
         public var leaseDuration: Int32
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         public var proposedLeaseId: String?
-        public var ifModifiedSince: String?
-        public var ifUnmodifiedSince: String?
+        public var ifModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
+        public var ifUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         public var ifNoneMatch: String?
         public var ifMatch: String?
         public var ifTags: String?
@@ -377,8 +379,8 @@ extension MicrosoftAzureStorageBlobContracts1.Request {
             leaseDuration: Int32,
             clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
             proposedLeaseId: String? = nil,
-            ifModifiedSince: String? = nil,
-            ifUnmodifiedSince: String? = nil,
+            ifModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
+            ifUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             ifNoneMatch: String? = nil,
             ifMatch: String? = nil,
             ifTags: String? = nil
@@ -410,8 +412,8 @@ extension MicrosoftAzureStorageBlobContracts1.Request {
     public struct ReleaseLeaseContainerBlobHeaders: Hashable, HTTP.Header.Record {
         public var leaseId: String
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
-        public var ifModifiedSince: String?
-        public var ifUnmodifiedSince: String?
+        public var ifModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
+        public var ifUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         public var ifNoneMatch: String?
         public var ifMatch: String?
         public var ifTags: String?
@@ -419,8 +421,8 @@ extension MicrosoftAzureStorageBlobContracts1.Request {
         public init(
             leaseId: String,
             clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
-            ifModifiedSince: String? = nil,
-            ifUnmodifiedSince: String? = nil,
+            ifModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
+            ifUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             ifNoneMatch: String? = nil,
             ifMatch: String? = nil,
             ifTags: String? = nil
@@ -451,8 +453,8 @@ extension MicrosoftAzureStorageBlobContracts1.Request {
     public struct RenewLeaseContainerBlobHeaders: Hashable, HTTP.Header.Record {
         public var leaseId: String
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
-        public var ifModifiedSince: String?
-        public var ifUnmodifiedSince: String?
+        public var ifModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
+        public var ifUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         public var ifNoneMatch: String?
         public var ifMatch: String?
         public var ifTags: String?
@@ -460,8 +462,8 @@ extension MicrosoftAzureStorageBlobContracts1.Request {
         public init(
             leaseId: String,
             clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
-            ifModifiedSince: String? = nil,
-            ifUnmodifiedSince: String? = nil,
+            ifModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
+            ifUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             ifNoneMatch: String? = nil,
             ifMatch: String? = nil,
             ifTags: String? = nil
@@ -502,8 +504,8 @@ extension MicrosoftAzureStorageBlobContracts1.Request {
         public var ifSequenceNumberLe: Int64?
         public var ifSequenceNumberLt: Int64?
         public var ifSequenceNumberEq: Int64?
-        public var ifModifiedSince: String?
-        public var ifUnmodifiedSince: String?
+        public var ifModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
+        public var ifUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         public var ifNoneMatch: String?
         public var ifMatch: String?
         public var ifTags: String?
@@ -523,8 +525,8 @@ extension MicrosoftAzureStorageBlobContracts1.Request {
             ifSequenceNumberLe: Int64? = nil,
             ifSequenceNumberLt: Int64? = nil,
             ifSequenceNumberEq: Int64? = nil,
-            ifModifiedSince: String? = nil,
-            ifUnmodifiedSince: String? = nil,
+            ifModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
+            ifUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             ifNoneMatch: String? = nil,
             ifMatch: String? = nil,
             ifTags: String? = nil,
@@ -603,8 +605,8 @@ extension MicrosoftAzureStorageBlobContracts1.Request {
         public var ifSequenceNumberLe: Int64?
         public var ifSequenceNumberLt: Int64?
         public var ifSequenceNumberEq: Int64?
-        public var ifModifiedSince: String?
-        public var ifUnmodifiedSince: String?
+        public var ifModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
+        public var ifUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         public var ifNoneMatch: String?
         public var ifMatch: String?
         public var ifTags: String?
@@ -620,8 +622,8 @@ extension MicrosoftAzureStorageBlobContracts1.Request {
             ifSequenceNumberLe: Int64? = nil,
             ifSequenceNumberLt: Int64? = nil,
             ifSequenceNumberEq: Int64? = nil,
-            ifModifiedSince: String? = nil,
-            ifUnmodifiedSince: String? = nil,
+            ifModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
+            ifUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             ifNoneMatch: String? = nil,
             ifMatch: String? = nil,
             ifTags: String? = nil
@@ -701,13 +703,13 @@ extension MicrosoftAzureStorageBlobContracts1.Request {
         public var leaseId: String?
         public var blobConditionMaxsize: Int64?
         public var blobConditionAppendpos: Int64?
-        public var ifModifiedSince: String?
-        public var ifUnmodifiedSince: String?
+        public var ifModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
+        public var ifUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         public var ifNoneMatch: String?
         public var ifMatch: String?
         public var ifTags: String?
-        public var sourceIfModifiedSince: String?
-        public var sourceIfUnmodifiedSince: String?
+        public var sourceIfModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
+        public var sourceIfUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         public var sourceIfMatch: String?
         public var sourceIfNoneMatch: String?
         public var copySourceAuthorization: String?
@@ -730,13 +732,13 @@ extension MicrosoftAzureStorageBlobContracts1.Request {
             leaseId: String? = nil,
             blobConditionMaxsize: Int64? = nil,
             blobConditionAppendpos: Int64? = nil,
-            ifModifiedSince: String? = nil,
-            ifUnmodifiedSince: String? = nil,
+            ifModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
+            ifUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             ifNoneMatch: String? = nil,
             ifMatch: String? = nil,
             ifTags: String? = nil,
-            sourceIfModifiedSince: String? = nil,
-            sourceIfUnmodifiedSince: String? = nil,
+            sourceIfModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
+            sourceIfUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             sourceIfMatch: String? = nil,
             sourceIfNoneMatch: String? = nil,
             copySourceAuthorization: String? = nil,
@@ -844,12 +846,12 @@ extension MicrosoftAzureStorageBlobContracts1.Request {
     public struct SetExpiryHeaders: Hashable, HTTP.Header.Record {
         public var expiryOption: MicrosoftAzureStorageBlobContracts1.Request.SetExpiryHeaders.Values.ExpiryOption
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
-        public var expiryTime: String?
+        public var expiryTime: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
 
         public init(
             expiryOption: MicrosoftAzureStorageBlobContracts1.Request.SetExpiryHeaders.Values.ExpiryOption,
             clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
-            expiryTime: String? = nil
+            expiryTime: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil
         ) {
             self.expiryOption = expiryOption
             self.clientRequestId = clientRequestId
@@ -876,15 +878,15 @@ extension MicrosoftAzureStorageBlobContracts1.Request {
 
 extension MicrosoftAzureStorageBlobContracts1.Request {
     public struct SetImmutabilityPolicyHeaders: Hashable, HTTP.Header.Record {
-        public var immutabilityPolicyUntilDate: String
+        public var immutabilityPolicyUntilDate: Coder::Coder.Text<IETF.RFC.`9110`.Date>
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
-        public var ifUnmodifiedSince: String?
+        public var ifUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         public var immutabilityPolicyMode: MicrosoftAzureStorageBlobContracts1.Request.SetImmutabilityPolicyHeaders.Values.ImmutabilityPolicyMode?
 
         public init(
-            immutabilityPolicyUntilDate: String,
+            immutabilityPolicyUntilDate: Coder::Coder.Text<IETF.RFC.`9110`.Date>,
             clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
-            ifUnmodifiedSince: String? = nil,
+            ifUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             immutabilityPolicyMode: MicrosoftAzureStorageBlobContracts1.Request.SetImmutabilityPolicyHeaders.Values.ImmutabilityPolicyMode? = nil
         ) {
             self.immutabilityPolicyUntilDate = immutabilityPolicyUntilDate
@@ -910,8 +912,8 @@ extension MicrosoftAzureStorageBlobContracts1.Request {
     public struct CopyIncrementalHeaders: Hashable, HTTP.Header.Record {
         public var copySource: String
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
-        public var ifModifiedSince: String?
-        public var ifUnmodifiedSince: String?
+        public var ifModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
+        public var ifUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         public var ifNoneMatch: String?
         public var ifMatch: String?
         public var ifTags: String?
@@ -919,8 +921,8 @@ extension MicrosoftAzureStorageBlobContracts1.Request {
         public init(
             copySource: String,
             clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
-            ifModifiedSince: String? = nil,
-            ifUnmodifiedSince: String? = nil,
+            ifModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
+            ifUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             ifNoneMatch: String? = nil,
             ifMatch: String? = nil,
             ifTags: String? = nil
@@ -952,10 +954,16 @@ extension MicrosoftAzureStorageBlobContracts1.Request {
         public var leaseId: String
         public var proposedLeaseId: String
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
-        public var ifModifiedSince: String?
-        public var ifUnmodifiedSince: String?
+        public var ifModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
+        public var ifUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
 
-        public init(leaseId: String, proposedLeaseId: String, clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil, ifModifiedSince: String? = nil, ifUnmodifiedSince: String? = nil) {
+        public init(
+            leaseId: String,
+            proposedLeaseId: String,
+            clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
+            ifModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
+            ifUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil
+        ) {
             self.leaseId = leaseId
             self.proposedLeaseId = proposedLeaseId
             self.clientRequestId = clientRequestId
@@ -981,15 +989,15 @@ extension MicrosoftAzureStorageBlobContracts1.Request {
         public var leaseDuration: Int32
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         public var proposedLeaseId: String?
-        public var ifModifiedSince: String?
-        public var ifUnmodifiedSince: String?
+        public var ifModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
+        public var ifUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
 
         public init(
             leaseDuration: Int32,
             clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
             proposedLeaseId: String? = nil,
-            ifModifiedSince: String? = nil,
-            ifUnmodifiedSince: String? = nil
+            ifModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
+            ifUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil
         ) {
             self.leaseDuration = leaseDuration
             self.clientRequestId = clientRequestId
@@ -1015,10 +1023,15 @@ extension MicrosoftAzureStorageBlobContracts1.Request {
     public struct ReleaseLeaseContainerQueryHeaders: Hashable, HTTP.Header.Record {
         public var leaseId: String
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
-        public var ifModifiedSince: String?
-        public var ifUnmodifiedSince: String?
+        public var ifModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
+        public var ifUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
 
-        public init(leaseId: String, clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil, ifModifiedSince: String? = nil, ifUnmodifiedSince: String? = nil) {
+        public init(
+            leaseId: String,
+            clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
+            ifModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
+            ifUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil
+        ) {
             self.leaseId = leaseId
             self.clientRequestId = clientRequestId
             self.ifModifiedSince = ifModifiedSince
@@ -1042,10 +1055,15 @@ extension MicrosoftAzureStorageBlobContracts1.Request {
     public struct RenewLeaseContainerQueryHeaders: Hashable, HTTP.Header.Record {
         public var leaseId: String
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
-        public var ifModifiedSince: String?
-        public var ifUnmodifiedSince: String?
+        public var ifModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
+        public var ifUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
 
-        public init(leaseId: String, clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil, ifModifiedSince: String? = nil, ifUnmodifiedSince: String? = nil) {
+        public init(
+            leaseId: String,
+            clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
+            ifModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
+            ifUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil
+        ) {
             self.leaseId = leaseId
             self.clientRequestId = clientRequestId
             self.ifModifiedSince = ifModifiedSince
@@ -1068,11 +1086,16 @@ extension MicrosoftAzureStorageBlobContracts1.Request {
 extension MicrosoftAzureStorageBlobContracts1.Request {
     public struct BreakLeaseContainerQueryHeaders: Hashable, HTTP.Header.Record {
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
-        public var ifModifiedSince: String?
-        public var ifUnmodifiedSince: String?
+        public var ifModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
+        public var ifUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         public var leaseBreakPeriod: Int32?
 
-        public init(clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil, ifModifiedSince: String? = nil, ifUnmodifiedSince: String? = nil, leaseBreakPeriod: Int32? = nil) {
+        public init(
+            clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
+            ifModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
+            ifUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
+            leaseBreakPeriod: Int32? = nil
+        ) {
             self.clientRequestId = clientRequestId
             self.ifModifiedSince = ifModifiedSince
             self.ifUnmodifiedSince = ifUnmodifiedSince
@@ -1096,8 +1119,8 @@ extension MicrosoftAzureStorageBlobContracts1.Request {
     public struct BreakLeaseContainerBlobHeaders: Hashable, HTTP.Header.Record {
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         public var leaseBreakPeriod: Int32?
-        public var ifModifiedSince: String?
-        public var ifUnmodifiedSince: String?
+        public var ifModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
+        public var ifUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         public var ifNoneMatch: String?
         public var ifMatch: String?
         public var ifTags: String?
@@ -1105,8 +1128,8 @@ extension MicrosoftAzureStorageBlobContracts1.Request {
         public init(
             clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
             leaseBreakPeriod: Int32? = nil,
-            ifModifiedSince: String? = nil,
-            ifUnmodifiedSince: String? = nil,
+            ifModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
+            ifUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             ifNoneMatch: String? = nil,
             ifMatch: String? = nil,
             ifTags: String? = nil
@@ -1206,8 +1229,8 @@ extension MicrosoftAzureStorageBlobContracts1.Request {
         public var encryptionKeySha256: String?
         public var encryptionAlgorithm: String?
         public var encryptionScope: String?
-        public var ifModifiedSince: String?
-        public var ifUnmodifiedSince: String?
+        public var ifModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
+        public var ifUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         public var ifNoneMatch: String?
         public var ifMatch: String?
         public var ifTags: String?
@@ -1220,8 +1243,8 @@ extension MicrosoftAzureStorageBlobContracts1.Request {
             encryptionKeySha256: String? = nil,
             encryptionAlgorithm: String? = nil,
             encryptionScope: String? = nil,
-            ifModifiedSince: String? = nil,
-            ifUnmodifiedSince: String? = nil,
+            ifModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
+            ifUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             ifNoneMatch: String? = nil,
             ifMatch: String? = nil,
             ifTags: String? = nil
@@ -1258,8 +1281,8 @@ extension MicrosoftAzureStorageBlobContracts1.Request {
         public var sequenceNumberAction: MicrosoftAzureStorageBlobContracts1.Request.SetSequenceNumberHeaders.Values.SequenceNumberAction
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         public var leaseId: String?
-        public var ifModifiedSince: String?
-        public var ifUnmodifiedSince: String?
+        public var ifModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
+        public var ifUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         public var ifNoneMatch: String?
         public var ifMatch: String?
         public var ifTags: String?
@@ -1269,8 +1292,8 @@ extension MicrosoftAzureStorageBlobContracts1.Request {
             sequenceNumberAction: MicrosoftAzureStorageBlobContracts1.Request.SetSequenceNumberHeaders.Values.SequenceNumberAction,
             clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
             leaseId: String? = nil,
-            ifModifiedSince: String? = nil,
-            ifUnmodifiedSince: String? = nil,
+            ifModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
+            ifUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             ifNoneMatch: String? = nil,
             ifMatch: String? = nil,
             ifTags: String? = nil,
@@ -1356,8 +1379,8 @@ extension MicrosoftAzureStorageBlobContracts1.Request {
         public var range: String?
         public var leaseId: String?
         public var ifTags: String?
-        public var ifModifiedSince: String?
-        public var ifUnmodifiedSince: String?
+        public var ifModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
+        public var ifUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         public var ifMatch: String?
         public var ifNoneMatch: String?
         public var encryptionKey: String?
@@ -1369,8 +1392,8 @@ extension MicrosoftAzureStorageBlobContracts1.Request {
             range: String? = nil,
             leaseId: String? = nil,
             ifTags: String? = nil,
-            ifModifiedSince: String? = nil,
-            ifUnmodifiedSince: String? = nil,
+            ifModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
+            ifUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             ifMatch: String? = nil,
             ifNoneMatch: String? = nil,
             encryptionKey: String? = nil,
@@ -1415,8 +1438,8 @@ extension MicrosoftAzureStorageBlobContracts1.Request {
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         public var range: String?
         public var leaseId: String?
-        public var ifModifiedSince: String?
-        public var ifUnmodifiedSince: String?
+        public var ifModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
+        public var ifUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         public var ifNoneMatch: String?
         public var ifMatch: String?
         public var ifTags: String?
@@ -1425,8 +1448,8 @@ extension MicrosoftAzureStorageBlobContracts1.Request {
             clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
             range: String? = nil,
             leaseId: String? = nil,
-            ifModifiedSince: String? = nil,
-            ifUnmodifiedSince: String? = nil,
+            ifModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
+            ifUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             ifNoneMatch: String? = nil,
             ifMatch: String? = nil,
             ifTags: String? = nil
@@ -1466,8 +1489,8 @@ extension MicrosoftAzureStorageBlobContracts1.Request {
         public var encryptionKeySha256: String?
         public var encryptionAlgorithm: String?
         public var encryptionScope: String?
-        public var ifModifiedSince: String?
-        public var ifUnmodifiedSince: String?
+        public var ifModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
+        public var ifUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         public var ifNoneMatch: String?
         public var ifMatch: String?
         public var ifTags: String?
@@ -1485,8 +1508,8 @@ extension MicrosoftAzureStorageBlobContracts1.Request {
             encryptionKeySha256: String? = nil,
             encryptionAlgorithm: String? = nil,
             encryptionScope: String? = nil,
-            ifModifiedSince: String? = nil,
-            ifUnmodifiedSince: String? = nil,
+            ifModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
+            ifUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             ifNoneMatch: String? = nil,
             ifMatch: String? = nil,
             ifTags: String? = nil,
@@ -1542,13 +1565,13 @@ extension MicrosoftAzureStorageBlobContracts1.Request {
         public var encryptionAlgorithm: String?
         public var encryptionScope: String?
         public var accessTier: MicrosoftAzureStorageBlobContracts1.Request.CommitBlockListHeaders.Values.AccessTier?
-        public var ifModifiedSince: String?
-        public var ifUnmodifiedSince: String?
+        public var ifModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
+        public var ifUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         public var ifNoneMatch: String?
         public var ifMatch: String?
         public var ifTags: String?
         public var tags: String?
-        public var immutabilityPolicyUntilDate: String?
+        public var immutabilityPolicyUntilDate: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         public var immutabilityPolicyMode: MicrosoftAzureStorageBlobContracts1.Request.CommitBlockListHeaders.Values.ImmutabilityPolicyMode?
         public var legalHold: Bool?
         public var metadata: [String: String]
@@ -1569,13 +1592,13 @@ extension MicrosoftAzureStorageBlobContracts1.Request {
             encryptionAlgorithm: String? = nil,
             encryptionScope: String? = nil,
             accessTier: MicrosoftAzureStorageBlobContracts1.Request.CommitBlockListHeaders.Values.AccessTier? = nil,
-            ifModifiedSince: String? = nil,
-            ifUnmodifiedSince: String? = nil,
+            ifModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
+            ifUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             ifNoneMatch: String? = nil,
             ifMatch: String? = nil,
             ifTags: String? = nil,
             tags: String? = nil,
-            immutabilityPolicyUntilDate: String? = nil,
+            immutabilityPolicyUntilDate: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             immutabilityPolicyMode: MicrosoftAzureStorageBlobContracts1.Request.CommitBlockListHeaders.Values.ImmutabilityPolicyMode? = nil,
             legalHold: Bool? = nil,
             metadata: [String: String] = [:]
@@ -1610,20 +1633,6 @@ extension MicrosoftAzureStorageBlobContracts1.Request {
 }
 
 extension MicrosoftAzureStorageBlobContracts1.Request {
-    public struct CommitBlockList: Hashable, Sendable, XML.Coded {
-        public var committed: [IETF.RFC.`4648`.Base64.Bytes]?
-        public var uncommitted: [IETF.RFC.`4648`.Base64.Bytes]?
-        public var latest: [IETF.RFC.`4648`.Base64.Bytes]?
-
-        public init(committed: [IETF.RFC.`4648`.Base64.Bytes]? = nil, uncommitted: [IETF.RFC.`4648`.Base64.Bytes]? = nil, latest: [IETF.RFC.`4648`.Base64.Bytes]? = nil) {
-            self.committed = committed
-            self.uncommitted = uncommitted
-            self.latest = latest
-        }
-    }
-}
-
-extension MicrosoftAzureStorageBlobContracts1.Request {
     @Form(keys: .snake, arrays: .repeated)
     public struct SetMetadataContainerBlobQuery: Hashable, Sendable, Form.Coded {
         public var timeout: Int32?
@@ -1642,8 +1651,8 @@ extension MicrosoftAzureStorageBlobContracts1.Request {
         public var encryptionKeySha256: String?
         public var encryptionAlgorithm: String?
         public var encryptionScope: String?
-        public var ifModifiedSince: String?
-        public var ifUnmodifiedSince: String?
+        public var ifModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
+        public var ifUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         public var ifNoneMatch: String?
         public var ifMatch: String?
         public var ifTags: String?
@@ -1656,8 +1665,8 @@ extension MicrosoftAzureStorageBlobContracts1.Request {
             encryptionKeySha256: String? = nil,
             encryptionAlgorithm: String? = nil,
             encryptionScope: String? = nil,
-            ifModifiedSince: String? = nil,
-            ifUnmodifiedSince: String? = nil,
+            ifModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
+            ifUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             ifNoneMatch: String? = nil,
             ifMatch: String? = nil,
             ifTags: String? = nil,
@@ -1699,8 +1708,8 @@ extension MicrosoftAzureStorageBlobContracts1.Request {
         public var encryptionKey: String?
         public var encryptionKeySha256: String?
         public var encryptionAlgorithm: String?
-        public var ifModifiedSince: String?
-        public var ifUnmodifiedSince: String?
+        public var ifModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
+        public var ifUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         public var ifNoneMatch: String?
         public var ifMatch: String?
         public var ifTags: String?
@@ -1711,8 +1720,8 @@ extension MicrosoftAzureStorageBlobContracts1.Request {
             encryptionKey: String? = nil,
             encryptionKeySha256: String? = nil,
             encryptionAlgorithm: String? = nil,
-            ifModifiedSince: String? = nil,
-            ifUnmodifiedSince: String? = nil,
+            ifModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
+            ifUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             ifNoneMatch: String? = nil,
             ifMatch: String? = nil,
             ifTags: String? = nil
@@ -1780,8 +1789,8 @@ extension MicrosoftAzureStorageBlobContracts1.Request {
         public var blobContentLanguage: String?
         public var leaseId: String?
         public var blobContentDisposition: String?
-        public var ifModifiedSince: String?
-        public var ifUnmodifiedSince: String?
+        public var ifModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
+        public var ifUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         public var ifNoneMatch: String?
         public var ifMatch: String?
         public var ifTags: String?
@@ -1795,8 +1804,8 @@ extension MicrosoftAzureStorageBlobContracts1.Request {
             blobContentLanguage: String? = nil,
             leaseId: String? = nil,
             blobContentDisposition: String? = nil,
-            ifModifiedSince: String? = nil,
-            ifUnmodifiedSince: String? = nil,
+            ifModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
+            ifUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             ifNoneMatch: String? = nil,
             ifMatch: String? = nil,
             ifTags: String? = nil
@@ -1833,8 +1842,8 @@ extension MicrosoftAzureStorageBlobContracts1.Request {
     public struct SealHeaders: Hashable, HTTP.Header.Record {
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         public var leaseId: String?
-        public var ifModifiedSince: String?
-        public var ifUnmodifiedSince: String?
+        public var ifModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
+        public var ifUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         public var ifNoneMatch: String?
         public var ifMatch: String?
         public var blobConditionAppendpos: Int64?
@@ -1842,8 +1851,8 @@ extension MicrosoftAzureStorageBlobContracts1.Request {
         public init(
             clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
             leaseId: String? = nil,
-            ifModifiedSince: String? = nil,
-            ifUnmodifiedSince: String? = nil,
+            ifModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
+            ifUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             ifNoneMatch: String? = nil,
             ifMatch: String? = nil,
             blobConditionAppendpos: Int64? = nil
@@ -1886,8 +1895,8 @@ extension MicrosoftAzureStorageBlobContracts1.Request {
         public var previousSnapshotUrl: String?
         public var range: String?
         public var leaseId: String?
-        public var ifModifiedSince: String?
-        public var ifUnmodifiedSince: String?
+        public var ifModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
+        public var ifUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         public var ifNoneMatch: String?
         public var ifMatch: String?
         public var ifTags: String?
@@ -1897,8 +1906,8 @@ extension MicrosoftAzureStorageBlobContracts1.Request {
             previousSnapshotUrl: String? = nil,
             range: String? = nil,
             leaseId: String? = nil,
-            ifModifiedSince: String? = nil,
-            ifUnmodifiedSince: String? = nil,
+            ifModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
+            ifUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             ifNoneMatch: String? = nil,
             ifMatch: String? = nil,
             ifTags: String? = nil
@@ -1934,8 +1943,8 @@ extension MicrosoftAzureStorageBlobContracts1.Request {
         public var encryptionKeySha256: String?
         public var encryptionAlgorithm: String?
         public var encryptionScope: String?
-        public var ifModifiedSince: String?
-        public var ifUnmodifiedSince: String?
+        public var ifModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
+        public var ifUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         public var ifNoneMatch: String?
         public var ifMatch: String?
         public var ifTags: String?
@@ -1948,8 +1957,8 @@ extension MicrosoftAzureStorageBlobContracts1.Request {
             encryptionKeySha256: String? = nil,
             encryptionAlgorithm: String? = nil,
             encryptionScope: String? = nil,
-            ifModifiedSince: String? = nil,
-            ifUnmodifiedSince: String? = nil,
+            ifModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
+            ifUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             ifNoneMatch: String? = nil,
             ifMatch: String? = nil,
             ifTags: String? = nil,
@@ -1993,8 +2002,8 @@ extension MicrosoftAzureStorageBlobContracts1.Request {
         public var contentCrc64: IETF.RFC.`4648`.Base64.Bytes?
         public var ifTags: String?
         public var leaseId: String?
-        public var blobIfModifiedSince: String?
-        public var blobIfUnmodifiedSince: String?
+        public var blobIfModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
+        public var blobIfUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         public var blobIfMatch: String?
         public var blobIfNoneMatch: String?
 
@@ -2004,8 +2013,8 @@ extension MicrosoftAzureStorageBlobContracts1.Request {
             contentCrc64: IETF.RFC.`4648`.Base64.Bytes? = nil,
             ifTags: String? = nil,
             leaseId: String? = nil,
-            blobIfModifiedSince: String? = nil,
-            blobIfUnmodifiedSince: String? = nil,
+            blobIfModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
+            blobIfUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             blobIfMatch: String? = nil,
             blobIfNoneMatch: String? = nil
         ) {
@@ -2095,8 +2104,8 @@ extension MicrosoftAzureStorageBlobContracts1.Request {
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         public var leaseId: String?
         public var ifTags: String?
-        public var blobIfModifiedSince: String?
-        public var blobIfUnmodifiedSince: String?
+        public var blobIfModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
+        public var blobIfUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         public var blobIfMatch: String?
         public var blobIfNoneMatch: String?
 
@@ -2104,8 +2113,8 @@ extension MicrosoftAzureStorageBlobContracts1.Request {
             clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
             leaseId: String? = nil,
             ifTags: String? = nil,
-            blobIfModifiedSince: String? = nil,
-            blobIfUnmodifiedSince: String? = nil,
+            blobIfModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
+            blobIfUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             blobIfMatch: String? = nil,
             blobIfNoneMatch: String? = nil
         ) {
@@ -2207,10 +2216,15 @@ extension MicrosoftAzureStorageBlobContracts1.Request {
     public struct DeleteContainerQueryHeaders: Hashable, HTTP.Header.Record {
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         public var leaseId: String?
-        public var ifModifiedSince: String?
-        public var ifUnmodifiedSince: String?
+        public var ifModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
+        public var ifUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
 
-        public init(clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil, leaseId: String? = nil, ifModifiedSince: String? = nil, ifUnmodifiedSince: String? = nil) {
+        public init(
+            clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
+            leaseId: String? = nil,
+            ifModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
+            ifUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil
+        ) {
             self.clientRequestId = clientRequestId
             self.leaseId = leaseId
             self.ifModifiedSince = ifModifiedSince
@@ -2279,15 +2293,15 @@ extension MicrosoftAzureStorageBlobContracts1.Request {
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         public var leaseId: String?
         public var blobPublicAccess: MicrosoftAzureStorageBlobContracts1.Request.SetAccessPolicyHeaders.Values.BlobPublicAccess?
-        public var ifModifiedSince: String?
-        public var ifUnmodifiedSince: String?
+        public var ifModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
+        public var ifUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
 
         public init(
             clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
             leaseId: String? = nil,
             blobPublicAccess: MicrosoftAzureStorageBlobContracts1.Request.SetAccessPolicyHeaders.Values.BlobPublicAccess? = nil,
-            ifModifiedSince: String? = nil,
-            ifUnmodifiedSince: String? = nil
+            ifModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
+            ifUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil
         ) {
             self.clientRequestId = clientRequestId
             self.leaseId = leaseId
@@ -2497,10 +2511,15 @@ extension MicrosoftAzureStorageBlobContracts1.Request {
     public struct SetMetadataContainerQueryHeaders: Hashable, HTTP.Header.Record {
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         public var leaseId: String?
-        public var ifModifiedSince: String?
+        public var ifModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         public var metadata: [String: String]
 
-        public init(clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil, leaseId: String? = nil, ifModifiedSince: String? = nil, metadata: [String: String] = [:]) {
+        public init(
+            clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
+            leaseId: String? = nil,
+            ifModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
+            metadata: [String: String] = [:]
+        ) {
             self.clientRequestId = clientRequestId
             self.leaseId = leaseId
             self.ifModifiedSince = ifModifiedSince
@@ -2783,8 +2802,8 @@ extension MicrosoftAzureStorageBlobContracts1.Request {
         public var encryptionKeySha256: String?
         public var encryptionAlgorithm: String?
         public var ifTags: String?
-        public var ifModifiedSince: String?
-        public var ifUnmodifiedSince: String?
+        public var ifModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
+        public var ifUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         public var ifNoneMatch: String?
         public var ifMatch: String?
 
@@ -2799,8 +2818,8 @@ extension MicrosoftAzureStorageBlobContracts1.Request {
             encryptionKeySha256: String? = nil,
             encryptionAlgorithm: String? = nil,
             ifTags: String? = nil,
-            ifModifiedSince: String? = nil,
-            ifUnmodifiedSince: String? = nil,
+            ifModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
+            ifUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             ifNoneMatch: String? = nil,
             ifMatch: String? = nil
         ) {
@@ -2838,19 +2857,19 @@ extension MicrosoftAzureStorageBlobContracts1.Request {
         public var copySource: String
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         public var accessTier: MicrosoftAzureStorageBlobContracts1.Request.CopyFromUrlHeaders.Values.AccessTier?
-        public var sourceIfModifiedSince: String?
-        public var sourceIfUnmodifiedSince: String?
+        public var sourceIfModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
+        public var sourceIfUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         public var sourceIfMatch: String?
         public var sourceIfNoneMatch: String?
-        public var ifModifiedSince: String?
-        public var ifUnmodifiedSince: String?
+        public var ifModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
+        public var ifUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         public var ifNoneMatch: String?
         public var ifMatch: String?
         public var ifTags: String?
         public var leaseId: String?
         public var sourceContentMd5: IETF.RFC.`4648`.Base64.Bytes?
         public var tags: String?
-        public var immutabilityPolicyUntilDate: String?
+        public var immutabilityPolicyUntilDate: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         public var immutabilityPolicyMode: MicrosoftAzureStorageBlobContracts1.Request.CopyFromUrlHeaders.Values.ImmutabilityPolicyMode?
         public var legalHold: Bool?
         public var copySourceAuthorization: String?
@@ -2863,19 +2882,19 @@ extension MicrosoftAzureStorageBlobContracts1.Request {
             copySource: String,
             clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
             accessTier: MicrosoftAzureStorageBlobContracts1.Request.CopyFromUrlHeaders.Values.AccessTier? = nil,
-            sourceIfModifiedSince: String? = nil,
-            sourceIfUnmodifiedSince: String? = nil,
+            sourceIfModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
+            sourceIfUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             sourceIfMatch: String? = nil,
             sourceIfNoneMatch: String? = nil,
-            ifModifiedSince: String? = nil,
-            ifUnmodifiedSince: String? = nil,
+            ifModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
+            ifUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             ifNoneMatch: String? = nil,
             ifMatch: String? = nil,
             ifTags: String? = nil,
             leaseId: String? = nil,
             sourceContentMd5: IETF.RFC.`4648`.Base64.Bytes? = nil,
             tags: String? = nil,
-            immutabilityPolicyUntilDate: String? = nil,
+            immutabilityPolicyUntilDate: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             immutabilityPolicyMode: MicrosoftAzureStorageBlobContracts1.Request.CopyFromUrlHeaders.Values.ImmutabilityPolicyMode? = nil,
             legalHold: Bool? = nil,
             copySourceAuthorization: String? = nil,
@@ -2935,25 +2954,25 @@ extension MicrosoftAzureStorageBlobContracts1.Request {
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         public var leaseId: String?
         public var deleteSnapshots: MicrosoftAzureStorageBlobContracts1.Request.DeleteContainerBlobHeaders.Values.DeleteSnapshots?
-        public var ifModifiedSince: String?
-        public var ifUnmodifiedSince: String?
+        public var ifModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
+        public var ifUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         public var ifNoneMatch: String?
         public var ifMatch: String?
         public var ifTags: String?
-        public var accessTierIfModifiedSince: String?
-        public var accessTierIfUnmodifiedSince: String?
+        public var accessTierIfModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
+        public var accessTierIfUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
 
         public init(
             clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
             leaseId: String? = nil,
             deleteSnapshots: MicrosoftAzureStorageBlobContracts1.Request.DeleteContainerBlobHeaders.Values.DeleteSnapshots? = nil,
-            ifModifiedSince: String? = nil,
-            ifUnmodifiedSince: String? = nil,
+            ifModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
+            ifUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             ifNoneMatch: String? = nil,
             ifMatch: String? = nil,
             ifTags: String? = nil,
-            accessTierIfModifiedSince: String? = nil,
-            accessTierIfUnmodifiedSince: String? = nil
+            accessTierIfModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
+            accessTierIfUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil
         ) {
             self.clientRequestId = clientRequestId
             self.leaseId = leaseId
@@ -2992,8 +3011,8 @@ extension MicrosoftAzureStorageBlobContracts1.Request {
         public var encryptionKey: String?
         public var encryptionKeySha256: String?
         public var encryptionAlgorithm: String?
-        public var ifModifiedSince: String?
-        public var ifUnmodifiedSince: String?
+        public var ifModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
+        public var ifUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         public var ifNoneMatch: String?
         public var ifMatch: String?
         public var ifTags: String?
@@ -3004,8 +3023,8 @@ extension MicrosoftAzureStorageBlobContracts1.Request {
             encryptionKey: String? = nil,
             encryptionKeySha256: String? = nil,
             encryptionAlgorithm: String? = nil,
-            ifModifiedSince: String? = nil,
-            ifUnmodifiedSince: String? = nil,
+            ifModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
+            ifUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             ifNoneMatch: String? = nil,
             ifMatch: String? = nil,
             ifTags: String? = nil
@@ -3052,13 +3071,13 @@ extension MicrosoftAzureStorageBlobContracts1.Request {
         public var encryptionAlgorithm: String?
         public var encryptionScope: String?
         public var accessTier: MicrosoftAzureStorageBlobContracts1.Request.UploadBlockBlobFromUrlHeaders.Values.AccessTier?
-        public var ifModifiedSince: String?
-        public var ifUnmodifiedSince: String?
+        public var ifModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
+        public var ifUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         public var ifNoneMatch: String?
         public var ifMatch: String?
         public var ifTags: String?
-        public var sourceIfModifiedSince: String?
-        public var sourceIfUnmodifiedSince: String?
+        public var sourceIfModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
+        public var sourceIfUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         public var sourceIfMatch: String?
         public var sourceIfNoneMatch: String?
         public var sourceIfTags: String?
@@ -3090,13 +3109,13 @@ extension MicrosoftAzureStorageBlobContracts1.Request {
             encryptionAlgorithm: String? = nil,
             encryptionScope: String? = nil,
             accessTier: MicrosoftAzureStorageBlobContracts1.Request.UploadBlockBlobFromUrlHeaders.Values.AccessTier? = nil,
-            ifModifiedSince: String? = nil,
-            ifUnmodifiedSince: String? = nil,
+            ifModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
+            ifUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             ifNoneMatch: String? = nil,
             ifMatch: String? = nil,
             ifTags: String? = nil,
-            sourceIfModifiedSince: String? = nil,
-            sourceIfUnmodifiedSince: String? = nil,
+            sourceIfModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
+            sourceIfUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             sourceIfMatch: String? = nil,
             sourceIfNoneMatch: String? = nil,
             sourceIfTags: String? = nil,
@@ -3176,13 +3195,13 @@ extension MicrosoftAzureStorageBlobContracts1.Request {
         public var encryptionKeySha256: String?
         public var encryptionAlgorithm: String?
         public var encryptionScope: String?
-        public var ifModifiedSince: String?
-        public var ifUnmodifiedSince: String?
+        public var ifModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
+        public var ifUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         public var ifNoneMatch: String?
         public var ifMatch: String?
         public var ifTags: String?
         public var tags: String?
-        public var immutabilityPolicyUntilDate: String?
+        public var immutabilityPolicyUntilDate: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         public var immutabilityPolicyMode: MicrosoftAzureStorageBlobContracts1.Request.CreatePageBlobHeaders.Values.ImmutabilityPolicyMode?
         public var legalHold: Bool?
         public var accessTier: MicrosoftAzureStorageBlobContracts1.Request.CreatePageBlobHeaders.Values.AccessTier?
@@ -3203,13 +3222,13 @@ extension MicrosoftAzureStorageBlobContracts1.Request {
             encryptionKeySha256: String? = nil,
             encryptionAlgorithm: String? = nil,
             encryptionScope: String? = nil,
-            ifModifiedSince: String? = nil,
-            ifUnmodifiedSince: String? = nil,
+            ifModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
+            ifUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             ifNoneMatch: String? = nil,
             ifMatch: String? = nil,
             ifTags: String? = nil,
             tags: String? = nil,
-            immutabilityPolicyUntilDate: String? = nil,
+            immutabilityPolicyUntilDate: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             immutabilityPolicyMode: MicrosoftAzureStorageBlobContracts1.Request.CreatePageBlobHeaders.Values.ImmutabilityPolicyMode? = nil,
             legalHold: Bool? = nil,
             accessTier: MicrosoftAzureStorageBlobContracts1.Request.CreatePageBlobHeaders.Values.AccessTier? = nil,
@@ -3262,20 +3281,20 @@ extension MicrosoftAzureStorageBlobContracts1.Request {
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         public var accessTier: MicrosoftAzureStorageBlobContracts1.Request.StartCopyFromUrlHeaders.Values.AccessTier?
         public var rehydratePriority: MicrosoftAzureStorageBlobContracts1.Request.StartCopyFromUrlHeaders.Values.RehydratePriority?
-        public var sourceIfModifiedSince: String?
-        public var sourceIfUnmodifiedSince: String?
+        public var sourceIfModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
+        public var sourceIfUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         public var sourceIfMatch: String?
         public var sourceIfNoneMatch: String?
         public var sourceIfTags: String?
-        public var ifModifiedSince: String?
-        public var ifUnmodifiedSince: String?
+        public var ifModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
+        public var ifUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         public var ifNoneMatch: String?
         public var ifMatch: String?
         public var ifTags: String?
         public var leaseId: String?
         public var tags: String?
         public var sealBlob: Bool?
-        public var immutabilityPolicyUntilDate: String?
+        public var immutabilityPolicyUntilDate: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         public var immutabilityPolicyMode: MicrosoftAzureStorageBlobContracts1.Request.StartCopyFromUrlHeaders.Values.ImmutabilityPolicyMode?
         public var legalHold: Bool?
         public var metadata: [String: String]
@@ -3285,20 +3304,20 @@ extension MicrosoftAzureStorageBlobContracts1.Request {
             clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
             accessTier: MicrosoftAzureStorageBlobContracts1.Request.StartCopyFromUrlHeaders.Values.AccessTier? = nil,
             rehydratePriority: MicrosoftAzureStorageBlobContracts1.Request.StartCopyFromUrlHeaders.Values.RehydratePriority? = nil,
-            sourceIfModifiedSince: String? = nil,
-            sourceIfUnmodifiedSince: String? = nil,
+            sourceIfModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
+            sourceIfUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             sourceIfMatch: String? = nil,
             sourceIfNoneMatch: String? = nil,
             sourceIfTags: String? = nil,
-            ifModifiedSince: String? = nil,
-            ifUnmodifiedSince: String? = nil,
+            ifModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
+            ifUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             ifNoneMatch: String? = nil,
             ifMatch: String? = nil,
             ifTags: String? = nil,
             leaseId: String? = nil,
             tags: String? = nil,
             sealBlob: Bool? = nil,
-            immutabilityPolicyUntilDate: String? = nil,
+            immutabilityPolicyUntilDate: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             immutabilityPolicyMode: MicrosoftAzureStorageBlobContracts1.Request.StartCopyFromUrlHeaders.Values.ImmutabilityPolicyMode? = nil,
             legalHold: Bool? = nil,
             metadata: [String: String] = [:]
@@ -3353,13 +3372,13 @@ extension MicrosoftAzureStorageBlobContracts1.Request {
         public var encryptionKeySha256: String?
         public var encryptionAlgorithm: String?
         public var encryptionScope: String?
-        public var ifModifiedSince: String?
-        public var ifUnmodifiedSince: String?
+        public var ifModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
+        public var ifUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         public var ifNoneMatch: String?
         public var ifMatch: String?
         public var ifTags: String?
         public var tags: String?
-        public var immutabilityPolicyUntilDate: String?
+        public var immutabilityPolicyUntilDate: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         public var immutabilityPolicyMode: MicrosoftAzureStorageBlobContracts1.Request.CreateAppendBlobHeaders.Values.ImmutabilityPolicyMode?
         public var legalHold: Bool?
         public var metadata: [String: String]
@@ -3377,13 +3396,13 @@ extension MicrosoftAzureStorageBlobContracts1.Request {
             encryptionKeySha256: String? = nil,
             encryptionAlgorithm: String? = nil,
             encryptionScope: String? = nil,
-            ifModifiedSince: String? = nil,
-            ifUnmodifiedSince: String? = nil,
+            ifModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
+            ifUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             ifNoneMatch: String? = nil,
             ifMatch: String? = nil,
             ifTags: String? = nil,
             tags: String? = nil,
-            immutabilityPolicyUntilDate: String? = nil,
+            immutabilityPolicyUntilDate: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             immutabilityPolicyMode: MicrosoftAzureStorageBlobContracts1.Request.CreateAppendBlobHeaders.Values.ImmutabilityPolicyMode? = nil,
             legalHold: Bool? = nil,
             metadata: [String: String] = [:]
@@ -3441,13 +3460,13 @@ extension MicrosoftAzureStorageBlobContracts1.Request {
         public var encryptionAlgorithm: String?
         public var encryptionScope: String?
         public var accessTier: MicrosoftAzureStorageBlobContracts1.Request.UploadBlockBlobHeaders.Values.AccessTier?
-        public var ifModifiedSince: String?
-        public var ifUnmodifiedSince: String?
+        public var ifModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
+        public var ifUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         public var ifNoneMatch: String?
         public var ifMatch: String?
         public var ifTags: String?
         public var tags: String?
-        public var immutabilityPolicyUntilDate: String?
+        public var immutabilityPolicyUntilDate: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         public var immutabilityPolicyMode: MicrosoftAzureStorageBlobContracts1.Request.UploadBlockBlobHeaders.Values.ImmutabilityPolicyMode?
         public var legalHold: Bool?
         public var contentCrc64: IETF.RFC.`4648`.Base64.Bytes?
@@ -3470,13 +3489,13 @@ extension MicrosoftAzureStorageBlobContracts1.Request {
             encryptionAlgorithm: String? = nil,
             encryptionScope: String? = nil,
             accessTier: MicrosoftAzureStorageBlobContracts1.Request.UploadBlockBlobHeaders.Values.AccessTier? = nil,
-            ifModifiedSince: String? = nil,
-            ifUnmodifiedSince: String? = nil,
+            ifModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
+            ifUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             ifNoneMatch: String? = nil,
             ifMatch: String? = nil,
             ifTags: String? = nil,
             tags: String? = nil,
-            immutabilityPolicyUntilDate: String? = nil,
+            immutabilityPolicyUntilDate: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             immutabilityPolicyMode: MicrosoftAzureStorageBlobContracts1.Request.UploadBlockBlobHeaders.Values.ImmutabilityPolicyMode? = nil,
             legalHold: Bool? = nil,
             contentCrc64: IETF.RFC.`4648`.Base64.Bytes? = nil,
@@ -3704,9 +3723,9 @@ extension MicrosoftAzureStorageBlobContracts1.Request.UploadPagesFromUrlHeaders 
         @Named("x-ms-if-sequence-number-eq")
         public var ifSequenceNumberEq: Int64?
         @Named("If-Modified-Since")
-        public var ifModifiedSince: String?
+        public var ifModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("If-Unmodified-Since")
-        public var ifUnmodifiedSince: String?
+        public var ifUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("If-None-Match")
         public var ifNoneMatch: String?
         @Named("If-Match")
@@ -3714,9 +3733,9 @@ extension MicrosoftAzureStorageBlobContracts1.Request.UploadPagesFromUrlHeaders 
         @Named("x-ms-if-tags")
         public var ifTags: String?
         @Named("x-ms-source-if-modified-since")
-        public var sourceIfModifiedSince: String?
+        public var sourceIfModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("x-ms-source-if-unmodified-since")
-        public var sourceIfUnmodifiedSince: String?
+        public var sourceIfUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("x-ms-source-if-match")
         public var sourceIfMatch: String?
         @Named("x-ms-source-if-none-match")
@@ -3747,13 +3766,13 @@ extension MicrosoftAzureStorageBlobContracts1.Request.UploadPagesFromUrlHeaders 
             ifSequenceNumberLe: Int64? = nil,
             ifSequenceNumberLt: Int64? = nil,
             ifSequenceNumberEq: Int64? = nil,
-            ifModifiedSince: String? = nil,
-            ifUnmodifiedSince: String? = nil,
+            ifModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
+            ifUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             ifNoneMatch: String? = nil,
             ifMatch: String? = nil,
             ifTags: String? = nil,
-            sourceIfModifiedSince: String? = nil,
-            sourceIfUnmodifiedSince: String? = nil,
+            sourceIfModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
+            sourceIfUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             sourceIfMatch: String? = nil,
             sourceIfNoneMatch: String? = nil,
             copySourceAuthorization: String? = nil,
@@ -3809,13 +3828,13 @@ extension MicrosoftAzureStorageBlobContracts1.Request.UploadPagesFromUrlHeaders 
             ifSequenceNumberLe: Int64?,
             ifSequenceNumberLt: Int64?,
             ifSequenceNumberEq: Int64?,
-            ifModifiedSince: String?,
-            ifUnmodifiedSince: String?,
+            ifModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?,
+            ifUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?,
             ifNoneMatch: String?,
             ifMatch: String?,
             ifTags: String?,
-            sourceIfModifiedSince: String?,
-            sourceIfUnmodifiedSince: String?,
+            sourceIfModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?,
+            sourceIfUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?,
             sourceIfMatch: String?,
             sourceIfNoneMatch: String?,
             copySourceAuthorization: String?,
@@ -3942,9 +3961,9 @@ extension MicrosoftAzureStorageBlobContracts1.Request.ChangeLeaseContainerBlobHe
         @Named("x-ms-client-request-id")
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         @Named("If-Modified-Since")
-        public var ifModifiedSince: String?
+        public var ifModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("If-Unmodified-Since")
-        public var ifUnmodifiedSince: String?
+        public var ifUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("If-None-Match")
         public var ifNoneMatch: String?
         @Named("If-Match")
@@ -3956,8 +3975,8 @@ extension MicrosoftAzureStorageBlobContracts1.Request.ChangeLeaseContainerBlobHe
             leaseId: String,
             proposedLeaseId: String,
             clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
-            ifModifiedSince: String? = nil,
-            ifUnmodifiedSince: String? = nil,
+            ifModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
+            ifUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             ifNoneMatch: String? = nil,
             ifMatch: String? = nil,
             ifTags: String? = nil
@@ -4169,9 +4188,9 @@ extension MicrosoftAzureStorageBlobContracts1.Request.StageBlockFromUrlHeaders {
         @Named("x-ms-lease-id")
         public var leaseId: String?
         @Named("x-ms-source-if-modified-since")
-        public var sourceIfModifiedSince: String?
+        public var sourceIfModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("x-ms-source-if-unmodified-since")
-        public var sourceIfUnmodifiedSince: String?
+        public var sourceIfUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("x-ms-source-if-match")
         public var sourceIfMatch: String?
         @Named("x-ms-source-if-none-match")
@@ -4198,8 +4217,8 @@ extension MicrosoftAzureStorageBlobContracts1.Request.StageBlockFromUrlHeaders {
             encryptionAlgorithm: String? = nil,
             encryptionScope: String? = nil,
             leaseId: String? = nil,
-            sourceIfModifiedSince: String? = nil,
-            sourceIfUnmodifiedSince: String? = nil,
+            sourceIfModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
+            sourceIfUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             sourceIfMatch: String? = nil,
             sourceIfNoneMatch: String? = nil,
             copySourceAuthorization: String? = nil,
@@ -4362,9 +4381,9 @@ extension MicrosoftAzureStorageBlobContracts1.Request.AcquireLeaseContainerBlobH
         @Named("x-ms-proposed-lease-id")
         public var proposedLeaseId: String?
         @Named("If-Modified-Since")
-        public var ifModifiedSince: String?
+        public var ifModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("If-Unmodified-Since")
-        public var ifUnmodifiedSince: String?
+        public var ifUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("If-None-Match")
         public var ifNoneMatch: String?
         @Named("If-Match")
@@ -4376,8 +4395,8 @@ extension MicrosoftAzureStorageBlobContracts1.Request.AcquireLeaseContainerBlobH
             leaseDuration: Int32,
             clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
             proposedLeaseId: String? = nil,
-            ifModifiedSince: String? = nil,
-            ifUnmodifiedSince: String? = nil,
+            ifModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
+            ifUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             ifNoneMatch: String? = nil,
             ifMatch: String? = nil,
             ifTags: String? = nil
@@ -4426,9 +4445,9 @@ extension MicrosoftAzureStorageBlobContracts1.Request.ReleaseLeaseContainerBlobH
         @Named("x-ms-client-request-id")
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         @Named("If-Modified-Since")
-        public var ifModifiedSince: String?
+        public var ifModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("If-Unmodified-Since")
-        public var ifUnmodifiedSince: String?
+        public var ifUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("If-None-Match")
         public var ifNoneMatch: String?
         @Named("If-Match")
@@ -4439,8 +4458,8 @@ extension MicrosoftAzureStorageBlobContracts1.Request.ReleaseLeaseContainerBlobH
         public init(
             leaseId: String,
             clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
-            ifModifiedSince: String? = nil,
-            ifUnmodifiedSince: String? = nil,
+            ifModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
+            ifUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             ifNoneMatch: String? = nil,
             ifMatch: String? = nil,
             ifTags: String? = nil
@@ -4488,9 +4507,9 @@ extension MicrosoftAzureStorageBlobContracts1.Request.RenewLeaseContainerBlobHea
         @Named("x-ms-client-request-id")
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         @Named("If-Modified-Since")
-        public var ifModifiedSince: String?
+        public var ifModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("If-Unmodified-Since")
-        public var ifUnmodifiedSince: String?
+        public var ifUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("If-None-Match")
         public var ifNoneMatch: String?
         @Named("If-Match")
@@ -4501,8 +4520,8 @@ extension MicrosoftAzureStorageBlobContracts1.Request.RenewLeaseContainerBlobHea
         public init(
             leaseId: String,
             clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
-            ifModifiedSince: String? = nil,
-            ifUnmodifiedSince: String? = nil,
+            ifModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
+            ifUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             ifNoneMatch: String? = nil,
             ifMatch: String? = nil,
             ifTags: String? = nil
@@ -4667,9 +4686,9 @@ extension MicrosoftAzureStorageBlobContracts1.Request.UploadPagesHeaders {
         @Named("x-ms-if-sequence-number-eq")
         public var ifSequenceNumberEq: Int64?
         @Named("If-Modified-Since")
-        public var ifModifiedSince: String?
+        public var ifModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("If-Unmodified-Since")
-        public var ifUnmodifiedSince: String?
+        public var ifUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("If-None-Match")
         public var ifNoneMatch: String?
         @Named("If-Match")
@@ -4694,8 +4713,8 @@ extension MicrosoftAzureStorageBlobContracts1.Request.UploadPagesHeaders {
             ifSequenceNumberLe: Int64? = nil,
             ifSequenceNumberLt: Int64? = nil,
             ifSequenceNumberEq: Int64? = nil,
-            ifModifiedSince: String? = nil,
-            ifUnmodifiedSince: String? = nil,
+            ifModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
+            ifUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             ifNoneMatch: String? = nil,
             ifMatch: String? = nil,
             ifTags: String? = nil,
@@ -4738,8 +4757,8 @@ extension MicrosoftAzureStorageBlobContracts1.Request.UploadPagesHeaders {
             ifSequenceNumberLe: Int64?,
             ifSequenceNumberLt: Int64?,
             ifSequenceNumberEq: Int64?,
-            ifModifiedSince: String?,
-            ifUnmodifiedSince: String?,
+            ifModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?,
+            ifUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?,
             ifNoneMatch: String?,
             ifMatch: String?,
             ifTags: String?,
@@ -4942,9 +4961,9 @@ extension MicrosoftAzureStorageBlobContracts1.Request.ClearPagesHeaders {
         @Named("x-ms-if-sequence-number-eq")
         public var ifSequenceNumberEq: Int64?
         @Named("If-Modified-Since")
-        public var ifModifiedSince: String?
+        public var ifModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("If-Unmodified-Since")
-        public var ifUnmodifiedSince: String?
+        public var ifUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("If-None-Match")
         public var ifNoneMatch: String?
         @Named("If-Match")
@@ -4963,8 +4982,8 @@ extension MicrosoftAzureStorageBlobContracts1.Request.ClearPagesHeaders {
             ifSequenceNumberLe: Int64? = nil,
             ifSequenceNumberLt: Int64? = nil,
             ifSequenceNumberEq: Int64? = nil,
-            ifModifiedSince: String? = nil,
-            ifUnmodifiedSince: String? = nil,
+            ifModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
+            ifUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             ifNoneMatch: String? = nil,
             ifMatch: String? = nil,
             ifTags: String? = nil
@@ -5228,9 +5247,9 @@ extension MicrosoftAzureStorageBlobContracts1.Request.AppendBlockFromUrlHeaders 
         @Named("x-ms-blob-condition-appendpos")
         public var blobConditionAppendpos: Int64?
         @Named("If-Modified-Since")
-        public var ifModifiedSince: String?
+        public var ifModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("If-Unmodified-Since")
-        public var ifUnmodifiedSince: String?
+        public var ifUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("If-None-Match")
         public var ifNoneMatch: String?
         @Named("If-Match")
@@ -5238,9 +5257,9 @@ extension MicrosoftAzureStorageBlobContracts1.Request.AppendBlockFromUrlHeaders 
         @Named("x-ms-if-tags")
         public var ifTags: String?
         @Named("x-ms-source-if-modified-since")
-        public var sourceIfModifiedSince: String?
+        public var sourceIfModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("x-ms-source-if-unmodified-since")
-        public var sourceIfUnmodifiedSince: String?
+        public var sourceIfUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("x-ms-source-if-match")
         public var sourceIfMatch: String?
         @Named("x-ms-source-if-none-match")
@@ -5270,13 +5289,13 @@ extension MicrosoftAzureStorageBlobContracts1.Request.AppendBlockFromUrlHeaders 
             leaseId: String? = nil,
             blobConditionMaxsize: Int64? = nil,
             blobConditionAppendpos: Int64? = nil,
-            ifModifiedSince: String? = nil,
-            ifUnmodifiedSince: String? = nil,
+            ifModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
+            ifUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             ifNoneMatch: String? = nil,
             ifMatch: String? = nil,
             ifTags: String? = nil,
-            sourceIfModifiedSince: String? = nil,
-            sourceIfUnmodifiedSince: String? = nil,
+            sourceIfModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
+            sourceIfUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             sourceIfMatch: String? = nil,
             sourceIfNoneMatch: String? = nil,
             copySourceAuthorization: String? = nil,
@@ -5532,12 +5551,12 @@ extension MicrosoftAzureStorageBlobContracts1.Request.SetExpiryHeaders {
         @Named("x-ms-client-request-id")
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         @Named("x-ms-expiry-time")
-        public var expiryTime: String?
+        public var expiryTime: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
 
         public init(
             expiryOption: MicrosoftAzureStorageBlobContracts1.Request.SetExpiryHeaders.Values.ExpiryOption,
             clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
-            expiryTime: String? = nil
+            expiryTime: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil
         ) {
             self.expiryOption = expiryOption
             self.clientRequestId = clientRequestId
@@ -5583,18 +5602,18 @@ extension MicrosoftAzureStorageBlobContracts1.Request.SetImmutabilityPolicyHeade
     @Form(keys: .snake, arrays: .repeated)
     public struct Values: Hashable, Sendable, Form.Coded {
         @Named("x-ms-immutability-policy-until-date")
-        public var immutabilityPolicyUntilDate: String
+        public var immutabilityPolicyUntilDate: Coder::Coder.Text<IETF.RFC.`9110`.Date>
         @Named("x-ms-client-request-id")
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         @Named("If-Unmodified-Since")
-        public var ifUnmodifiedSince: String?
+        public var ifUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("x-ms-immutability-policy-mode")
         public var immutabilityPolicyMode: MicrosoftAzureStorageBlobContracts1.Request.SetImmutabilityPolicyHeaders.Values.ImmutabilityPolicyMode?
 
         public init(
-            immutabilityPolicyUntilDate: String,
+            immutabilityPolicyUntilDate: Coder::Coder.Text<IETF.RFC.`9110`.Date>,
             clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
-            ifUnmodifiedSince: String? = nil,
+            ifUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             immutabilityPolicyMode: MicrosoftAzureStorageBlobContracts1.Request.SetImmutabilityPolicyHeaders.Values.ImmutabilityPolicyMode? = nil
         ) {
             self.immutabilityPolicyUntilDate = immutabilityPolicyUntilDate
@@ -5645,9 +5664,9 @@ extension MicrosoftAzureStorageBlobContracts1.Request.CopyIncrementalHeaders {
         @Named("x-ms-client-request-id")
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         @Named("If-Modified-Since")
-        public var ifModifiedSince: String?
+        public var ifModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("If-Unmodified-Since")
-        public var ifUnmodifiedSince: String?
+        public var ifUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("If-None-Match")
         public var ifNoneMatch: String?
         @Named("If-Match")
@@ -5658,8 +5677,8 @@ extension MicrosoftAzureStorageBlobContracts1.Request.CopyIncrementalHeaders {
         public init(
             copySource: String,
             clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
-            ifModifiedSince: String? = nil,
-            ifUnmodifiedSince: String? = nil,
+            ifModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
+            ifUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             ifNoneMatch: String? = nil,
             ifMatch: String? = nil,
             ifTags: String? = nil
@@ -5705,11 +5724,17 @@ extension MicrosoftAzureStorageBlobContracts1.Request.ChangeLeaseContainerQueryH
         @Named("x-ms-client-request-id")
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         @Named("If-Modified-Since")
-        public var ifModifiedSince: String?
+        public var ifModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("If-Unmodified-Since")
-        public var ifUnmodifiedSince: String?
+        public var ifUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
 
-        public init(leaseId: String, proposedLeaseId: String, clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil, ifModifiedSince: String? = nil, ifUnmodifiedSince: String? = nil) {
+        public init(
+            leaseId: String,
+            proposedLeaseId: String,
+            clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
+            ifModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
+            ifUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil
+        ) {
             self.leaseId = leaseId
             self.proposedLeaseId = proposedLeaseId
             self.clientRequestId = clientRequestId
@@ -5751,16 +5776,16 @@ extension MicrosoftAzureStorageBlobContracts1.Request.AcquireLeaseContainerQuery
         @Named("x-ms-proposed-lease-id")
         public var proposedLeaseId: String?
         @Named("If-Modified-Since")
-        public var ifModifiedSince: String?
+        public var ifModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("If-Unmodified-Since")
-        public var ifUnmodifiedSince: String?
+        public var ifUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
 
         public init(
             leaseDuration: Int32,
             clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
             proposedLeaseId: String? = nil,
-            ifModifiedSince: String? = nil,
-            ifUnmodifiedSince: String? = nil
+            ifModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
+            ifUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil
         ) {
             self.leaseDuration = leaseDuration
             self.clientRequestId = clientRequestId
@@ -5793,11 +5818,16 @@ extension MicrosoftAzureStorageBlobContracts1.Request.ReleaseLeaseContainerQuery
         @Named("x-ms-client-request-id")
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         @Named("If-Modified-Since")
-        public var ifModifiedSince: String?
+        public var ifModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("If-Unmodified-Since")
-        public var ifUnmodifiedSince: String?
+        public var ifUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
 
-        public init(leaseId: String, clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil, ifModifiedSince: String? = nil, ifUnmodifiedSince: String? = nil) {
+        public init(
+            leaseId: String,
+            clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
+            ifModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
+            ifUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil
+        ) {
             self.leaseId = leaseId
             self.clientRequestId = clientRequestId
             self.ifModifiedSince = ifModifiedSince
@@ -5828,11 +5858,16 @@ extension MicrosoftAzureStorageBlobContracts1.Request.RenewLeaseContainerQueryHe
         @Named("x-ms-client-request-id")
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         @Named("If-Modified-Since")
-        public var ifModifiedSince: String?
+        public var ifModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("If-Unmodified-Since")
-        public var ifUnmodifiedSince: String?
+        public var ifUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
 
-        public init(leaseId: String, clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil, ifModifiedSince: String? = nil, ifUnmodifiedSince: String? = nil) {
+        public init(
+            leaseId: String,
+            clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
+            ifModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
+            ifUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil
+        ) {
             self.leaseId = leaseId
             self.clientRequestId = clientRequestId
             self.ifModifiedSince = ifModifiedSince
@@ -5861,13 +5896,18 @@ extension MicrosoftAzureStorageBlobContracts1.Request.BreakLeaseContainerQueryHe
         @Named("x-ms-client-request-id")
         public var clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         @Named("If-Modified-Since")
-        public var ifModifiedSince: String?
+        public var ifModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("If-Unmodified-Since")
-        public var ifUnmodifiedSince: String?
+        public var ifUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("x-ms-lease-break-period")
         public var leaseBreakPeriod: Int32?
 
-        public init(clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil, ifModifiedSince: String? = nil, ifUnmodifiedSince: String? = nil, leaseBreakPeriod: Int32? = nil) {
+        public init(
+            clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
+            ifModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
+            ifUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
+            leaseBreakPeriod: Int32? = nil
+        ) {
             self.clientRequestId = clientRequestId
             self.ifModifiedSince = ifModifiedSince
             self.ifUnmodifiedSince = ifUnmodifiedSince
@@ -5916,9 +5956,9 @@ extension MicrosoftAzureStorageBlobContracts1.Request.BreakLeaseContainerBlobHea
         @Named("x-ms-lease-break-period")
         public var leaseBreakPeriod: Int32?
         @Named("If-Modified-Since")
-        public var ifModifiedSince: String?
+        public var ifModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("If-Unmodified-Since")
-        public var ifUnmodifiedSince: String?
+        public var ifUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("If-None-Match")
         public var ifNoneMatch: String?
         @Named("If-Match")
@@ -5929,8 +5969,8 @@ extension MicrosoftAzureStorageBlobContracts1.Request.BreakLeaseContainerBlobHea
         public init(
             clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
             leaseBreakPeriod: Int32? = nil,
-            ifModifiedSince: String? = nil,
-            ifUnmodifiedSince: String? = nil,
+            ifModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
+            ifUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             ifNoneMatch: String? = nil,
             ifMatch: String? = nil,
             ifTags: String? = nil
@@ -6111,9 +6151,9 @@ extension MicrosoftAzureStorageBlobContracts1.Request.ResizeHeaders {
         @Named("x-ms-encryption-scope")
         public var encryptionScope: String?
         @Named("If-Modified-Since")
-        public var ifModifiedSince: String?
+        public var ifModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("If-Unmodified-Since")
-        public var ifUnmodifiedSince: String?
+        public var ifUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("If-None-Match")
         public var ifNoneMatch: String?
         @Named("If-Match")
@@ -6129,8 +6169,8 @@ extension MicrosoftAzureStorageBlobContracts1.Request.ResizeHeaders {
             encryptionKeySha256: String? = nil,
             encryptionAlgorithm: String? = nil,
             encryptionScope: String? = nil,
-            ifModifiedSince: String? = nil,
-            ifUnmodifiedSince: String? = nil,
+            ifModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
+            ifUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             ifNoneMatch: String? = nil,
             ifMatch: String? = nil,
             ifTags: String? = nil
@@ -6244,9 +6284,9 @@ extension MicrosoftAzureStorageBlobContracts1.Request.SetSequenceNumberHeaders {
         @Named("x-ms-lease-id")
         public var leaseId: String?
         @Named("If-Modified-Since")
-        public var ifModifiedSince: String?
+        public var ifModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("If-Unmodified-Since")
-        public var ifUnmodifiedSince: String?
+        public var ifUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("If-None-Match")
         public var ifNoneMatch: String?
         @Named("If-Match")
@@ -6260,8 +6300,8 @@ extension MicrosoftAzureStorageBlobContracts1.Request.SetSequenceNumberHeaders {
             sequenceNumberAction: MicrosoftAzureStorageBlobContracts1.Request.SetSequenceNumberHeaders.Values.SequenceNumberAction,
             clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
             leaseId: String? = nil,
-            ifModifiedSince: String? = nil,
-            ifUnmodifiedSince: String? = nil,
+            ifModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
+            ifUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             ifNoneMatch: String? = nil,
             ifMatch: String? = nil,
             ifTags: String? = nil,
@@ -6449,9 +6489,9 @@ extension MicrosoftAzureStorageBlobContracts1.Request.GetLayoutHeaders {
         @Named("x-ms-if-tags")
         public var ifTags: String?
         @Named("If-Modified-Since")
-        public var ifModifiedSince: String?
+        public var ifModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("If-Unmodified-Since")
-        public var ifUnmodifiedSince: String?
+        public var ifUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("If-Match")
         public var ifMatch: String?
         @Named("If-None-Match")
@@ -6468,8 +6508,8 @@ extension MicrosoftAzureStorageBlobContracts1.Request.GetLayoutHeaders {
             range: String? = nil,
             leaseId: String? = nil,
             ifTags: String? = nil,
-            ifModifiedSince: String? = nil,
-            ifUnmodifiedSince: String? = nil,
+            ifModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
+            ifUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             ifMatch: String? = nil,
             ifNoneMatch: String? = nil,
             encryptionKey: String? = nil,
@@ -6557,9 +6597,9 @@ extension MicrosoftAzureStorageBlobContracts1.Request.GetPageRangesHeaders {
         @Named("x-ms-lease-id")
         public var leaseId: String?
         @Named("If-Modified-Since")
-        public var ifModifiedSince: String?
+        public var ifModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("If-Unmodified-Since")
-        public var ifUnmodifiedSince: String?
+        public var ifUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("If-None-Match")
         public var ifNoneMatch: String?
         @Named("If-Match")
@@ -6571,8 +6611,8 @@ extension MicrosoftAzureStorageBlobContracts1.Request.GetPageRangesHeaders {
             clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
             range: String? = nil,
             leaseId: String? = nil,
-            ifModifiedSince: String? = nil,
-            ifUnmodifiedSince: String? = nil,
+            ifModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
+            ifUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             ifNoneMatch: String? = nil,
             ifMatch: String? = nil,
             ifTags: String? = nil
@@ -6713,9 +6753,9 @@ extension MicrosoftAzureStorageBlobContracts1.Request.AppendBlockHeaders {
         @Named("x-ms-encryption-scope")
         public var encryptionScope: String?
         @Named("If-Modified-Since")
-        public var ifModifiedSince: String?
+        public var ifModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("If-Unmodified-Since")
-        public var ifUnmodifiedSince: String?
+        public var ifUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("If-None-Match")
         public var ifNoneMatch: String?
         @Named("If-Match")
@@ -6738,8 +6778,8 @@ extension MicrosoftAzureStorageBlobContracts1.Request.AppendBlockHeaders {
             encryptionKeySha256: String? = nil,
             encryptionAlgorithm: String? = nil,
             encryptionScope: String? = nil,
-            ifModifiedSince: String? = nil,
-            ifUnmodifiedSince: String? = nil,
+            ifModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
+            ifUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             ifNoneMatch: String? = nil,
             ifMatch: String? = nil,
             ifTags: String? = nil,
@@ -6996,9 +7036,9 @@ extension MicrosoftAzureStorageBlobContracts1.Request.CommitBlockListHeaders {
         @Named("x-ms-access-tier")
         public var accessTier: MicrosoftAzureStorageBlobContracts1.Request.CommitBlockListHeaders.Values.AccessTier?
         @Named("If-Modified-Since")
-        public var ifModifiedSince: String?
+        public var ifModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("If-Unmodified-Since")
-        public var ifUnmodifiedSince: String?
+        public var ifUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("If-None-Match")
         public var ifNoneMatch: String?
         @Named("If-Match")
@@ -7008,7 +7048,7 @@ extension MicrosoftAzureStorageBlobContracts1.Request.CommitBlockListHeaders {
         @Named("x-ms-tags")
         public var tags: String?
         @Named("x-ms-immutability-policy-until-date")
-        public var immutabilityPolicyUntilDate: String?
+        public var immutabilityPolicyUntilDate: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("x-ms-immutability-policy-mode")
         public var immutabilityPolicyMode: MicrosoftAzureStorageBlobContracts1.Request.CommitBlockListHeaders.Values.ImmutabilityPolicyMode?
         @Named("x-ms-legal-hold")
@@ -7030,13 +7070,13 @@ extension MicrosoftAzureStorageBlobContracts1.Request.CommitBlockListHeaders {
             encryptionAlgorithm: String? = nil,
             encryptionScope: String? = nil,
             accessTier: MicrosoftAzureStorageBlobContracts1.Request.CommitBlockListHeaders.Values.AccessTier? = nil,
-            ifModifiedSince: String? = nil,
-            ifUnmodifiedSince: String? = nil,
+            ifModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
+            ifUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             ifNoneMatch: String? = nil,
             ifMatch: String? = nil,
             ifTags: String? = nil,
             tags: String? = nil,
-            immutabilityPolicyUntilDate: String? = nil,
+            immutabilityPolicyUntilDate: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             immutabilityPolicyMode: MicrosoftAzureStorageBlobContracts1.Request.CommitBlockListHeaders.Values.ImmutabilityPolicyMode? = nil,
             legalHold: Bool? = nil
         ) {
@@ -7100,25 +7140,6 @@ extension MicrosoftAzureStorageBlobContracts1.Request.CommitBlockListHeaders: Sw
                 "metadata": metadata as Any,
             ],
             displayStyle: .struct
-        )
-    }
-}
-
-extension MicrosoftAzureStorageBlobContracts1.Request.CommitBlockList {
-    public static var markup: XML.Coder<Self> {
-        .init(
-            read: { (xml: XML) throws(XML.Error) in
-                Self(
-                    committed: try XML.Member(each: "Committed", XML.Coder(form: IETF.RFC.`4648`.Base64.Bytes.self)).optional(in: xml),
-                    uncommitted: try XML.Member(each: "Uncommitted", XML.Coder(form: IETF.RFC.`4648`.Base64.Bytes.self)).optional(in: xml),
-                    latest: try XML.Member(each: "Latest", XML.Coder(form: IETF.RFC.`4648`.Base64.Bytes.self)).optional(in: xml)
-                )
-            },
-            write: { (value: Self, xml: inout XML) throws(XML.Error) in
-                try XML.Member(each: "Committed", XML.Coder(form: IETF.RFC.`4648`.Base64.Bytes.self)).write(value.committed, into: &xml)
-                try XML.Member(each: "Uncommitted", XML.Coder(form: IETF.RFC.`4648`.Base64.Bytes.self)).write(value.uncommitted, into: &xml)
-                try XML.Member(each: "Latest", XML.Coder(form: IETF.RFC.`4648`.Base64.Bytes.self)).write(value.latest, into: &xml)
-            }
         )
     }
 }
@@ -7216,9 +7237,9 @@ extension MicrosoftAzureStorageBlobContracts1.Request.SetMetadataContainerBlobHe
         @Named("x-ms-encryption-scope")
         public var encryptionScope: String?
         @Named("If-Modified-Since")
-        public var ifModifiedSince: String?
+        public var ifModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("If-Unmodified-Since")
-        public var ifUnmodifiedSince: String?
+        public var ifUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("If-None-Match")
         public var ifNoneMatch: String?
         @Named("If-Match")
@@ -7233,8 +7254,8 @@ extension MicrosoftAzureStorageBlobContracts1.Request.SetMetadataContainerBlobHe
             encryptionKeySha256: String? = nil,
             encryptionAlgorithm: String? = nil,
             encryptionScope: String? = nil,
-            ifModifiedSince: String? = nil,
-            ifUnmodifiedSince: String? = nil,
+            ifModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
+            ifUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             ifNoneMatch: String? = nil,
             ifMatch: String? = nil,
             ifTags: String? = nil
@@ -7363,9 +7384,9 @@ extension MicrosoftAzureStorageBlobContracts1.Request.QueryHeaders {
         @Named("x-ms-encryption-algorithm")
         public var encryptionAlgorithm: String?
         @Named("If-Modified-Since")
-        public var ifModifiedSince: String?
+        public var ifModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("If-Unmodified-Since")
-        public var ifUnmodifiedSince: String?
+        public var ifUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("If-None-Match")
         public var ifNoneMatch: String?
         @Named("If-Match")
@@ -7379,8 +7400,8 @@ extension MicrosoftAzureStorageBlobContracts1.Request.QueryHeaders {
             encryptionKey: String? = nil,
             encryptionKeySha256: String? = nil,
             encryptionAlgorithm: String? = nil,
-            ifModifiedSince: String? = nil,
-            ifUnmodifiedSince: String? = nil,
+            ifModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
+            ifUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             ifNoneMatch: String? = nil,
             ifMatch: String? = nil,
             ifTags: String? = nil
@@ -7531,9 +7552,9 @@ extension MicrosoftAzureStorageBlobContracts1.Request.SetPropertiesContainerHead
         @Named("x-ms-blob-content-disposition")
         public var blobContentDisposition: String?
         @Named("If-Modified-Since")
-        public var ifModifiedSince: String?
+        public var ifModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("If-Unmodified-Since")
-        public var ifUnmodifiedSince: String?
+        public var ifUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("If-None-Match")
         public var ifNoneMatch: String?
         @Named("If-Match")
@@ -7550,8 +7571,8 @@ extension MicrosoftAzureStorageBlobContracts1.Request.SetPropertiesContainerHead
             blobContentLanguage: String? = nil,
             leaseId: String? = nil,
             blobContentDisposition: String? = nil,
-            ifModifiedSince: String? = nil,
-            ifUnmodifiedSince: String? = nil,
+            ifModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
+            ifUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             ifNoneMatch: String? = nil,
             ifMatch: String? = nil,
             ifTags: String? = nil
@@ -7613,9 +7634,9 @@ extension MicrosoftAzureStorageBlobContracts1.Request.SealHeaders {
         @Named("x-ms-lease-id")
         public var leaseId: String?
         @Named("If-Modified-Since")
-        public var ifModifiedSince: String?
+        public var ifModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("If-Unmodified-Since")
-        public var ifUnmodifiedSince: String?
+        public var ifUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("If-None-Match")
         public var ifNoneMatch: String?
         @Named("If-Match")
@@ -7626,8 +7647,8 @@ extension MicrosoftAzureStorageBlobContracts1.Request.SealHeaders {
         public init(
             clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
             leaseId: String? = nil,
-            ifModifiedSince: String? = nil,
-            ifUnmodifiedSince: String? = nil,
+            ifModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
+            ifUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             ifNoneMatch: String? = nil,
             ifMatch: String? = nil,
             blobConditionAppendpos: Int64? = nil
@@ -7693,9 +7714,9 @@ extension MicrosoftAzureStorageBlobContracts1.Request.GetPageRangesDiffHeaders {
         @Named("x-ms-lease-id")
         public var leaseId: String?
         @Named("If-Modified-Since")
-        public var ifModifiedSince: String?
+        public var ifModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("If-Unmodified-Since")
-        public var ifUnmodifiedSince: String?
+        public var ifUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("If-None-Match")
         public var ifNoneMatch: String?
         @Named("If-Match")
@@ -7708,8 +7729,8 @@ extension MicrosoftAzureStorageBlobContracts1.Request.GetPageRangesDiffHeaders {
             previousSnapshotUrl: String? = nil,
             range: String? = nil,
             leaseId: String? = nil,
-            ifModifiedSince: String? = nil,
-            ifUnmodifiedSince: String? = nil,
+            ifModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
+            ifUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             ifNoneMatch: String? = nil,
             ifMatch: String? = nil,
             ifTags: String? = nil
@@ -7818,9 +7839,9 @@ extension MicrosoftAzureStorageBlobContracts1.Request.CreateSnapshotHeaders {
         @Named("x-ms-encryption-scope")
         public var encryptionScope: String?
         @Named("If-Modified-Since")
-        public var ifModifiedSince: String?
+        public var ifModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("If-Unmodified-Since")
-        public var ifUnmodifiedSince: String?
+        public var ifUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("If-None-Match")
         public var ifNoneMatch: String?
         @Named("If-Match")
@@ -7836,8 +7857,8 @@ extension MicrosoftAzureStorageBlobContracts1.Request.CreateSnapshotHeaders {
             encryptionKeySha256: String? = nil,
             encryptionAlgorithm: String? = nil,
             encryptionScope: String? = nil,
-            ifModifiedSince: String? = nil,
-            ifUnmodifiedSince: String? = nil,
+            ifModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
+            ifUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             ifNoneMatch: String? = nil,
             ifMatch: String? = nil,
             ifTags: String? = nil,
@@ -7943,9 +7964,9 @@ extension MicrosoftAzureStorageBlobContracts1.Request.SetTagsHeaders {
         @Named("x-ms-lease-id")
         public var leaseId: String?
         @Named("x-ms-blob-if-modified-since")
-        public var blobIfModifiedSince: String?
+        public var blobIfModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("x-ms-blob-if-unmodified-since")
-        public var blobIfUnmodifiedSince: String?
+        public var blobIfUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("x-ms-blob-if-match")
         public var blobIfMatch: String?
         @Named("x-ms-blob-if-none-match")
@@ -7957,8 +7978,8 @@ extension MicrosoftAzureStorageBlobContracts1.Request.SetTagsHeaders {
             contentCrc64: IETF.RFC.`4648`.Base64.Bytes? = nil,
             ifTags: String? = nil,
             leaseId: String? = nil,
-            blobIfModifiedSince: String? = nil,
-            blobIfUnmodifiedSince: String? = nil,
+            blobIfModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
+            blobIfUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             blobIfMatch: String? = nil,
             blobIfNoneMatch: String? = nil
         ) {
@@ -8086,9 +8107,9 @@ extension MicrosoftAzureStorageBlobContracts1.Request.GetTagsHeaders {
         @Named("x-ms-if-tags")
         public var ifTags: String?
         @Named("x-ms-blob-if-modified-since")
-        public var blobIfModifiedSince: String?
+        public var blobIfModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("x-ms-blob-if-unmodified-since")
-        public var blobIfUnmodifiedSince: String?
+        public var blobIfUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("x-ms-blob-if-match")
         public var blobIfMatch: String?
         @Named("x-ms-blob-if-none-match")
@@ -8098,8 +8119,8 @@ extension MicrosoftAzureStorageBlobContracts1.Request.GetTagsHeaders {
             clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
             leaseId: String? = nil,
             ifTags: String? = nil,
-            blobIfModifiedSince: String? = nil,
-            blobIfUnmodifiedSince: String? = nil,
+            blobIfModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
+            blobIfUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             blobIfMatch: String? = nil,
             blobIfNoneMatch: String? = nil
         ) {
@@ -8213,11 +8234,16 @@ extension MicrosoftAzureStorageBlobContracts1.Request.DeleteContainerQueryHeader
         @Named("x-ms-lease-id")
         public var leaseId: String?
         @Named("If-Modified-Since")
-        public var ifModifiedSince: String?
+        public var ifModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("If-Unmodified-Since")
-        public var ifUnmodifiedSince: String?
+        public var ifUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
 
-        public init(clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil, leaseId: String? = nil, ifModifiedSince: String? = nil, ifUnmodifiedSince: String? = nil) {
+        public init(
+            clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
+            leaseId: String? = nil,
+            ifModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
+            ifUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil
+        ) {
             self.clientRequestId = clientRequestId
             self.leaseId = leaseId
             self.ifModifiedSince = ifModifiedSince
@@ -8312,16 +8338,16 @@ extension MicrosoftAzureStorageBlobContracts1.Request.SetAccessPolicyHeaders {
         @Named("x-ms-blob-public-access")
         public var blobPublicAccess: MicrosoftAzureStorageBlobContracts1.Request.SetAccessPolicyHeaders.Values.BlobPublicAccess?
         @Named("If-Modified-Since")
-        public var ifModifiedSince: String?
+        public var ifModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("If-Unmodified-Since")
-        public var ifUnmodifiedSince: String?
+        public var ifUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
 
         public init(
             clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
             leaseId: String? = nil,
             blobPublicAccess: MicrosoftAzureStorageBlobContracts1.Request.SetAccessPolicyHeaders.Values.BlobPublicAccess? = nil,
-            ifModifiedSince: String? = nil,
-            ifUnmodifiedSince: String? = nil
+            ifModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
+            ifUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil
         ) {
             self.clientRequestId = clientRequestId
             self.leaseId = leaseId
@@ -8562,9 +8588,9 @@ extension MicrosoftAzureStorageBlobContracts1.Request.SetMetadataContainerQueryH
         @Named("x-ms-lease-id")
         public var leaseId: String?
         @Named("If-Modified-Since")
-        public var ifModifiedSince: String?
+        public var ifModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
 
-        public init(clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil, leaseId: String? = nil, ifModifiedSince: String? = nil) {
+        public init(clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil, leaseId: String? = nil, ifModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil) {
             self.clientRequestId = clientRequestId
             self.leaseId = leaseId
             self.ifModifiedSince = ifModifiedSince
@@ -9005,9 +9031,9 @@ extension MicrosoftAzureStorageBlobContracts1.Request.DownloadHeaders {
         @Named("x-ms-if-tags")
         public var ifTags: String?
         @Named("If-Modified-Since")
-        public var ifModifiedSince: String?
+        public var ifModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("If-Unmodified-Since")
-        public var ifUnmodifiedSince: String?
+        public var ifUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("If-None-Match")
         public var ifNoneMatch: String?
         @Named("If-Match")
@@ -9024,8 +9050,8 @@ extension MicrosoftAzureStorageBlobContracts1.Request.DownloadHeaders {
             encryptionKeySha256: String? = nil,
             encryptionAlgorithm: String? = nil,
             ifTags: String? = nil,
-            ifModifiedSince: String? = nil,
-            ifUnmodifiedSince: String? = nil,
+            ifModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
+            ifUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             ifNoneMatch: String? = nil,
             ifMatch: String? = nil
         ) {
@@ -9252,17 +9278,17 @@ extension MicrosoftAzureStorageBlobContracts1.Request.CopyFromUrlHeaders {
         @Named("x-ms-access-tier")
         public var accessTier: MicrosoftAzureStorageBlobContracts1.Request.CopyFromUrlHeaders.Values.AccessTier?
         @Named("x-ms-source-if-modified-since")
-        public var sourceIfModifiedSince: String?
+        public var sourceIfModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("x-ms-source-if-unmodified-since")
-        public var sourceIfUnmodifiedSince: String?
+        public var sourceIfUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("x-ms-source-if-match")
         public var sourceIfMatch: String?
         @Named("x-ms-source-if-none-match")
         public var sourceIfNoneMatch: String?
         @Named("If-Modified-Since")
-        public var ifModifiedSince: String?
+        public var ifModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("If-Unmodified-Since")
-        public var ifUnmodifiedSince: String?
+        public var ifUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("If-None-Match")
         public var ifNoneMatch: String?
         @Named("If-Match")
@@ -9276,7 +9302,7 @@ extension MicrosoftAzureStorageBlobContracts1.Request.CopyFromUrlHeaders {
         @Named("x-ms-tags")
         public var tags: String?
         @Named("x-ms-immutability-policy-until-date")
-        public var immutabilityPolicyUntilDate: String?
+        public var immutabilityPolicyUntilDate: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("x-ms-immutability-policy-mode")
         public var immutabilityPolicyMode: MicrosoftAzureStorageBlobContracts1.Request.CopyFromUrlHeaders.Values.ImmutabilityPolicyMode?
         @Named("x-ms-legal-hold")
@@ -9294,19 +9320,19 @@ extension MicrosoftAzureStorageBlobContracts1.Request.CopyFromUrlHeaders {
             copySource: String,
             clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
             accessTier: MicrosoftAzureStorageBlobContracts1.Request.CopyFromUrlHeaders.Values.AccessTier? = nil,
-            sourceIfModifiedSince: String? = nil,
-            sourceIfUnmodifiedSince: String? = nil,
+            sourceIfModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
+            sourceIfUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             sourceIfMatch: String? = nil,
             sourceIfNoneMatch: String? = nil,
-            ifModifiedSince: String? = nil,
-            ifUnmodifiedSince: String? = nil,
+            ifModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
+            ifUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             ifNoneMatch: String? = nil,
             ifMatch: String? = nil,
             ifTags: String? = nil,
             leaseId: String? = nil,
             sourceContentMd5: IETF.RFC.`4648`.Base64.Bytes? = nil,
             tags: String? = nil,
-            immutabilityPolicyUntilDate: String? = nil,
+            immutabilityPolicyUntilDate: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             immutabilityPolicyMode: MicrosoftAzureStorageBlobContracts1.Request.CopyFromUrlHeaders.Values.ImmutabilityPolicyMode? = nil,
             legalHold: Bool? = nil,
             copySourceAuthorization: String? = nil,
@@ -9446,9 +9472,9 @@ extension MicrosoftAzureStorageBlobContracts1.Request.DeleteContainerBlobHeaders
         @Named("x-ms-delete-snapshots")
         public var deleteSnapshots: MicrosoftAzureStorageBlobContracts1.Request.DeleteContainerBlobHeaders.Values.DeleteSnapshots?
         @Named("If-Modified-Since")
-        public var ifModifiedSince: String?
+        public var ifModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("If-Unmodified-Since")
-        public var ifUnmodifiedSince: String?
+        public var ifUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("If-None-Match")
         public var ifNoneMatch: String?
         @Named("If-Match")
@@ -9456,21 +9482,21 @@ extension MicrosoftAzureStorageBlobContracts1.Request.DeleteContainerBlobHeaders
         @Named("x-ms-if-tags")
         public var ifTags: String?
         @Named("x-ms-access-tier-if-modified-since")
-        public var accessTierIfModifiedSince: String?
+        public var accessTierIfModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("x-ms-access-tier-if-unmodified-since")
-        public var accessTierIfUnmodifiedSince: String?
+        public var accessTierIfUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
 
         public init(
             clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
             leaseId: String? = nil,
             deleteSnapshots: MicrosoftAzureStorageBlobContracts1.Request.DeleteContainerBlobHeaders.Values.DeleteSnapshots? = nil,
-            ifModifiedSince: String? = nil,
-            ifUnmodifiedSince: String? = nil,
+            ifModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
+            ifUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             ifNoneMatch: String? = nil,
             ifMatch: String? = nil,
             ifTags: String? = nil,
-            accessTierIfModifiedSince: String? = nil,
-            accessTierIfUnmodifiedSince: String? = nil
+            accessTierIfModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
+            accessTierIfUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil
         ) {
             self.clientRequestId = clientRequestId
             self.leaseId = leaseId
@@ -9572,9 +9598,9 @@ extension MicrosoftAzureStorageBlobContracts1.Request.GetPropertiesContainerBlob
         @Named("x-ms-encryption-algorithm")
         public var encryptionAlgorithm: String?
         @Named("If-Modified-Since")
-        public var ifModifiedSince: String?
+        public var ifModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("If-Unmodified-Since")
-        public var ifUnmodifiedSince: String?
+        public var ifUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("If-None-Match")
         public var ifNoneMatch: String?
         @Named("If-Match")
@@ -9588,8 +9614,8 @@ extension MicrosoftAzureStorageBlobContracts1.Request.GetPropertiesContainerBlob
             encryptionKey: String? = nil,
             encryptionKeySha256: String? = nil,
             encryptionAlgorithm: String? = nil,
-            ifModifiedSince: String? = nil,
-            ifUnmodifiedSince: String? = nil,
+            ifModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
+            ifUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             ifNoneMatch: String? = nil,
             ifMatch: String? = nil,
             ifTags: String? = nil
@@ -9882,9 +9908,9 @@ extension MicrosoftAzureStorageBlobContracts1.Request.UploadBlockBlobFromUrlHead
         @Named("x-ms-access-tier")
         public var accessTier: MicrosoftAzureStorageBlobContracts1.Request.UploadBlockBlobFromUrlHeaders.Values.AccessTier?
         @Named("If-Modified-Since")
-        public var ifModifiedSince: String?
+        public var ifModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("If-Unmodified-Since")
-        public var ifUnmodifiedSince: String?
+        public var ifUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("If-None-Match")
         public var ifNoneMatch: String?
         @Named("If-Match")
@@ -9892,9 +9918,9 @@ extension MicrosoftAzureStorageBlobContracts1.Request.UploadBlockBlobFromUrlHead
         @Named("x-ms-if-tags")
         public var ifTags: String?
         @Named("x-ms-source-if-modified-since")
-        public var sourceIfModifiedSince: String?
+        public var sourceIfModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("x-ms-source-if-unmodified-since")
-        public var sourceIfUnmodifiedSince: String?
+        public var sourceIfUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("x-ms-source-if-match")
         public var sourceIfMatch: String?
         @Named("x-ms-source-if-none-match")
@@ -9937,13 +9963,13 @@ extension MicrosoftAzureStorageBlobContracts1.Request.UploadBlockBlobFromUrlHead
             encryptionAlgorithm: String? = nil,
             encryptionScope: String? = nil,
             accessTier: MicrosoftAzureStorageBlobContracts1.Request.UploadBlockBlobFromUrlHeaders.Values.AccessTier? = nil,
-            ifModifiedSince: String? = nil,
-            ifUnmodifiedSince: String? = nil,
+            ifModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
+            ifUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             ifNoneMatch: String? = nil,
             ifMatch: String? = nil,
             ifTags: String? = nil,
-            sourceIfModifiedSince: String? = nil,
-            sourceIfUnmodifiedSince: String? = nil,
+            sourceIfModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
+            sourceIfUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             sourceIfMatch: String? = nil,
             sourceIfNoneMatch: String? = nil,
             sourceIfTags: String? = nil,
@@ -10011,13 +10037,13 @@ extension MicrosoftAzureStorageBlobContracts1.Request.UploadBlockBlobFromUrlHead
             encryptionAlgorithm: String?,
             encryptionScope: String?,
             accessTier: MicrosoftAzureStorageBlobContracts1.Request.UploadBlockBlobFromUrlHeaders.Values.AccessTier?,
-            ifModifiedSince: String?,
-            ifUnmodifiedSince: String?,
+            ifModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?,
+            ifUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?,
             ifNoneMatch: String?,
             ifMatch: String?,
             ifTags: String?,
-            sourceIfModifiedSince: String?,
-            sourceIfUnmodifiedSince: String?,
+            sourceIfModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?,
+            sourceIfUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?,
             sourceIfMatch: String?,
             sourceIfNoneMatch: String?,
             sourceIfTags: String?,
@@ -10307,9 +10333,9 @@ extension MicrosoftAzureStorageBlobContracts1.Request.CreatePageBlobHeaders {
         @Named("x-ms-encryption-scope")
         public var encryptionScope: String?
         @Named("If-Modified-Since")
-        public var ifModifiedSince: String?
+        public var ifModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("If-Unmodified-Since")
-        public var ifUnmodifiedSince: String?
+        public var ifUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("If-None-Match")
         public var ifNoneMatch: String?
         @Named("If-Match")
@@ -10319,7 +10345,7 @@ extension MicrosoftAzureStorageBlobContracts1.Request.CreatePageBlobHeaders {
         @Named("x-ms-tags")
         public var tags: String?
         @Named("x-ms-immutability-policy-until-date")
-        public var immutabilityPolicyUntilDate: String?
+        public var immutabilityPolicyUntilDate: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("x-ms-immutability-policy-mode")
         public var immutabilityPolicyMode: MicrosoftAzureStorageBlobContracts1.Request.CreatePageBlobHeaders.Values.ImmutabilityPolicyMode?
         @Named("x-ms-legal-hold")
@@ -10343,13 +10369,13 @@ extension MicrosoftAzureStorageBlobContracts1.Request.CreatePageBlobHeaders {
             encryptionKeySha256: String? = nil,
             encryptionAlgorithm: String? = nil,
             encryptionScope: String? = nil,
-            ifModifiedSince: String? = nil,
-            ifUnmodifiedSince: String? = nil,
+            ifModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
+            ifUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             ifNoneMatch: String? = nil,
             ifMatch: String? = nil,
             ifTags: String? = nil,
             tags: String? = nil,
-            immutabilityPolicyUntilDate: String? = nil,
+            immutabilityPolicyUntilDate: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             immutabilityPolicyMode: MicrosoftAzureStorageBlobContracts1.Request.CreatePageBlobHeaders.Values.ImmutabilityPolicyMode? = nil,
             legalHold: Bool? = nil,
             accessTier: MicrosoftAzureStorageBlobContracts1.Request.CreatePageBlobHeaders.Values.AccessTier? = nil,
@@ -10562,9 +10588,9 @@ extension MicrosoftAzureStorageBlobContracts1.Request.StartCopyFromUrlHeaders {
         @Named("x-ms-rehydrate-priority")
         public var rehydratePriority: MicrosoftAzureStorageBlobContracts1.Request.StartCopyFromUrlHeaders.Values.RehydratePriority?
         @Named("x-ms-source-if-modified-since")
-        public var sourceIfModifiedSince: String?
+        public var sourceIfModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("x-ms-source-if-unmodified-since")
-        public var sourceIfUnmodifiedSince: String?
+        public var sourceIfUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("x-ms-source-if-match")
         public var sourceIfMatch: String?
         @Named("x-ms-source-if-none-match")
@@ -10572,9 +10598,9 @@ extension MicrosoftAzureStorageBlobContracts1.Request.StartCopyFromUrlHeaders {
         @Named("x-ms-source-if-tags")
         public var sourceIfTags: String?
         @Named("If-Modified-Since")
-        public var ifModifiedSince: String?
+        public var ifModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("If-Unmodified-Since")
-        public var ifUnmodifiedSince: String?
+        public var ifUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("If-None-Match")
         public var ifNoneMatch: String?
         @Named("If-Match")
@@ -10588,7 +10614,7 @@ extension MicrosoftAzureStorageBlobContracts1.Request.StartCopyFromUrlHeaders {
         @Named("x-ms-seal-blob")
         public var sealBlob: Bool?
         @Named("x-ms-immutability-policy-until-date")
-        public var immutabilityPolicyUntilDate: String?
+        public var immutabilityPolicyUntilDate: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("x-ms-immutability-policy-mode")
         public var immutabilityPolicyMode: MicrosoftAzureStorageBlobContracts1.Request.StartCopyFromUrlHeaders.Values.ImmutabilityPolicyMode?
         @Named("x-ms-legal-hold")
@@ -10599,20 +10625,20 @@ extension MicrosoftAzureStorageBlobContracts1.Request.StartCopyFromUrlHeaders {
             clientRequestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
             accessTier: MicrosoftAzureStorageBlobContracts1.Request.StartCopyFromUrlHeaders.Values.AccessTier? = nil,
             rehydratePriority: MicrosoftAzureStorageBlobContracts1.Request.StartCopyFromUrlHeaders.Values.RehydratePriority? = nil,
-            sourceIfModifiedSince: String? = nil,
-            sourceIfUnmodifiedSince: String? = nil,
+            sourceIfModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
+            sourceIfUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             sourceIfMatch: String? = nil,
             sourceIfNoneMatch: String? = nil,
             sourceIfTags: String? = nil,
-            ifModifiedSince: String? = nil,
-            ifUnmodifiedSince: String? = nil,
+            ifModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
+            ifUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             ifNoneMatch: String? = nil,
             ifMatch: String? = nil,
             ifTags: String? = nil,
             leaseId: String? = nil,
             tags: String? = nil,
             sealBlob: Bool? = nil,
-            immutabilityPolicyUntilDate: String? = nil,
+            immutabilityPolicyUntilDate: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             immutabilityPolicyMode: MicrosoftAzureStorageBlobContracts1.Request.StartCopyFromUrlHeaders.Values.ImmutabilityPolicyMode? = nil,
             legalHold: Bool? = nil
         ) {
@@ -10797,9 +10823,9 @@ extension MicrosoftAzureStorageBlobContracts1.Request.CreateAppendBlobHeaders {
         @Named("x-ms-encryption-scope")
         public var encryptionScope: String?
         @Named("If-Modified-Since")
-        public var ifModifiedSince: String?
+        public var ifModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("If-Unmodified-Since")
-        public var ifUnmodifiedSince: String?
+        public var ifUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("If-None-Match")
         public var ifNoneMatch: String?
         @Named("If-Match")
@@ -10809,7 +10835,7 @@ extension MicrosoftAzureStorageBlobContracts1.Request.CreateAppendBlobHeaders {
         @Named("x-ms-tags")
         public var tags: String?
         @Named("x-ms-immutability-policy-until-date")
-        public var immutabilityPolicyUntilDate: String?
+        public var immutabilityPolicyUntilDate: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("x-ms-immutability-policy-mode")
         public var immutabilityPolicyMode: MicrosoftAzureStorageBlobContracts1.Request.CreateAppendBlobHeaders.Values.ImmutabilityPolicyMode?
         @Named("x-ms-legal-hold")
@@ -10828,13 +10854,13 @@ extension MicrosoftAzureStorageBlobContracts1.Request.CreateAppendBlobHeaders {
             encryptionKeySha256: String? = nil,
             encryptionAlgorithm: String? = nil,
             encryptionScope: String? = nil,
-            ifModifiedSince: String? = nil,
-            ifUnmodifiedSince: String? = nil,
+            ifModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
+            ifUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             ifNoneMatch: String? = nil,
             ifMatch: String? = nil,
             ifTags: String? = nil,
             tags: String? = nil,
-            immutabilityPolicyUntilDate: String? = nil,
+            immutabilityPolicyUntilDate: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             immutabilityPolicyMode: MicrosoftAzureStorageBlobContracts1.Request.CreateAppendBlobHeaders.Values.ImmutabilityPolicyMode? = nil,
             legalHold: Bool? = nil
         ) {
@@ -11116,9 +11142,9 @@ extension MicrosoftAzureStorageBlobContracts1.Request.UploadBlockBlobHeaders {
         @Named("x-ms-access-tier")
         public var accessTier: MicrosoftAzureStorageBlobContracts1.Request.UploadBlockBlobHeaders.Values.AccessTier?
         @Named("If-Modified-Since")
-        public var ifModifiedSince: String?
+        public var ifModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("If-Unmodified-Since")
-        public var ifUnmodifiedSince: String?
+        public var ifUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("If-None-Match")
         public var ifNoneMatch: String?
         @Named("If-Match")
@@ -11128,7 +11154,7 @@ extension MicrosoftAzureStorageBlobContracts1.Request.UploadBlockBlobHeaders {
         @Named("x-ms-tags")
         public var tags: String?
         @Named("x-ms-immutability-policy-until-date")
-        public var immutabilityPolicyUntilDate: String?
+        public var immutabilityPolicyUntilDate: Coder::Coder.Text<IETF.RFC.`9110`.Date>?
         @Named("x-ms-immutability-policy-mode")
         public var immutabilityPolicyMode: MicrosoftAzureStorageBlobContracts1.Request.UploadBlockBlobHeaders.Values.ImmutabilityPolicyMode?
         @Named("x-ms-legal-hold")
@@ -11155,13 +11181,13 @@ extension MicrosoftAzureStorageBlobContracts1.Request.UploadBlockBlobHeaders {
             encryptionAlgorithm: String? = nil,
             encryptionScope: String? = nil,
             accessTier: MicrosoftAzureStorageBlobContracts1.Request.UploadBlockBlobHeaders.Values.AccessTier? = nil,
-            ifModifiedSince: String? = nil,
-            ifUnmodifiedSince: String? = nil,
+            ifModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
+            ifUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             ifNoneMatch: String? = nil,
             ifMatch: String? = nil,
             ifTags: String? = nil,
             tags: String? = nil,
-            immutabilityPolicyUntilDate: String? = nil,
+            immutabilityPolicyUntilDate: Coder::Coder.Text<IETF.RFC.`9110`.Date>? = nil,
             immutabilityPolicyMode: MicrosoftAzureStorageBlobContracts1.Request.UploadBlockBlobHeaders.Values.ImmutabilityPolicyMode? = nil,
             legalHold: Bool? = nil,
             contentCrc64: IETF.RFC.`4648`.Base64.Bytes? = nil,
@@ -11213,13 +11239,13 @@ extension MicrosoftAzureStorageBlobContracts1.Request.UploadBlockBlobHeaders {
             encryptionAlgorithm: String?,
             encryptionScope: String?,
             accessTier: MicrosoftAzureStorageBlobContracts1.Request.UploadBlockBlobHeaders.Values.AccessTier?,
-            ifModifiedSince: String?,
-            ifUnmodifiedSince: String?,
+            ifModifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?,
+            ifUnmodifiedSince: Coder::Coder.Text<IETF.RFC.`9110`.Date>?,
             ifNoneMatch: String?,
             ifMatch: String?,
             ifTags: String?,
             tags: String?,
-            immutabilityPolicyUntilDate: String?,
+            immutabilityPolicyUntilDate: Coder::Coder.Text<IETF.RFC.`9110`.Date>?,
             immutabilityPolicyMode: MicrosoftAzureStorageBlobContracts1.Request.UploadBlockBlobHeaders.Values.ImmutabilityPolicyMode?,
             legalHold: Bool?,
             contentCrc64: IETF.RFC.`4648`.Base64.Bytes?,

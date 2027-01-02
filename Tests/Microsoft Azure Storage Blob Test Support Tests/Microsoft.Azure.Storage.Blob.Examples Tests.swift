@@ -81,6 +81,7 @@ extension `Microsoft.Azure.Storage.Blob.Examples Tests` {
         #expect(list.containers.map(\.name) == ["container-1", "container-2", "container-3", "container-4", "container-5"])
         #expect(list.containers.first?.properties.etag == "\"0x8D46CBD5A7C301D\"")
         #expect(list.containers.first?.properties.leaseState == .available)
+        #expect(try list.containers.first?.properties.lastModified.value == IETF.RFC.`9110`.Date("Thu Mar 16 22:39:48 2017"))
         try Self.expectRoundTrip(list, as: "EnumerationResults")
     }
 
@@ -185,7 +186,7 @@ extension `Microsoft.Azure.Storage.Blob.Examples Tests` {
     @Test
     func `a refusal in XML gives Microsoft's code and message, also one the description does not name`() throws {
         let text = "\u{FEFF}<?xml version=\"1.0\" encoding=\"utf-8\"?><Error><Code>ContainerNotFound</Code><Message>No such container.</Message></Error>"
-        var response = HTTP.Router.Response(status: .notFound, content: text.utf8.map { Byte($0) })
+        var response = HTTP.Router.Response(status: .notFound, content: [Byte](utf8: text))
         let failure = try Microsoft.Azure.Storage.Blob.Failure.Refusal().parse(&response)
         #expect(failure == .refused(.notFound, error: .init(code: .containerNotFound, message: "No such container.")))
 

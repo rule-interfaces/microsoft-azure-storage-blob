@@ -1,32 +1,41 @@
-import Form_IETF_RFC_4648
-import Form_XML
-public import IETF_RFC_4648
 public import XML
 
 extension Microsoft.Azure.Storage.Blob {
-    public struct Block: Hashable, Sendable, XML.Coded {
-        public var name: IETF.RFC.`4648`.Base64.Bytes
-        public var size: Int64
+    public struct FilterBlobItem: Hashable, Sendable, XML.Coded {
+        public var name: String
+        public var containerName: String
+        public var tags: Microsoft.Azure.Storage.Blob.BlobTags?
+        public var versionId: String?
+        public var isCurrentVersion: Bool?
 
-        public init(name: IETF.RFC.`4648`.Base64.Bytes, size: Int64) {
+        public init(name: String, containerName: String, tags: Microsoft.Azure.Storage.Blob.BlobTags? = nil, versionId: String? = nil, isCurrentVersion: Bool? = nil) {
             self.name = name
-            self.size = size
+            self.containerName = containerName
+            self.tags = tags
+            self.versionId = versionId
+            self.isCurrentVersion = isCurrentVersion
         }
     }
 }
 
-extension Microsoft.Azure.Storage.Blob.Block {
+extension Microsoft.Azure.Storage.Blob.FilterBlobItem {
     public static var markup: XML.Coder<Self> {
         .init(
             read: { (xml: XML) throws(XML.Error) in
                 Self(
-                    name: try XML.Member("Name", XML.Coder(form: IETF.RFC.`4648`.Base64.Bytes.self)).required(in: xml),
-                    size: try XML.Member("Size", Int64.markup).required(in: xml)
+                    name: try XML.Member("Name", String.markup).required(in: xml),
+                    containerName: try XML.Member("ContainerName", String.markup).required(in: xml),
+                    tags: try XML.Member("Tags", Microsoft.Azure.Storage.Blob.BlobTags.markup).optional(in: xml),
+                    versionId: try XML.Member("VersionId", String.markup).optional(in: xml),
+                    isCurrentVersion: try XML.Member("IsCurrentVersion", Bool.markup).optional(in: xml)
                 )
             },
             write: { (value: Self, xml: inout XML) throws(XML.Error) in
-                try XML.Member("Name", XML.Coder(form: IETF.RFC.`4648`.Base64.Bytes.self)).write(value.name, into: &xml)
-                try XML.Member("Size", Int64.markup).write(value.size, into: &xml)
+                try XML.Member("Name", String.markup).write(value.name, into: &xml)
+                try XML.Member("ContainerName", String.markup).write(value.containerName, into: &xml)
+                try XML.Member("Tags", Microsoft.Azure.Storage.Blob.BlobTags.markup).write(value.tags, into: &xml)
+                try XML.Member("VersionId", String.markup).write(value.versionId, into: &xml)
+                try XML.Member("IsCurrentVersion", Bool.markup).write(value.isCurrentVersion, into: &xml)
             }
         )
     }

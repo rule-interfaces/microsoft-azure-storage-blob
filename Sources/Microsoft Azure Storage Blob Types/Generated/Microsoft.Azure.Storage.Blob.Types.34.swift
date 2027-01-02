@@ -1,62 +1,43 @@
 public import XML
 
 extension Microsoft.Azure.Storage.Blob {
-    public struct GeoReplication: Hashable, Sendable, XML.Coded {
-        public var status: Microsoft.Azure.Storage.Blob.GeoReplication.Status
-        public var lastSyncTime: String
+    public struct SessionCredentials: Hashable, Sendable, XML.Coded {
+        public var sessionToken: String?
+        public var sessionKey: String?
 
-        public init(status: Microsoft.Azure.Storage.Blob.GeoReplication.Status, lastSyncTime: String) {
-            self.status = status
-            self.lastSyncTime = lastSyncTime
+        public init(sessionToken: String? = nil, sessionKey: String? = nil) {
+            self.sessionToken = sessionToken
+            self.sessionKey = sessionKey
         }
     }
 }
 
-extension Microsoft.Azure.Storage.Blob.GeoReplication.Status {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "live": .live
-            case "bootstrap": .bootstrap
-            case "unavailable": .unavailable
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .live: "live"
-        case .bootstrap: "bootstrap"
-        case .unavailable: "unavailable"
-        case .other(let value): value
-        }
-    }
-}
-
-extension Microsoft.Azure.Storage.Blob.GeoReplication {
+extension Microsoft.Azure.Storage.Blob.SessionCredentials {
     public static var markup: XML.Coder<Self> {
         .init(
             read: { (xml: XML) throws(XML.Error) in
                 Self(
-                    status: try XML.Member("Status", Microsoft.Azure.Storage.Blob.GeoReplication.Status.markup).required(in: xml),
-                    lastSyncTime: try XML.Member("LastSyncTime", String.markup).required(in: xml)
+                    sessionToken: try XML.Member("SessionToken", String.markup).optional(in: xml),
+                    sessionKey: try XML.Member("SessionKey", String.markup).optional(in: xml)
                 )
             },
             write: { (value: Self, xml: inout XML) throws(XML.Error) in
-                try XML.Member("Status", Microsoft.Azure.Storage.Blob.GeoReplication.Status.markup).write(value.status, into: &xml)
-                try XML.Member("LastSyncTime", String.markup).write(value.lastSyncTime, into: &xml)
+                try XML.Member("SessionToken", String.markup).write(value.sessionToken, into: &xml)
+                try XML.Member("SessionKey", String.markup).write(value.sessionKey, into: &xml)
             }
         )
     }
 }
 
-extension Microsoft.Azure.Storage.Blob.GeoReplication {
-    public enum Status: Hashable, Sendable, XML.Coded, RawRepresentable, CustomStringConvertible {
-        case live
-        case bootstrap
-        case unavailable
-        case other(String)
+extension Microsoft.Azure.Storage.Blob.SessionCredentials: Swift.CustomReflectable {
+    public var customMirror: Swift.Mirror {
+        Swift.Mirror(
+            self,
+            children: [
+                "sessionToken": sessionToken.map { _ in "hidden" } as Any,
+                "sessionKey": sessionKey.map { _ in "hidden" } as Any,
+            ],
+            displayStyle: .struct
+        )
     }
 }

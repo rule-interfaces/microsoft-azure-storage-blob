@@ -1,36 +1,40 @@
 public import XML
 
 extension Microsoft.Azure.Storage.Blob {
-    public struct Metrics: Hashable, Sendable, XML.Coded {
-        public var enabled: Bool
-        public var version: String?
-        public var includeApis: Bool?
-        public var retentionPolicy: Microsoft.Azure.Storage.Blob.RetentionPolicy?
+    public struct Logging: Hashable, Sendable, XML.Coded {
+        public var version: String
+        public var delete: Bool
+        public var read: Bool
+        public var write: Bool
+        public var retentionPolicy: Microsoft.Azure.Storage.Blob.RetentionPolicy
 
-        public init(enabled: Bool, version: String? = nil, includeApis: Bool? = nil, retentionPolicy: Microsoft.Azure.Storage.Blob.RetentionPolicy? = nil) {
-            self.enabled = enabled
+        public init(version: String, delete: Bool, read: Bool, write: Bool, retentionPolicy: Microsoft.Azure.Storage.Blob.RetentionPolicy) {
             self.version = version
-            self.includeApis = includeApis
+            self.delete = delete
+            self.read = read
+            self.write = write
             self.retentionPolicy = retentionPolicy
         }
     }
 }
 
-extension Microsoft.Azure.Storage.Blob.Metrics {
+extension Microsoft.Azure.Storage.Blob.Logging {
     public static var markup: XML.Coder<Self> {
         .init(
             read: { (xml: XML) throws(XML.Error) in
                 Self(
-                    enabled: try XML.Member("Enabled", Bool.markup).required(in: xml),
-                    version: try XML.Member("Version", String.markup).optional(in: xml),
-                    includeApis: try XML.Member("IncludeAPIs", Bool.markup).optional(in: xml),
-                    retentionPolicy: try XML.Member("RetentionPolicy", Microsoft.Azure.Storage.Blob.RetentionPolicy.markup).optional(in: xml)
+                    version: try XML.Member("Version", String.markup).required(in: xml),
+                    delete: try XML.Member("Delete", Bool.markup).required(in: xml),
+                    read: try XML.Member("Read", Bool.markup).required(in: xml),
+                    write: try XML.Member("Write", Bool.markup).required(in: xml),
+                    retentionPolicy: try XML.Member("RetentionPolicy", Microsoft.Azure.Storage.Blob.RetentionPolicy.markup).required(in: xml)
                 )
             },
             write: { (value: Self, xml: inout XML) throws(XML.Error) in
                 try XML.Member("Version", String.markup).write(value.version, into: &xml)
-                try XML.Member("Enabled", Bool.markup).write(value.enabled, into: &xml)
-                try XML.Member("IncludeAPIs", Bool.markup).write(value.includeApis, into: &xml)
+                try XML.Member("Delete", Bool.markup).write(value.delete, into: &xml)
+                try XML.Member("Read", Bool.markup).write(value.read, into: &xml)
+                try XML.Member("Write", Bool.markup).write(value.write, into: &xml)
                 try XML.Member("RetentionPolicy", Microsoft.Azure.Storage.Blob.RetentionPolicy.markup).write(value.retentionPolicy, into: &xml)
             }
         )

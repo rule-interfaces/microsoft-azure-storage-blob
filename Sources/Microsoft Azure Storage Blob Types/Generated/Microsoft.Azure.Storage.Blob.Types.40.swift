@@ -1,25 +1,25 @@
 public import XML
 
 extension Microsoft.Azure.Storage.Blob {
-    public struct ArrowConfiguration: Hashable, Sendable, XML.Coded {
-        public var schema: [Microsoft.Azure.Storage.Blob.ArrowField]
+    public struct JsonTextConfiguration: Hashable, Sendable, XML.Coded {
+        public var recordSeparator: String?
 
-        public init(schema: [Microsoft.Azure.Storage.Blob.ArrowField]) {
-            self.schema = schema
+        public init(recordSeparator: String? = nil) {
+            self.recordSeparator = recordSeparator
         }
     }
 }
 
-extension Microsoft.Azure.Storage.Blob.ArrowConfiguration {
+extension Microsoft.Azure.Storage.Blob.JsonTextConfiguration {
     public static var markup: XML.Coder<Self> {
         .init(
             read: { (xml: XML) throws(XML.Error) in
                 Self(
-                    schema: try XML.Member("Schema", XML.Coder.list("Field", Microsoft.Azure.Storage.Blob.ArrowField.markup)).required(in: xml)
+                    recordSeparator: try XML.Member("RecordSeparator", String.markup).optional(in: xml)
                 )
             },
             write: { (value: Self, xml: inout XML) throws(XML.Error) in
-                try XML.Member("Schema", XML.Coder.list("Field", Microsoft.Azure.Storage.Blob.ArrowField.markup)).write(value.schema, into: &xml)
+                try XML.Member("RecordSeparator", String.markup).write(value.recordSeparator, into: &xml)
             }
         )
     }

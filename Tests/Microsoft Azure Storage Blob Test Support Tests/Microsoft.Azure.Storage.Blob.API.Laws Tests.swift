@@ -12,7 +12,7 @@ import Testing
 extension `Microsoft.Azure.Storage.Blob.API.Laws Tests` {
     static let source = "https://other.blob.core.windows.net/box/a"
 
-    static let body: [Byte] = "12".utf8.map { Byte($0) }
+    static let body: [Byte] = [Byte](utf8: "12")
 
     static let shared: [(name: String, call: Microsoft.Azure.Storage.Blob.API.Call)] = [
         ("startCopyFromUrl", .startCopyFromUrl(container: "box", blob: "a/b c", .init(), .init(copySource: source))),
@@ -53,17 +53,17 @@ extension `Microsoft.Azure.Storage.Blob.API.Laws Tests` {
     }
 
     @Test
-    func `a list of blocks is sent as Microsoft's XML`() throws {
+    func `a list of blocks is sent as Microsoft's XML, in its own order`() throws {
         let call = Microsoft.Azure.Storage.Blob.API.Call.commitBlockList(
             container: "box",
             blob: "a",
             .init(),
             .init(),
-            .init(latest: [.init(bytes: [Byte(1)]), .init(bytes: [Byte(2)])])
+            [.latest(.init(bytes: [Byte(1)])), .committed(.init(bytes: [Byte(2)])), .uncommitted(.init(bytes: [Byte(3)])), .latest(.init(bytes: [Byte(4)]))]
         )
         let request = try Microsoft.Azure.Storage.Blob.API.router.request(for: call)
-        let body = String(decoding: (request.content ?? []).map(\.bitPattern), as: UTF8.self)
-        #expect(body.hasSuffix("<BlockList><Latest>AQ==</Latest><Latest>Ag==</Latest></BlockList>"))
+        let body = String(decoding: request.content ?? [], as: UTF8.self)
+        #expect(body.hasSuffix("<BlockList><Latest>AQ==</Latest><Committed>Ag==</Committed><Uncommitted>Aw==</Uncommitted><Latest>BA==</Latest></BlockList>"))
         #expect(try Microsoft.Azure.Storage.Blob.API.Laws.reads(call))
     }
 
