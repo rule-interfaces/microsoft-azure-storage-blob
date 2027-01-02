@@ -129,6 +129,23 @@
         }
 
         @Test
+        func `a shared access signature goes behind the query of the call, and no key or token with it`() async throws {
+            let record = Record()
+            let client = Microsoft.Azure.Storage.Blob.client(
+                signature: try .init("?sv=2026-12-06&sr=c&sp=r&sig=a%2Bb%3D"),
+                endpoint: IETF.RFC.`3986`.URI(unchecked: "https://shop.blob.core.windows.net"),
+                over: record.network(.init(status: .created))
+            )
+            try await Microsoft.Azure.Storage.Blob.Path(Microsoft.Azure.Storage.Blob.API(over: client)).container("films").create()
+
+            let request = try #require(record.last)
+            #expect(
+                request.target.reference == "https://shop.blob.core.windows.net/films?restype=container&sv=2026-12-06&sr=c&sp=r&sig=a%2Bb%3D"
+            )
+            #expect(request.headers[.authorization].isEmpty)
+        }
+
+        @Test
         func `a date in a header is sent as HTTP writes it, and read as a moment`() async throws {
             let record = Record()
             let modified = HTTP.Field(name: .lastModified, value: .init(unchecked: "Fri, 17 Nov 2017 05:16:48 GMT"))
